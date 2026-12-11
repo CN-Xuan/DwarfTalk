@@ -1,0 +1,7 @@
+schema = 1
+id = "dwarf-talk-dialogue-zh-hans"
+version = 26
+language = "zh-Hans"
+name = "DwarfTalk：要塞闲谈 · 中文对白试作"
+translations = "dfcn/translations.tsv"
+rulesets = "dfcn/rulesets/zh-Hans"

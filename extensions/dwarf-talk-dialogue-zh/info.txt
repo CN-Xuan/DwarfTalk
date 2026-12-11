@@ -1,0 +1,8 @@
+[ID:dwarf_talk_dialogue_zh]
+[NUMERIC_VERSION:26]
+[DISPLAYED_VERSION:0.22.0-alpha.1]
+[EARLIEST_COMPATIBLE_NUMERIC_VERSION:1]
+[EARLIEST_COMPATIBLE_DISPLAYED_VERSION:0.1.0-alpha.1]
+[AUTHOR:夜葵]
+[NAME:DwarfTalk: Fortress Chatter - Chinese Dialogue]
+[DESCRIPTION:Optional DFCN Chinese dialogue, speaker names and priority-command aliases for DwarfTalk 0.69. MIT-licensed. Author: 夜葵.]

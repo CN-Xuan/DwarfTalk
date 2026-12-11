@@ -1,0 +1,831 @@
+# Generated from reviewed semantic vocabulary. No runtime code.
+base = "dwarf_talk_projects"
+
+[[rulesets]]
+name = "text"
+[rulesets.rules]
+"Let's stop there. That's enough to get started." = "说到这儿就行，够动手了。"
+"Fair enough. We'll leave it there." = "行，那就先说到这儿。"
+"{::dwarf_talk_projects::cloth_text}" = "{::dwarf_talk_projects::cloth_text}"
+"{::dwarf_talk_projects::company_text}" = "{::dwarf_talk_projects::company_text}"
+"{::dwarf_talk_projects::metal_text}" = "{::dwarf_talk_projects::metal_text}"
+"{::dwarf_talk_projects::pottery_text}" = "{::dwarf_talk_projects::pottery_text}"
+"{::dwarf_talk_projects::rest_text}" = "{::dwarf_talk_projects::rest_text}"
+"{::dwarf_talk_projects::stone_text}" = "{::dwarf_talk_projects::stone_text}"
+"{::dwarf_talk_projects::wood_text}" = "{::dwarf_talk_projects::wood_text}"
+"I would try that before changing anything else, then." = "那就先试这个办法，别急着改其他地方。"
+"That is a small enough starting point for me." = "这样起步，对我来说就够了。"
+"Then I would make that check before adding more." = "那就先做这个检查，别急着再往上加。"
+"Then I would leave the next task for after the break." = "那就歇过这一阵，再管下一件活。"
+"Yes, before going any further." = "对，继续之前先查这一处。"
+"One check at a time, then." = "那就一项一项查。"
+"You could stop after that check, if you wanted." = "要是想歇歇，做完这个检查就可以停了。"
+"Only that check, then; I would leave the rest until after a break." = "那就只查这一处，其余的等歇过再说。"
+"What if they had no time to spare?" = "要是对方没空呢？"
+"What if they preferred a different time?" = "要是对方想换个时间呢？"
+"If they had no time, I would leave the invitation open." = "要是对方没空，我就先把邀请留着。"
+"They could suggest another time, or say they would rather not." = "对方可以另提个时间，也可以直说不想去。"
+"Then I would not press." = "那我就不催了。"
+"Then there would be no need to press for an answer." = "那就不用追着人要答复了。"
+
+[[rulesets]]
+name = "cloth_label"
+[rulesets.rules]
+"a strip narrowing at the edges" = "布条两边越织越窄"
+"spotting a change in tension" = "察觉松紧变化"
+
+[[rulesets]]
+name = "cloth_action"
+[rulesets.rules]
+"compare the width as each row is added" = "每织一行就比一比宽度"
+"check the uneven row before continuing" = "先检查那一行，再接着织"
+
+[[rulesets]]
+name = "cloth_follow"
+[rulesets.rules]
+"check both edges before adding another row" = "加下一行前先检查两边"
+"compare the corrected row with the one before it" = "拿改好的那一行和前一行比较"
+
+[[rulesets]]
+name = "cloth_small"
+[rulesets.rules]
+"compare two neighbouring rows" = "比较相邻的两行"
+"inspect one uneven row" = "细看一行不齐的地方"
+
+[[rulesets]]
+name = "cloth_risk"
+[rulesets.rules]
+"an even narrower strip" = "布条变得更窄"
+"more work resting on the same uneven start" = "后面的工夫都压在同一个歪起点上"
+
+[[rulesets]]
+name = "cloth_question_cap"
+[rulesets.rules]
+"What would you watch if the edges started drawing inward" = "边缘开始往里收的时候，你会留意什么"
+"Would you stop at an uneven row or wait until the strip was longer" = "碰到不齐的一行，你会停下处理，还是等织长些再说"
+
+[[rulesets]]
+name = "cloth_question"
+[rulesets.rules]
+"what would you watch if the edges started drawing inward" = "边缘开始往里收的时候，你会留意什么"
+"would you stop at an uneven row or wait until the strip was longer" = "碰到不齐的一行，你会停下处理，还是等织长些再说"
+
+[[rulesets]]
+name = "cloth_reason"
+[rulesets.rules]
+"an even middle does not guarantee that both edges stayed straight" = "中间均匀，可不代表两边都没有织歪"
+"one correction can pull on the row beside it" = "改一行，也可能把旁边那一行带偏"
+
+[[rulesets]]
+name = "cloth_activity"
+[rulesets.rules]
+"weaving an even strip" = "织一条宽度均匀的布"
+
+[[rulesets]]
+name = "cloth_object"
+[rulesets.rules]
+"a narrow strip of cloth" = "一条窄布"
+
+[[rulesets]]
+name = "cloth_obstacle"
+[rulesets.rules]
+"one edge still drew inward" = "一侧的边缘还是往里收"
+"correcting one row disturbed the next" = "改好一行，却带歪了下一行"
+
+[[rulesets]]
+name = "cloth_adjustment"
+[rulesets.rules]
+"check the turn at that edge before pulling the whole row tighter" = "先检查那一边回转的位置，别把整行越拉越紧"
+"compare those two rows before adding any more" = "先把那两行放在一起比较，别急着继续织"
+
+[[rulesets]]
+name = "cloth_text"
+[rulesets.rules]
+"I would {::dwarf_talk_projects::cloth_action}." = "我会{::dwarf_talk_projects::cloth_action}。"
+"About {::dwarf_talk_projects::cloth_label}: I would {::dwarf_talk_projects::cloth_action}." = "说到{::dwarf_talk_projects::cloth_label}，我会{::dwarf_talk_projects::cloth_action}。"
+"For {::dwarf_talk_projects::cloth_object}, I would {::dwarf_talk_projects::cloth_action}." = "说到{::dwarf_talk_projects::cloth_object}，我会{::dwarf_talk_projects::cloth_action}。"
+"If I tried {::dwarf_talk_projects::cloth_activity}, I would {::dwarf_talk_projects::cloth_action}." = "要是试着{::dwarf_talk_projects::cloth_activity}，我会{::dwarf_talk_projects::cloth_action}。"
+"I would worry about {::dwarf_talk_projects::cloth_label}. I would {::dwarf_talk_projects::cloth_action}." = "我会担心{::dwarf_talk_projects::cloth_label}。我会{::dwarf_talk_projects::cloth_action}。"
+"We talked about whether to {::dwarf_talk_projects::cloth_prior}. For {::dwarf_talk_projects::cloth_label}, I would {::dwarf_talk_projects::cloth_action}." = "上次聊过{::dwarf_talk_projects::cloth_prior}。说到{::dwarf_talk_projects::cloth_label}，我会{::dwarf_talk_projects::cloth_action}。"
+"We talked about whether to {::dwarf_talk_projects::cloth_prior}. {::dwarf_talk_projects::cloth_question_cap}?" = "上次聊过{::dwarf_talk_projects::cloth_prior}。{::dwarf_talk_projects::cloth_question_cap}？"
+"Why would you {::dwarf_talk_projects::cloth_action}?" = "为什么要{::dwarf_talk_projects::cloth_action}？"
+"That would help avoid {::dwarf_talk_projects::cloth_risk}." = "这样就能避免{::dwarf_talk_projects::cloth_risk}。"
+"What would you check next if {::dwarf_talk_projects::cloth_obstacle}?" = "要是{::dwarf_talk_projects::cloth_obstacle}，下一步你会检查什么？"
+"Just {::dwarf_talk_projects::cloth_small}, before taking on anything more?" = "先{::dwarf_talk_projects::cloth_small}，别的暂时不动，是吗？"
+"I would want to {::dwarf_talk_projects::cloth_follow} before going further." = "继续之前，我想先{::dwarf_talk_projects::cloth_follow}。"
+"Then I would {::dwarf_talk_projects::cloth_small} before doing anything more." = "那就先{::dwarf_talk_projects::cloth_small}，再考虑别的。"
+"And would you {::dwarf_talk_projects::cloth_follow}?" = "那你还会{::dwarf_talk_projects::cloth_follow}吗？"
+"Would you {::dwarf_talk_projects::cloth_follow}?" = "你会{::dwarf_talk_projects::cloth_follow}吗？"
+"Would it help to {::dwarf_talk_projects::cloth_follow}?" = "试着{::dwarf_talk_projects::cloth_follow}，会有帮助吗？"
+"Yes; {::dwarf_talk_projects::cloth_reason}." = "对，{::dwarf_talk_projects::cloth_reason}。"
+"I would; {::dwarf_talk_projects::cloth_reason}." = "我会，{::dwarf_talk_projects::cloth_reason}。"
+"That might help; {::dwarf_talk_projects::cloth_reason}." = "也许有用，{::dwarf_talk_projects::cloth_reason}。"
+"I would {::dwarf_talk_projects::cloth_adjustment}." = "我会{::dwarf_talk_projects::cloth_adjustment}。"
+"You could {::dwarf_talk_projects::cloth_adjustment}." = "你可以{::dwarf_talk_projects::cloth_adjustment}。"
+"What if {::dwarf_talk_projects::cloth_obstacle}?" = "要是{::dwarf_talk_projects::cloth_obstacle}，你会怎么调整？"
+"What would you try if {::dwarf_talk_projects::cloth_obstacle}?" = "要是{::dwarf_talk_projects::cloth_obstacle}，你会怎么调整？"
+"How would you change the approach if {::dwarf_talk_projects::cloth_obstacle}?" = "要是{::dwarf_talk_projects::cloth_obstacle}，你会怎么调整？"
+"If you tried {::dwarf_talk_projects::cloth_activity}, {::dwarf_talk_projects::cloth_question}?" = "说到{::dwarf_talk_projects::cloth_activity}，{::dwarf_talk_projects::cloth_question}？"
+"For {::dwarf_talk_projects::cloth_object}, {::dwarf_talk_projects::cloth_question}?" = "说到{::dwarf_talk_projects::cloth_object}，{::dwarf_talk_projects::cloth_question}？"
+"Suppose you were considering {::dwarf_talk_projects::cloth_object}: {::dwarf_talk_projects::cloth_question}?" = "说到{::dwarf_talk_projects::cloth_object}，{::dwarf_talk_projects::cloth_question}？"
+"{::dwarf_talk_projects::cloth_question_cap}?" = "{::dwarf_talk_projects::cloth_question_cap}？"
+"I would rather leave {::dwarf_talk_projects::cloth_label} for another time." = "我想把{::dwarf_talk_projects::cloth_label}留到别的时候再谈。"
+"So I would {::dwarf_talk_projects::cloth_small} before committing to the rest." = "所以我会先{::dwarf_talk_projects::cloth_small}，再决定后面的事。"
+"Could we just {::dwarf_talk_projects::cloth_small}, without turning it into a whole task?" = "能不能先只{::dwarf_talk_projects::cloth_small}，别一下子弄成一整项活？"
+"Just {::dwarf_talk_projects::cloth_small}, then. That would leave the rest of weaving an even strip for another time." = "那就先{::dwarf_talk_projects::cloth_small}。剩下的以后再说。"
+"That would make {::dwarf_talk_projects::cloth_risk} less likely." = "这样就不容易落到{::dwarf_talk_projects::cloth_risk}的地步。"
+
+[[rulesets]]
+name = "cloth_prior"
+[rulesets.rules]
+"compare the width as each row is added" = "每织一行就比一比宽度"
+"check the uneven row before continuing" = "先检查那一行，再接着织"
+
+[[rulesets]]
+name = "company_label"
+[rulesets.rules]
+"a short visit or a large gathering" = "短短探望一次，还是等一场大聚会"
+"finding time without interrupting someone" = "找个不打扰别人的时候"
+
+[[rulesets]]
+name = "company_action"
+[rulesets.rules]
+"make room for one short visit first" = "先腾出时间，短短探望一次"
+"ask when a quiet moment would suit them" = "先问问什么时候安静坐会儿比较方便"
+
+[[rulesets]]
+name = "company_follow"
+[rulesets.rules]
+"ask whether the other person has time before making a plan" = "定计划前，先问问对方有没有空"
+"leave them room to suggest a different time" = "也让对方提个别的时间"
+"ask if they've a moment before pulling up a stool" = "拉凳子坐下前先问问对方有没有空"
+"come back after the work instead of waiting beside them" = "等活忙完再来，省得站在旁边干等"
+
+[[rulesets]]
+name = "company_small"
+[rulesets.rules]
+"leave room for a short conversation" = "留点时间聊几句"
+"ask about a convenient moment" = "问个方便的时候"
+
+[[rulesets]]
+name = "company_risk"
+[rulesets.rules]
+"putting off every chance to talk" = "每次聊天的机会都被推迟"
+"company that feels like another demand" = "陪伴变成另一项负担"
+
+[[rulesets]]
+name = "company_question_cap"
+[rulesets.rules]
+"Would a short visit be better than waiting for a whole gathering" = "与其等所有人聚齐，是不是先见一小会儿更好"
+"How would you make time for company without interrupting someone" = "你会怎么找时间陪人聊聊，又不打扰对方"
+"Would you stop by for a word before trying to get everyone together" = "没凑齐人之前，你会先过去聊两句吗"
+"Would you stop and talk if they were halfway through a job" = "对方手里还有活，你会停下来聊吗"
+
+[[rulesets]]
+name = "company_question"
+[rulesets.rules]
+"would a short visit be better than waiting for a whole gathering" = "与其等所有人聚齐，是不是先见一小会儿更好"
+"how would you make time for company without interrupting someone" = "你会怎么找时间陪人聊聊，又不打扰对方"
+"would you stop by for a word before trying to get everyone together" = "没凑齐人之前，你会先过去聊两句吗"
+"would you stop and talk if they were halfway through a job" = "对方手里还有活，你会停下来聊吗"
+
+[[rulesets]]
+name = "company_reason"
+[rulesets.rules]
+"a visit should leave room for both people to choose" = "探望也该让两个人都有选择的余地"
+"asking for company need not decide someone else's day" = "想找人陪伴，不代表就能替别人安排一天"
+"some folk only have time for a word or two" = "有的人只来得及聊两句"
+"it's easier to talk once their hands are free" = "等对方手里的活忙完，聊起来就容易了"
+
+[[rulesets]]
+name = "company_activity"
+[rulesets.rules]
+"making time for company" = "找时间与人相处"
+
+[[rulesets]]
+name = "company_object"
+[rulesets.rules]
+"a short conversation" = "聊一小会儿"
+"a short family visit" = "和家人短短聚一会儿"
+"a short visit with a friend" = "和朋友短短见一面"
+
+[[rulesets]]
+name = "company_obstacle"
+[rulesets.rules]
+"the other person had no time for even a short visit" = "对方连短短见一面都没空"
+"the suggested moment did not suit them" = "提议的时间不方便"
+
+[[rulesets]]
+name = "company_adjustment"
+[rulesets.rules]
+"leave the invitation open rather than press for an answer" = "先把邀请留着，别催对方答应"
+"let them suggest another time instead of deciding for them" = "让对方另提时间，别替人做主"
+
+[[rulesets]]
+name = "company_text"
+[rulesets.rules]
+"I would {::dwarf_talk_projects::company_action}." = "我会{::dwarf_talk_projects::company_action}。"
+"About {::dwarf_talk_projects::company_label}: I would {::dwarf_talk_projects::company_action}." = "说到{::dwarf_talk_projects::company_label}，我会{::dwarf_talk_projects::company_action}。"
+"For {::dwarf_talk_projects::company_object}, I would {::dwarf_talk_projects::company_action}." = "说到{::dwarf_talk_projects::company_object}，我会{::dwarf_talk_projects::company_action}。"
+"If I tried {::dwarf_talk_projects::company_activity}, I would {::dwarf_talk_projects::company_action}." = "要是试着{::dwarf_talk_projects::company_activity}，我会{::dwarf_talk_projects::company_action}。"
+"I would worry about {::dwarf_talk_projects::company_label}. I would {::dwarf_talk_projects::company_action}." = "我会担心{::dwarf_talk_projects::company_label}。我会{::dwarf_talk_projects::company_action}。"
+"We talked about whether to {::dwarf_talk_projects::company_prior}. For {::dwarf_talk_projects::company_label}, I would {::dwarf_talk_projects::company_action}." = "上次聊过{::dwarf_talk_projects::company_prior}。说到{::dwarf_talk_projects::company_label}，我会{::dwarf_talk_projects::company_action}。"
+"We talked about whether to {::dwarf_talk_projects::company_prior}. {::dwarf_talk_projects::company_question_cap}?" = "上次聊过{::dwarf_talk_projects::company_prior}。{::dwarf_talk_projects::company_question_cap}？"
+"Why would you {::dwarf_talk_projects::company_action}?" = "为什么要{::dwarf_talk_projects::company_action}？"
+"That would help avoid {::dwarf_talk_projects::company_risk}." = "这样就能避免{::dwarf_talk_projects::company_risk}。"
+"What would you check next if {::dwarf_talk_projects::company_obstacle}?" = "要是{::dwarf_talk_projects::company_obstacle}，下一步你会检查什么？"
+"Just {::dwarf_talk_projects::company_small}, before taking on anything more?" = "先{::dwarf_talk_projects::company_small}，别的暂时不动，是吗？"
+"I would want to {::dwarf_talk_projects::company_follow} before going further." = "继续之前，我想先{::dwarf_talk_projects::company_follow}。"
+"Then I would {::dwarf_talk_projects::company_small} before doing anything more." = "那就先{::dwarf_talk_projects::company_small}，再考虑别的。"
+"And would you {::dwarf_talk_projects::company_follow}?" = "那你还会{::dwarf_talk_projects::company_follow}吗？"
+"Would you {::dwarf_talk_projects::company_follow}?" = "你会{::dwarf_talk_projects::company_follow}吗？"
+"Would it help to {::dwarf_talk_projects::company_follow}?" = "试着{::dwarf_talk_projects::company_follow}，会有帮助吗？"
+"Yes; {::dwarf_talk_projects::company_reason}." = "对，{::dwarf_talk_projects::company_reason}。"
+"I would; {::dwarf_talk_projects::company_reason}." = "我会，{::dwarf_talk_projects::company_reason}。"
+"That might help; {::dwarf_talk_projects::company_reason}." = "也许有用，{::dwarf_talk_projects::company_reason}。"
+"I would {::dwarf_talk_projects::company_adjustment}." = "我会{::dwarf_talk_projects::company_adjustment}。"
+"You could {::dwarf_talk_projects::company_adjustment}." = "你可以{::dwarf_talk_projects::company_adjustment}。"
+"What if {::dwarf_talk_projects::company_obstacle}?" = "要是{::dwarf_talk_projects::company_obstacle}，你会怎么调整？"
+"What would you try if {::dwarf_talk_projects::company_obstacle}?" = "要是{::dwarf_talk_projects::company_obstacle}，你会怎么调整？"
+"How would you change the approach if {::dwarf_talk_projects::company_obstacle}?" = "要是{::dwarf_talk_projects::company_obstacle}，你会怎么调整？"
+"If you tried {::dwarf_talk_projects::company_activity}, {::dwarf_talk_projects::company_question}?" = "说到{::dwarf_talk_projects::company_activity}，{::dwarf_talk_projects::company_question}？"
+"For {::dwarf_talk_projects::company_object}, {::dwarf_talk_projects::company_question}?" = "说到{::dwarf_talk_projects::company_object}，{::dwarf_talk_projects::company_question}？"
+"Suppose you were considering {::dwarf_talk_projects::company_object}: {::dwarf_talk_projects::company_question}?" = "说到{::dwarf_talk_projects::company_object}，{::dwarf_talk_projects::company_question}？"
+"{::dwarf_talk_projects::company_question_cap}?" = "{::dwarf_talk_projects::company_question_cap}？"
+"I would rather leave {::dwarf_talk_projects::company_label} for another time." = "我想把{::dwarf_talk_projects::company_label}留到别的时候再谈。"
+"So I would {::dwarf_talk_projects::company_small} before committing to the rest." = "所以我会先{::dwarf_talk_projects::company_small}，再决定后面的事。"
+"Could we just {::dwarf_talk_projects::company_small}, without turning it into a whole task?" = "能不能先只{::dwarf_talk_projects::company_small}，别一下子弄成一整项活？"
+"Just {::dwarf_talk_projects::company_small}, then. That would leave the rest of making time for company for another time." = "那就先{::dwarf_talk_projects::company_small}。剩下的以后再说。"
+"That would make {::dwarf_talk_projects::company_risk} less likely." = "这样就不容易落到{::dwarf_talk_projects::company_risk}的地步。"
+
+[[rulesets]]
+name = "company_prior"
+[rulesets.rules]
+"make room for one short visit first" = "先腾出时间，短短探望一次"
+"ask when a quiet moment would suit them" = "先问问什么时候安静坐会儿比较方便"
+
+[[rulesets]]
+name = "metal_label"
+[rulesets.rules]
+"choosing the bend of a hook" = "金属钩该弯成什么样"
+"keeping room behind the hook" = "给钩子内侧留出空间"
+
+[[rulesets]]
+name = "metal_action"
+[rulesets.rules]
+"compare the bend with the intended shape first" = "先把弯曲和预想的形状对一对"
+"allow for the opening before closing the bend" = "收紧弯曲前，先把开口留足"
+
+[[rulesets]]
+name = "metal_follow"
+[rulesets.rules]
+"look at the bend from the side as well" = "从侧面也看看弯曲"
+"check the opening after adjusting the bend" = "在调整弯曲后再检查开口"
+
+[[rulesets]]
+name = "metal_small"
+[rulesets.rules]
+"compare the bend with a sketch" = "拿草图比较弯曲"
+"mark the opening on a sketch" = "在草图上标出开口"
+
+[[rulesets]]
+name = "metal_risk"
+[rulesets.rules]
+"a smooth hook with the wrong shape" = "钩子很光滑，形状却不对"
+"a hook with no useful opening" = "钩子没有合用的开口"
+
+[[rulesets]]
+name = "metal_question_cap"
+[rulesets.rules]
+"How would you judge the bend before finishing the hook" = "做好金属钩之前，你会怎么判断弯曲的形状"
+"How would you leave room for whatever the hook is meant to hold" = "你会怎么给钩子要挂的东西留出空间"
+
+[[rulesets]]
+name = "metal_question"
+[rulesets.rules]
+"how would you judge the bend before finishing the hook" = "做好金属钩之前，你会怎么判断弯曲的形状"
+"how would you leave room for whatever the hook is meant to hold" = "你会怎么给钩子要挂的东西留出空间"
+
+[[rulesets]]
+name = "metal_reason"
+[rulesets.rules]
+"a neat outline from one angle can hide a twist" = "只从一个角度看着规整，可能会漏掉扭曲"
+"changing the bend also changes the room inside it" = "弯曲一变，里面能容下东西的空间也会跟着变"
+
+[[rulesets]]
+name = "metal_activity"
+[rulesets.rules]
+"shaping a metal hook" = "制作一个金属钩"
+
+[[rulesets]]
+name = "metal_object"
+[rulesets.rules]
+"a small metal hook" = "一个小金属钩"
+
+[[rulesets]]
+name = "metal_obstacle"
+[rulesets.rules]
+"the side view showed a twist" = "侧面看出了扭曲"
+"adjusting the bend left too little room" = "弯曲调好以后，里面剩的空间太小"
+
+[[rulesets]]
+name = "metal_adjustment"
+[rulesets.rules]
+"correct the twist before working on the surface" = "先纠正扭曲，再处理表面"
+"compare the opening with its intended use before bending it further" = "先拿开口和用途对一对，别再急着往里弯"
+
+[[rulesets]]
+name = "metal_text"
+[rulesets.rules]
+"I would {::dwarf_talk_projects::metal_action}." = "我会{::dwarf_talk_projects::metal_action}。"
+"About {::dwarf_talk_projects::metal_label}: I would {::dwarf_talk_projects::metal_action}." = "说到{::dwarf_talk_projects::metal_label}，我会{::dwarf_talk_projects::metal_action}。"
+"For {::dwarf_talk_projects::metal_object}, I would {::dwarf_talk_projects::metal_action}." = "说到{::dwarf_talk_projects::metal_object}，我会{::dwarf_talk_projects::metal_action}。"
+"If I tried {::dwarf_talk_projects::metal_activity}, I would {::dwarf_talk_projects::metal_action}." = "要是试着{::dwarf_talk_projects::metal_activity}，我会{::dwarf_talk_projects::metal_action}。"
+"I would worry about {::dwarf_talk_projects::metal_label}. I would {::dwarf_talk_projects::metal_action}." = "我会担心{::dwarf_talk_projects::metal_label}。我会{::dwarf_talk_projects::metal_action}。"
+"We talked about whether to {::dwarf_talk_projects::metal_prior}. For {::dwarf_talk_projects::metal_label}, I would {::dwarf_talk_projects::metal_action}." = "上次聊过{::dwarf_talk_projects::metal_prior}。说到{::dwarf_talk_projects::metal_label}，我会{::dwarf_talk_projects::metal_action}。"
+"We talked about whether to {::dwarf_talk_projects::metal_prior}. {::dwarf_talk_projects::metal_question_cap}?" = "上次聊过{::dwarf_talk_projects::metal_prior}。{::dwarf_talk_projects::metal_question_cap}？"
+"Why would you {::dwarf_talk_projects::metal_action}?" = "为什么要{::dwarf_talk_projects::metal_action}？"
+"That would help avoid {::dwarf_talk_projects::metal_risk}." = "这样就能避免{::dwarf_talk_projects::metal_risk}。"
+"What would you check next if {::dwarf_talk_projects::metal_obstacle}?" = "要是{::dwarf_talk_projects::metal_obstacle}，下一步你会检查什么？"
+"Just {::dwarf_talk_projects::metal_small}, before taking on anything more?" = "先{::dwarf_talk_projects::metal_small}，别的暂时不动，是吗？"
+"I would want to {::dwarf_talk_projects::metal_follow} before going further." = "继续之前，我想先{::dwarf_talk_projects::metal_follow}。"
+"Then I would {::dwarf_talk_projects::metal_small} before doing anything more." = "那就先{::dwarf_talk_projects::metal_small}，再考虑别的。"
+"And would you {::dwarf_talk_projects::metal_follow}?" = "那你还会{::dwarf_talk_projects::metal_follow}吗？"
+"Would you {::dwarf_talk_projects::metal_follow}?" = "你会{::dwarf_talk_projects::metal_follow}吗？"
+"Would it help to {::dwarf_talk_projects::metal_follow}?" = "试着{::dwarf_talk_projects::metal_follow}，会有帮助吗？"
+"Yes; {::dwarf_talk_projects::metal_reason}." = "对，{::dwarf_talk_projects::metal_reason}。"
+"I would; {::dwarf_talk_projects::metal_reason}." = "我会，{::dwarf_talk_projects::metal_reason}。"
+"That might help; {::dwarf_talk_projects::metal_reason}." = "也许有用，{::dwarf_talk_projects::metal_reason}。"
+"I would {::dwarf_talk_projects::metal_adjustment}." = "我会{::dwarf_talk_projects::metal_adjustment}。"
+"You could {::dwarf_talk_projects::metal_adjustment}." = "你可以{::dwarf_talk_projects::metal_adjustment}。"
+"What if {::dwarf_talk_projects::metal_obstacle}?" = "要是{::dwarf_talk_projects::metal_obstacle}，你会怎么调整？"
+"What would you try if {::dwarf_talk_projects::metal_obstacle}?" = "要是{::dwarf_talk_projects::metal_obstacle}，你会怎么调整？"
+"How would you change the approach if {::dwarf_talk_projects::metal_obstacle}?" = "要是{::dwarf_talk_projects::metal_obstacle}，你会怎么调整？"
+"If you tried {::dwarf_talk_projects::metal_activity}, {::dwarf_talk_projects::metal_question}?" = "说到{::dwarf_talk_projects::metal_activity}，{::dwarf_talk_projects::metal_question}？"
+"For {::dwarf_talk_projects::metal_object}, {::dwarf_talk_projects::metal_question}?" = "说到{::dwarf_talk_projects::metal_object}，{::dwarf_talk_projects::metal_question}？"
+"Suppose you were considering {::dwarf_talk_projects::metal_object}: {::dwarf_talk_projects::metal_question}?" = "说到{::dwarf_talk_projects::metal_object}，{::dwarf_talk_projects::metal_question}？"
+"{::dwarf_talk_projects::metal_question_cap}?" = "{::dwarf_talk_projects::metal_question_cap}？"
+"I would rather leave {::dwarf_talk_projects::metal_label} for another time." = "我想把{::dwarf_talk_projects::metal_label}留到别的时候再谈。"
+"So I would {::dwarf_talk_projects::metal_small} before committing to the rest." = "所以我会先{::dwarf_talk_projects::metal_small}，再决定后面的事。"
+"Could we just {::dwarf_talk_projects::metal_small}, without turning it into a whole task?" = "能不能先只{::dwarf_talk_projects::metal_small}，别一下子弄成一整项活？"
+"Just {::dwarf_talk_projects::metal_small}, then. That would leave the rest of shaping a metal hook for another time." = "那就先{::dwarf_talk_projects::metal_small}。剩下的以后再说。"
+"That would make {::dwarf_talk_projects::metal_risk} less likely." = "这样就不容易落到{::dwarf_talk_projects::metal_risk}的地步。"
+
+[[rulesets]]
+name = "metal_prior"
+[rulesets.rules]
+"compare the bend with the intended shape first" = "先把弯曲和预想的形状对一对"
+"allow for the opening before closing the bend" = "收紧弯曲前，先把开口留足"
+
+[[rulesets]]
+name = "pottery_label"
+[rulesets.rules]
+"an uneven bowl rim" = "碗口高低不齐"
+"keeping the bowl steady" = "让碗放得稳"
+
+[[rulesets]]
+name = "pottery_action"
+[rulesets.rules]
+"find the high and low spots before trimming" = "先找出高低各处，再动手修"
+"inspect the base before changing the rim" = "先检查碗底，别急着动碗口"
+
+[[rulesets]]
+name = "pottery_follow"
+[rulesets.rules]
+"check the rim from more than one side" = "从不止一个方向检查碗口"
+"test the base again after adjusting it" = "调整碗底以后再试稳不稳"
+
+[[rulesets]]
+name = "pottery_small"
+[rulesets.rules]
+"compare the height around the rim" = "绕着碗口比一比高度"
+"check where the base touches" = "看碗底在哪里接触桌面"
+
+[[rulesets]]
+name = "pottery_risk"
+[rulesets.rules]
+"a shallower bowl than you intended" = "碗比原本打算做的浅了"
+"a neat rim on a bowl that still rocks" = "碗口很齐，碗却还是晃"
+
+[[rulesets]]
+name = "pottery_question_cap"
+[rulesets.rules]
+"How would you check the rim before cutting it lower" = "把碗口削低之前，你会怎么检查"
+"What would you check if the bowl rocked on a flat surface" = "碗放在平面上还会晃，你会先检查什么"
+
+[[rulesets]]
+name = "pottery_question"
+[rulesets.rules]
+"how would you check the rim before cutting it lower" = "把碗口削低之前，你会怎么检查"
+"what would you check if the bowl rocked on a flat surface" = "碗放在平面上还会晃，你会先检查什么"
+
+[[rulesets]]
+name = "pottery_reason"
+[rulesets.rules]
+"one view can hide a low spot on the far side" = "只从一面看，容易漏掉背面的低处"
+"a change on one side can shift where the bowl rests" = "改动一边，碗支撑的位置也会变"
+
+[[rulesets]]
+name = "pottery_activity"
+[rulesets.rules]
+"shaping a clay bowl" = "做一个陶碗"
+
+[[rulesets]]
+name = "pottery_object"
+[rulesets.rules]
+"a small clay bowl" = "一个小陶碗"
+
+[[rulesets]]
+name = "pottery_obstacle"
+[rulesets.rules]
+"the far side still looked low" = "背面还是显得低了"
+"the bowl still rocked after that adjustment" = "调好以后碗还是晃"
+
+[[rulesets]]
+name = "pottery_adjustment"
+[rulesets.rules]
+"turn the bowl and compare that spot before lowering the whole rim" = "转过碗来比一比那一处，别把整个碗口都削低"
+"check the new contact points before changing the base again" = "先检查新的接触点，再决定要不要改碗底"
+
+[[rulesets]]
+name = "pottery_text"
+[rulesets.rules]
+"I would {::dwarf_talk_projects::pottery_action}." = "我会{::dwarf_talk_projects::pottery_action}。"
+"About {::dwarf_talk_projects::pottery_label}: I would {::dwarf_talk_projects::pottery_action}." = "说到{::dwarf_talk_projects::pottery_label}，我会{::dwarf_talk_projects::pottery_action}。"
+"For {::dwarf_talk_projects::pottery_object}, I would {::dwarf_talk_projects::pottery_action}." = "说到{::dwarf_talk_projects::pottery_object}，我会{::dwarf_talk_projects::pottery_action}。"
+"If I tried {::dwarf_talk_projects::pottery_activity}, I would {::dwarf_talk_projects::pottery_action}." = "要是试着{::dwarf_talk_projects::pottery_activity}，我会{::dwarf_talk_projects::pottery_action}。"
+"I would worry about {::dwarf_talk_projects::pottery_label}. I would {::dwarf_talk_projects::pottery_action}." = "我会担心{::dwarf_talk_projects::pottery_label}。我会{::dwarf_talk_projects::pottery_action}。"
+"We talked about whether to {::dwarf_talk_projects::pottery_prior}. For {::dwarf_talk_projects::pottery_label}, I would {::dwarf_talk_projects::pottery_action}." = "上次聊过{::dwarf_talk_projects::pottery_prior}。说到{::dwarf_talk_projects::pottery_label}，我会{::dwarf_talk_projects::pottery_action}。"
+"We talked about whether to {::dwarf_talk_projects::pottery_prior}. {::dwarf_talk_projects::pottery_question_cap}?" = "上次聊过{::dwarf_talk_projects::pottery_prior}。{::dwarf_talk_projects::pottery_question_cap}？"
+"Why would you {::dwarf_talk_projects::pottery_action}?" = "为什么要{::dwarf_talk_projects::pottery_action}？"
+"That would help avoid {::dwarf_talk_projects::pottery_risk}." = "这样就能避免{::dwarf_talk_projects::pottery_risk}。"
+"What would you check next if {::dwarf_talk_projects::pottery_obstacle}?" = "要是{::dwarf_talk_projects::pottery_obstacle}，下一步你会检查什么？"
+"Just {::dwarf_talk_projects::pottery_small}, before taking on anything more?" = "先{::dwarf_talk_projects::pottery_small}，别的暂时不动，是吗？"
+"I would want to {::dwarf_talk_projects::pottery_follow} before going further." = "继续之前，我想先{::dwarf_talk_projects::pottery_follow}。"
+"Then I would {::dwarf_talk_projects::pottery_small} before doing anything more." = "那就先{::dwarf_talk_projects::pottery_small}，再考虑别的。"
+"And would you {::dwarf_talk_projects::pottery_follow}?" = "那你还会{::dwarf_talk_projects::pottery_follow}吗？"
+"Would you {::dwarf_talk_projects::pottery_follow}?" = "你会{::dwarf_talk_projects::pottery_follow}吗？"
+"Would it help to {::dwarf_talk_projects::pottery_follow}?" = "试着{::dwarf_talk_projects::pottery_follow}，会有帮助吗？"
+"Yes; {::dwarf_talk_projects::pottery_reason}." = "对，{::dwarf_talk_projects::pottery_reason}。"
+"I would; {::dwarf_talk_projects::pottery_reason}." = "我会，{::dwarf_talk_projects::pottery_reason}。"
+"That might help; {::dwarf_talk_projects::pottery_reason}." = "也许有用，{::dwarf_talk_projects::pottery_reason}。"
+"I would {::dwarf_talk_projects::pottery_adjustment}." = "我会{::dwarf_talk_projects::pottery_adjustment}。"
+"You could {::dwarf_talk_projects::pottery_adjustment}." = "你可以{::dwarf_talk_projects::pottery_adjustment}。"
+"What if {::dwarf_talk_projects::pottery_obstacle}?" = "要是{::dwarf_talk_projects::pottery_obstacle}，你会怎么调整？"
+"What would you try if {::dwarf_talk_projects::pottery_obstacle}?" = "要是{::dwarf_talk_projects::pottery_obstacle}，你会怎么调整？"
+"How would you change the approach if {::dwarf_talk_projects::pottery_obstacle}?" = "要是{::dwarf_talk_projects::pottery_obstacle}，你会怎么调整？"
+"If you tried {::dwarf_talk_projects::pottery_activity}, {::dwarf_talk_projects::pottery_question}?" = "说到{::dwarf_talk_projects::pottery_activity}，{::dwarf_talk_projects::pottery_question}？"
+"For {::dwarf_talk_projects::pottery_object}, {::dwarf_talk_projects::pottery_question}?" = "说到{::dwarf_talk_projects::pottery_object}，{::dwarf_talk_projects::pottery_question}？"
+"Suppose you were considering {::dwarf_talk_projects::pottery_object}: {::dwarf_talk_projects::pottery_question}?" = "说到{::dwarf_talk_projects::pottery_object}，{::dwarf_talk_projects::pottery_question}？"
+"{::dwarf_talk_projects::pottery_question_cap}?" = "{::dwarf_talk_projects::pottery_question_cap}？"
+"I would rather leave {::dwarf_talk_projects::pottery_label} for another time." = "我想把{::dwarf_talk_projects::pottery_label}留到别的时候再谈。"
+"So I would {::dwarf_talk_projects::pottery_small} before committing to the rest." = "所以我会先{::dwarf_talk_projects::pottery_small}，再决定后面的事。"
+"Could we just {::dwarf_talk_projects::pottery_small}, without turning it into a whole task?" = "能不能先只{::dwarf_talk_projects::pottery_small}，别一下子弄成一整项活？"
+"Just {::dwarf_talk_projects::pottery_small}, then. That would leave the rest of shaping a clay bowl for another time." = "那就先{::dwarf_talk_projects::pottery_small}。剩下的以后再说。"
+"That would make {::dwarf_talk_projects::pottery_risk} less likely." = "这样就不容易落到{::dwarf_talk_projects::pottery_risk}的地步。"
+
+[[rulesets]]
+name = "pottery_prior"
+[rulesets.rules]
+"find the high and low spots before trimming" = "先找出高低各处，再动手修"
+"inspect the base before changing the rim" = "先检查碗底，别急着动碗口"
+
+[[rulesets]]
+name = "rest_label"
+[rulesets.rules]
+"leaving a stopping point" = "给活计定个停手的时候"
+"keeping a break free of new tasks" = "别往休息里塞新活"
+
+[[rulesets]]
+name = "rest_action"
+[rulesets.rules]
+"choose one stopping point in advance" = "先定下一个停手的地方"
+"leave a little time without a task attached" = "留出一点不带任务的时间"
+
+[[rulesets]]
+name = "rest_follow"
+[rulesets.rules]
+"leave the next task for after the break" = "把下一件事留到休息以后"
+"ask before turning that moment into another plan" = "把那点空闲变成新计划之前，先问一声"
+
+[[rulesets]]
+name = "rest_small"
+[rulesets.rules]
+"choose a stopping point" = "定好什么时候停"
+"leave one quiet moment unplanned" = "留一小段不安排事情的安静时间"
+
+[[rulesets]]
+name = "rest_risk"
+[rulesets.rules]
+"a break that never starts" = "休息永远轮不到开始"
+"a different list of work instead of a break" = "休息变成另一张活计清单"
+
+[[rulesets]]
+name = "rest_question_cap"
+[rulesets.rules]
+"Would you choose a stopping point before starting another task" = "开始下一件事之前，你会先定好什么时候停吗"
+"Would you leave a break unplanned or fill it with small errands" = "你会让休息空下来，还是塞些小差事进去"
+
+[[rulesets]]
+name = "rest_question"
+[rulesets.rules]
+"would you choose a stopping point before starting another task" = "开始下一件事之前，你会先定好什么时候停吗"
+"would you leave a break unplanned or fill it with small errands" = "你会让休息空下来，还是塞些小差事进去"
+
+[[rulesets]]
+name = "rest_reason"
+[rulesets.rules]
+"finishing one thing need not mean beginning the next" = "做完一件事，不一定就得马上开下一件"
+"even a small task can use the moment meant for rest" = "再小的差事，也可能占掉原本用来休息的时间"
+
+[[rulesets]]
+name = "rest_activity"
+[rulesets.rules]
+"leaving room to rest" = "给休息留点时间"
+
+[[rulesets]]
+name = "rest_object"
+[rulesets.rules]
+"a short break" = "一次短暂的休息"
+
+[[rulesets]]
+name = "rest_obstacle"
+[rulesets.rules]
+"another task appeared at that stopping point" = "到了该停的时候，又冒出一件活"
+"someone suggested an errand during the break" = "有人提议休息时顺便跑个腿"
+
+[[rulesets]]
+name = "rest_adjustment"
+[rulesets.rules]
+"leave it for later rather than move the stopping point again" = "先把它留到以后，别再把停手的时候往后挪"
+"ask whether it could wait instead of agreeing at once" = "先问问能不能等一等，别马上就应下来"
+
+[[rulesets]]
+name = "rest_text"
+[rulesets.rules]
+"I would {::dwarf_talk_projects::rest_action}." = "我会{::dwarf_talk_projects::rest_action}。"
+"About {::dwarf_talk_projects::rest_label}: I would {::dwarf_talk_projects::rest_action}." = "说到{::dwarf_talk_projects::rest_label}，我会{::dwarf_talk_projects::rest_action}。"
+"For {::dwarf_talk_projects::rest_object}, I would {::dwarf_talk_projects::rest_action}." = "说到{::dwarf_talk_projects::rest_object}，我会{::dwarf_talk_projects::rest_action}。"
+"If I tried {::dwarf_talk_projects::rest_activity}, I would {::dwarf_talk_projects::rest_action}." = "要是试着{::dwarf_talk_projects::rest_activity}，我会{::dwarf_talk_projects::rest_action}。"
+"I would worry about {::dwarf_talk_projects::rest_label}. I would {::dwarf_talk_projects::rest_action}." = "我会担心{::dwarf_talk_projects::rest_label}。我会{::dwarf_talk_projects::rest_action}。"
+"We talked about whether to {::dwarf_talk_projects::rest_prior}. For {::dwarf_talk_projects::rest_label}, I would {::dwarf_talk_projects::rest_action}." = "上次聊过{::dwarf_talk_projects::rest_prior}。说到{::dwarf_talk_projects::rest_label}，我会{::dwarf_talk_projects::rest_action}。"
+"We talked about whether to {::dwarf_talk_projects::rest_prior}. {::dwarf_talk_projects::rest_question_cap}?" = "上次聊过{::dwarf_talk_projects::rest_prior}。{::dwarf_talk_projects::rest_question_cap}？"
+"Why would you {::dwarf_talk_projects::rest_action}?" = "为什么要{::dwarf_talk_projects::rest_action}？"
+"That would help avoid {::dwarf_talk_projects::rest_risk}." = "这样就能避免{::dwarf_talk_projects::rest_risk}。"
+"What would you check next if {::dwarf_talk_projects::rest_obstacle}?" = "要是{::dwarf_talk_projects::rest_obstacle}，下一步你会检查什么？"
+"Just {::dwarf_talk_projects::rest_small}, before taking on anything more?" = "先{::dwarf_talk_projects::rest_small}，别的暂时不动，是吗？"
+"I would want to {::dwarf_talk_projects::rest_follow} before going further." = "继续之前，我想先{::dwarf_talk_projects::rest_follow}。"
+"Then I would {::dwarf_talk_projects::rest_small} before doing anything more." = "那就先{::dwarf_talk_projects::rest_small}，再考虑别的。"
+"And would you {::dwarf_talk_projects::rest_follow}?" = "那你还会{::dwarf_talk_projects::rest_follow}吗？"
+"Would you {::dwarf_talk_projects::rest_follow}?" = "你会{::dwarf_talk_projects::rest_follow}吗？"
+"Would it help to {::dwarf_talk_projects::rest_follow}?" = "试着{::dwarf_talk_projects::rest_follow}，会有帮助吗？"
+"Yes; {::dwarf_talk_projects::rest_reason}." = "对，{::dwarf_talk_projects::rest_reason}。"
+"I would; {::dwarf_talk_projects::rest_reason}." = "我会，{::dwarf_talk_projects::rest_reason}。"
+"That might help; {::dwarf_talk_projects::rest_reason}." = "也许有用，{::dwarf_talk_projects::rest_reason}。"
+"I would {::dwarf_talk_projects::rest_adjustment}." = "我会{::dwarf_talk_projects::rest_adjustment}。"
+"You could {::dwarf_talk_projects::rest_adjustment}." = "你可以{::dwarf_talk_projects::rest_adjustment}。"
+"What if {::dwarf_talk_projects::rest_obstacle}?" = "要是{::dwarf_talk_projects::rest_obstacle}，你会怎么调整？"
+"What would you try if {::dwarf_talk_projects::rest_obstacle}?" = "要是{::dwarf_talk_projects::rest_obstacle}，你会怎么调整？"
+"How would you change the approach if {::dwarf_talk_projects::rest_obstacle}?" = "要是{::dwarf_talk_projects::rest_obstacle}，你会怎么调整？"
+"If you tried {::dwarf_talk_projects::rest_activity}, {::dwarf_talk_projects::rest_question}?" = "说到{::dwarf_talk_projects::rest_activity}，{::dwarf_talk_projects::rest_question}？"
+"For {::dwarf_talk_projects::rest_object}, {::dwarf_talk_projects::rest_question}?" = "说到{::dwarf_talk_projects::rest_object}，{::dwarf_talk_projects::rest_question}？"
+"Suppose you were considering {::dwarf_talk_projects::rest_object}: {::dwarf_talk_projects::rest_question}?" = "说到{::dwarf_talk_projects::rest_object}，{::dwarf_talk_projects::rest_question}？"
+"{::dwarf_talk_projects::rest_question_cap}?" = "{::dwarf_talk_projects::rest_question_cap}？"
+"I would rather leave {::dwarf_talk_projects::rest_label} for another time." = "我想把{::dwarf_talk_projects::rest_label}留到别的时候再谈。"
+"So I would {::dwarf_talk_projects::rest_small} before committing to the rest." = "所以我会先{::dwarf_talk_projects::rest_small}，再决定后面的事。"
+"Could we just {::dwarf_talk_projects::rest_small}, without turning it into a whole task?" = "能不能先只{::dwarf_talk_projects::rest_small}，别一下子弄成一整项活？"
+"Just {::dwarf_talk_projects::rest_small}, then. That would leave the rest of leaving room to rest for another time." = "那就先{::dwarf_talk_projects::rest_small}。剩下的以后再说。"
+"Just {::dwarf_talk_projects::rest_small}, then. I would leave another task for later." = "那就先{::dwarf_talk_projects::rest_small}。别的活留到歇过再说。"
+"That would make {::dwarf_talk_projects::rest_risk} less likely." = "这样就不容易落到{::dwarf_talk_projects::rest_risk}的地步。"
+
+[[rulesets]]
+name = "rest_prior"
+[rulesets.rules]
+"choose one stopping point in advance" = "先定下一个停手的地方"
+"leave a little time without a task attached" = "留出一点不带任务的时间"
+
+[[rulesets]]
+name = "stone_label"
+[rulesets.rules]
+"an edge becoming uneven" = "边缘越修越不齐"
+"deciding which face to finish first" = "先修哪一个面"
+
+[[rulesets]]
+name = "stone_action"
+[rulesets.rules]
+"mark one reference edge first" = "先标出一条基准边"
+"settle the outline before the final finish" = "先定好轮廓，再做最后的表面处理"
+
+[[rulesets]]
+name = "stone_follow"
+[rulesets.rules]
+"compare the next edge with the reference" = "拿下一条边和基准比较"
+"check the outline before polishing" = "在抛光前再核对轮廓"
+
+[[rulesets]]
+name = "stone_small"
+[rulesets.rules]
+"mark a reference edge" = "标好基准边"
+"mark the outline" = "画出轮廓"
+
+[[rulesets]]
+name = "stone_risk"
+[rulesets.rules]
+"a smaller block with the same crooked edge" = "石块变小了，歪边却还在"
+"a finished surface that still has to be cut back" = "已经处理好的表面又得切掉一块"
+
+[[rulesets]]
+name = "stone_question_cap"
+[rulesets.rules]
+"What would you check before taking more stone off" = "继续削石头之前，你会先检查什么"
+"Would you shape the outline before polishing a face" = "你会先定好轮廓，再抛光表面吗"
+
+[[rulesets]]
+name = "stone_question"
+[rulesets.rules]
+"what would you check before taking more stone off" = "继续削石头之前，你会先检查什么"
+"would you shape the outline before polishing a face" = "你会先定好轮廓，再抛光表面吗"
+
+[[rulesets]]
+name = "stone_reason"
+[rulesets.rules]
+"changing both edges at once makes it harder to see which one drifted" = "两条边一起改，就更难看出究竟哪一条偏了"
+"polishing cannot put a chipped corner back" = "抛得再亮，也补不回崩掉的角"
+
+[[rulesets]]
+name = "stone_activity"
+[rulesets.rules]
+"shaping an even stone edge" = "修出一条平整的石边"
+
+[[rulesets]]
+name = "stone_object"
+[rulesets.rules]
+"a small stone block" = "一小块石料"
+
+[[rulesets]]
+name = "stone_obstacle"
+[rulesets.rules]
+"the next edge still drifted from the reference" = "下一条边还是偏离了基准"
+"the outline showed a chipped corner" = "轮廓上露出了一个崩角"
+
+[[rulesets]]
+name = "stone_adjustment"
+[rulesets.rules]
+"check the mark before cutting the block any smaller" = "先检查标线，别急着把石块越削越小"
+"revise the outline before spending time on the polish" = "先改好轮廓，再花工夫抛光"
+
+[[rulesets]]
+name = "stone_text"
+[rulesets.rules]
+"I would {::dwarf_talk_projects::stone_action}." = "我会{::dwarf_talk_projects::stone_action}。"
+"About {::dwarf_talk_projects::stone_label}: I would {::dwarf_talk_projects::stone_action}." = "说到{::dwarf_talk_projects::stone_label}，我会{::dwarf_talk_projects::stone_action}。"
+"For {::dwarf_talk_projects::stone_object}, I would {::dwarf_talk_projects::stone_action}." = "说到{::dwarf_talk_projects::stone_object}，我会{::dwarf_talk_projects::stone_action}。"
+"If I tried {::dwarf_talk_projects::stone_activity}, I would {::dwarf_talk_projects::stone_action}." = "要是试着{::dwarf_talk_projects::stone_activity}，我会{::dwarf_talk_projects::stone_action}。"
+"I would worry about {::dwarf_talk_projects::stone_label}. I would {::dwarf_talk_projects::stone_action}." = "我会担心{::dwarf_talk_projects::stone_label}。我会{::dwarf_talk_projects::stone_action}。"
+"We talked about whether to {::dwarf_talk_projects::stone_prior}. For {::dwarf_talk_projects::stone_label}, I would {::dwarf_talk_projects::stone_action}." = "上次聊过{::dwarf_talk_projects::stone_prior}。说到{::dwarf_talk_projects::stone_label}，我会{::dwarf_talk_projects::stone_action}。"
+"We talked about whether to {::dwarf_talk_projects::stone_prior}. {::dwarf_talk_projects::stone_question_cap}?" = "上次聊过{::dwarf_talk_projects::stone_prior}。{::dwarf_talk_projects::stone_question_cap}？"
+"Why would you {::dwarf_talk_projects::stone_action}?" = "为什么要{::dwarf_talk_projects::stone_action}？"
+"That would help avoid {::dwarf_talk_projects::stone_risk}." = "这样就能避免{::dwarf_talk_projects::stone_risk}。"
+"What would you check next if {::dwarf_talk_projects::stone_obstacle}?" = "要是{::dwarf_talk_projects::stone_obstacle}，下一步你会检查什么？"
+"Just {::dwarf_talk_projects::stone_small}, before taking on anything more?" = "先{::dwarf_talk_projects::stone_small}，别的暂时不动，是吗？"
+"I would want to {::dwarf_talk_projects::stone_follow} before going further." = "继续之前，我想先{::dwarf_talk_projects::stone_follow}。"
+"Then I would {::dwarf_talk_projects::stone_small} before doing anything more." = "那就先{::dwarf_talk_projects::stone_small}，再考虑别的。"
+"And would you {::dwarf_talk_projects::stone_follow}?" = "那你还会{::dwarf_talk_projects::stone_follow}吗？"
+"Would you {::dwarf_talk_projects::stone_follow}?" = "你会{::dwarf_talk_projects::stone_follow}吗？"
+"Would it help to {::dwarf_talk_projects::stone_follow}?" = "试着{::dwarf_talk_projects::stone_follow}，会有帮助吗？"
+"Yes; {::dwarf_talk_projects::stone_reason}." = "对，{::dwarf_talk_projects::stone_reason}。"
+"I would; {::dwarf_talk_projects::stone_reason}." = "我会，{::dwarf_talk_projects::stone_reason}。"
+"That might help; {::dwarf_talk_projects::stone_reason}." = "也许有用，{::dwarf_talk_projects::stone_reason}。"
+"I would {::dwarf_talk_projects::stone_adjustment}." = "我会{::dwarf_talk_projects::stone_adjustment}。"
+"You could {::dwarf_talk_projects::stone_adjustment}." = "你可以{::dwarf_talk_projects::stone_adjustment}。"
+"What if {::dwarf_talk_projects::stone_obstacle}?" = "要是{::dwarf_talk_projects::stone_obstacle}，你会怎么调整？"
+"What would you try if {::dwarf_talk_projects::stone_obstacle}?" = "要是{::dwarf_talk_projects::stone_obstacle}，你会怎么调整？"
+"How would you change the approach if {::dwarf_talk_projects::stone_obstacle}?" = "要是{::dwarf_talk_projects::stone_obstacle}，你会怎么调整？"
+"If you tried {::dwarf_talk_projects::stone_activity}, {::dwarf_talk_projects::stone_question}?" = "说到{::dwarf_talk_projects::stone_activity}，{::dwarf_talk_projects::stone_question}？"
+"For {::dwarf_talk_projects::stone_object}, {::dwarf_talk_projects::stone_question}?" = "说到{::dwarf_talk_projects::stone_object}，{::dwarf_talk_projects::stone_question}？"
+"Suppose you were considering {::dwarf_talk_projects::stone_object}: {::dwarf_talk_projects::stone_question}?" = "说到{::dwarf_talk_projects::stone_object}，{::dwarf_talk_projects::stone_question}？"
+"{::dwarf_talk_projects::stone_question_cap}?" = "{::dwarf_talk_projects::stone_question_cap}？"
+"I would rather leave {::dwarf_talk_projects::stone_label} for another time." = "我想把{::dwarf_talk_projects::stone_label}留到别的时候再谈。"
+"So I would {::dwarf_talk_projects::stone_small} before committing to the rest." = "所以我会先{::dwarf_talk_projects::stone_small}，再决定后面的事。"
+"Could we just {::dwarf_talk_projects::stone_small}, without turning it into a whole task?" = "能不能先只{::dwarf_talk_projects::stone_small}，别一下子弄成一整项活？"
+"Just {::dwarf_talk_projects::stone_small}, then. That would leave the rest of shaping an even stone edge for another time." = "那就先{::dwarf_talk_projects::stone_small}。剩下的以后再说。"
+"That would make {::dwarf_talk_projects::stone_risk} less likely." = "这样就不容易落到{::dwarf_talk_projects::stone_risk}的地步。"
+
+[[rulesets]]
+name = "stone_prior"
+[rulesets.rules]
+"mark one reference edge first" = "先标出一条基准边"
+"settle the outline before the final finish" = "先定好轮廓，再做最后的表面处理"
+
+[[rulesets]]
+name = "wood_label"
+[rulesets.rules]
+"a lid catching at one corner" = "盒盖在某个角卡住"
+"finishing the inside of the box" = "盒子内侧的收尾"
+
+[[rulesets]]
+name = "wood_action"
+[rulesets.rules]
+"test the corners one at a time" = "把几个角逐个试一遍"
+"finish the hard-to-reach surfaces first" = "先处理那些装好后难够到的表面"
+
+[[rulesets]]
+name = "wood_follow"
+[rulesets.rules]
+"test the fit again after each cut" = "每削一次就重新试试接合"
+"check that the joints still meet after finishing" = "在处理完表面后，再检查接缝还合不合"
+
+[[rulesets]]
+name = "wood_small"
+[rulesets.rules]
+"test one corner" = "试一个角"
+"check which surfaces would be hidden" = "看哪些表面装好后会被遮住"
+
+[[rulesets]]
+name = "wood_risk"
+[rulesets.rules]
+"a loose lid" = "盒盖变得松松垮垮"
+"corners that are awkward to reach" = "角落变得很难够到"
+
+[[rulesets]]
+name = "wood_question_cap"
+[rulesets.rules]
+"How would you find which corner is catching" = "你会怎么找出究竟是哪个角卡住了"
+"Would you finish the inside before putting the box together" = "你会先把内侧处理好，再把盒子装起来吗"
+
+[[rulesets]]
+name = "wood_question"
+[rulesets.rules]
+"how would you find which corner is catching" = "你会怎么找出究竟是哪个角卡住了"
+"would you finish the inside before putting the box together" = "你会先把内侧处理好，再把盒子装起来吗"
+
+[[rulesets]]
+name = "wood_reason"
+[rulesets.rules]
+"it is easier to take another shaving off than put wood back" = "再削薄一点容易，想把木头添回去可就难了"
+"a smooth surface is little help if the parts no longer fit" = "零件要是合不上，表面再光滑也没多大用处"
+
+[[rulesets]]
+name = "wood_activity"
+[rulesets.rules]
+"making a small box" = "做一个小盒子"
+
+[[rulesets]]
+name = "wood_object"
+[rulesets.rules]
+"a small box" = "一个小盒子"
+
+[[rulesets]]
+name = "wood_obstacle"
+[rulesets.rules]
+"the lid still caught at that corner" = "盒盖在那个角还是卡住"
+"a finished joint no longer met cleanly" = "处理好的接缝再也合不严了"
+
+[[rulesets]]
+name = "wood_adjustment"
+[rulesets.rules]
+"mark where it touched before taking off another shaving" = "先标出接触的位置，再决定削哪里"
+"check the meeting surfaces before smoothing anything else" = "先检查接合面，别急着再打磨其他地方"
+
+[[rulesets]]
+name = "wood_text"
+[rulesets.rules]
+"I would {::dwarf_talk_projects::wood_action}." = "我会{::dwarf_talk_projects::wood_action}。"
+"About {::dwarf_talk_projects::wood_label}: I would {::dwarf_talk_projects::wood_action}." = "说到{::dwarf_talk_projects::wood_label}，我会{::dwarf_talk_projects::wood_action}。"
+"For {::dwarf_talk_projects::wood_object}, I would {::dwarf_talk_projects::wood_action}." = "说到{::dwarf_talk_projects::wood_object}，我会{::dwarf_talk_projects::wood_action}。"
+"If I tried {::dwarf_talk_projects::wood_activity}, I would {::dwarf_talk_projects::wood_action}." = "要是试着{::dwarf_talk_projects::wood_activity}，我会{::dwarf_talk_projects::wood_action}。"
+"I would worry about {::dwarf_talk_projects::wood_label}. I would {::dwarf_talk_projects::wood_action}." = "我会担心{::dwarf_talk_projects::wood_label}。我会{::dwarf_talk_projects::wood_action}。"
+"We talked about whether to {::dwarf_talk_projects::wood_prior}. For {::dwarf_talk_projects::wood_label}, I would {::dwarf_talk_projects::wood_action}." = "上次聊过{::dwarf_talk_projects::wood_prior}。说到{::dwarf_talk_projects::wood_label}，我会{::dwarf_talk_projects::wood_action}。"
+"We talked about whether to {::dwarf_talk_projects::wood_prior}. {::dwarf_talk_projects::wood_question_cap}?" = "上次聊过{::dwarf_talk_projects::wood_prior}。{::dwarf_talk_projects::wood_question_cap}？"
+"Why would you {::dwarf_talk_projects::wood_action}?" = "为什么要{::dwarf_talk_projects::wood_action}？"
+"That would help avoid {::dwarf_talk_projects::wood_risk}." = "这样就能避免{::dwarf_talk_projects::wood_risk}。"
+"What would you check next if {::dwarf_talk_projects::wood_obstacle}?" = "要是{::dwarf_talk_projects::wood_obstacle}，下一步你会检查什么？"
+"Just {::dwarf_talk_projects::wood_small}, before taking on anything more?" = "先{::dwarf_talk_projects::wood_small}，别的暂时不动，是吗？"
+"I would want to {::dwarf_talk_projects::wood_follow} before going further." = "继续之前，我想先{::dwarf_talk_projects::wood_follow}。"
+"Then I would {::dwarf_talk_projects::wood_small} before doing anything more." = "那就先{::dwarf_talk_projects::wood_small}，再考虑别的。"
+"And would you {::dwarf_talk_projects::wood_follow}?" = "那你还会{::dwarf_talk_projects::wood_follow}吗？"
+"Would you {::dwarf_talk_projects::wood_follow}?" = "你会{::dwarf_talk_projects::wood_follow}吗？"
+"Would it help to {::dwarf_talk_projects::wood_follow}?" = "试着{::dwarf_talk_projects::wood_follow}，会有帮助吗？"
+"Yes; {::dwarf_talk_projects::wood_reason}." = "对，{::dwarf_talk_projects::wood_reason}。"
+"I would; {::dwarf_talk_projects::wood_reason}." = "我会，{::dwarf_talk_projects::wood_reason}。"
+"That might help; {::dwarf_talk_projects::wood_reason}." = "也许有用，{::dwarf_talk_projects::wood_reason}。"
+"I would {::dwarf_talk_projects::wood_adjustment}." = "我会{::dwarf_talk_projects::wood_adjustment}。"
+"You could {::dwarf_talk_projects::wood_adjustment}." = "你可以{::dwarf_talk_projects::wood_adjustment}。"
+"What if {::dwarf_talk_projects::wood_obstacle}?" = "要是{::dwarf_talk_projects::wood_obstacle}，你会怎么调整？"
+"What would you try if {::dwarf_talk_projects::wood_obstacle}?" = "要是{::dwarf_talk_projects::wood_obstacle}，你会怎么调整？"
+"How would you change the approach if {::dwarf_talk_projects::wood_obstacle}?" = "要是{::dwarf_talk_projects::wood_obstacle}，你会怎么调整？"
+"If you tried {::dwarf_talk_projects::wood_activity}, {::dwarf_talk_projects::wood_question}?" = "说到{::dwarf_talk_projects::wood_activity}，{::dwarf_talk_projects::wood_question}？"
+"For {::dwarf_talk_projects::wood_object}, {::dwarf_talk_projects::wood_question}?" = "说到{::dwarf_talk_projects::wood_object}，{::dwarf_talk_projects::wood_question}？"
+"Suppose you were considering {::dwarf_talk_projects::wood_object}: {::dwarf_talk_projects::wood_question}?" = "说到{::dwarf_talk_projects::wood_object}，{::dwarf_talk_projects::wood_question}？"
+"{::dwarf_talk_projects::wood_question_cap}?" = "{::dwarf_talk_projects::wood_question_cap}？"
+"I would rather leave {::dwarf_talk_projects::wood_label} for another time." = "我想把{::dwarf_talk_projects::wood_label}留到别的时候再谈。"
+"So I would {::dwarf_talk_projects::wood_small} before committing to the rest." = "所以我会先{::dwarf_talk_projects::wood_small}，再决定后面的事。"
+"Could we just {::dwarf_talk_projects::wood_small}, without turning it into a whole task?" = "能不能先只{::dwarf_talk_projects::wood_small}，别一下子弄成一整项活？"
+"Just {::dwarf_talk_projects::wood_small}, then. That would leave the rest of making a small box for another time." = "那就先{::dwarf_talk_projects::wood_small}。剩下的以后再说。"
+"That would make {::dwarf_talk_projects::wood_risk} less likely." = "这样就不容易落到{::dwarf_talk_projects::wood_risk}的地步。"
+
+[[rulesets]]
+name = "wood_prior"
+[rulesets.rules]
+"test the corners one at a time" = "把几个角逐个试一遍"
+"finish the hard-to-reach surfaces first" = "先处理那些装好后难够到的表面"

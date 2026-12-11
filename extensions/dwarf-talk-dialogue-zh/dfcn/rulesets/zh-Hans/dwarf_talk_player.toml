@@ -1,0 +1,630 @@
+base = "dwarf_talk_player"
+
+[[rulesets]]
+name = "intent_order_force"
+[rulesets.rules]
+"挖矿" = "Dig"
+"挖掘" = "Dig"
+"砍树" = "FellTree"
+"伐木" = "FellTree"
+"做床" = "ConstructBed"
+"做张床" = "ConstructBed"
+"做一张床" = "ConstructBed"
+"做个床" = "ConstructBed"
+"造床" = "ConstructBed"
+"造一张床" = "ConstructBed"
+"制作床" = "ConstructBed"
+"制作一张床" = "ConstructBed"
+"制作椅子" = "ConstructThrone"
+"制作桌子" = "ConstructTable"
+"制作门" = "ConstructDoor"
+"制作箱柜" = "ConstructChest"
+"制作储物箱" = "ConstructBin"
+"制作橱柜" = "ConstructCabinet"
+"制作圆桶" = "MakeBarrel"
+"制作提桶" = "MakeBucket"
+"制作水桶" = "MakeBucket"
+"做饭" = "PrepareMeal"
+"煮饭" = "PrepareMeal"
+"烹饪饭菜" = "PrepareMeal"
+"钓鱼" = "Fish"
+"打猎" = "Hunt"
+"播种" = "PlantSeeds"
+"种地" = "PlantSeeds"
+"收庄稼" = "HarvestPlants"
+"收割庄稼" = "HarvestPlants"
+"挖沟" = "DigChannel"
+"拉杆" = "PullLever"
+"拉拉杆" = "PullLever"
+"拉动拉杆" = "PullLever"
+"拉一下拉杆" = "PullLever"
+"烧炭" = "MakeCharcoal"
+"烧木炭" = "MakeCharcoal"
+"炼矿" = "SmeltOre"
+"熔炼矿石" = "SmeltOre"
+"编布" = "WeaveCloth"
+"纺纱" = "SpinThread"
+"打扫" = "Clean"
+"打扫卫生" = "Clean"
+"给病人送水" = "GiveWater"
+"给宠物送水" = "GiveWaterPet"
+"给病人送饭" = "GiveFood"
+"给宠物喂食" = "GiveFoodPet"
+"吃饭" = "Eat"
+"吃点东西" = "Eat"
+"喝酒" = "DrinkItem"
+"喝一杯" = "DrinkItem"
+"睡觉" = "Sleep"
+"看书" = "activity:Read"
+"读书" = "activity:Read"
+"跳舞" = "activity:Dance"
+
+[[rulesets]]
+name = "intent_order_force_lead"
+[rulesets.rules]
+"请你" = "please"
+"请" = "please"
+"去" = "go"
+"马上" = "now"
+"帮我" = "please"
+"给我" = "please"
+
+[[rulesets]]
+name = "intent_order_force_verb"
+[rulesets.rules]
+"做" = "制作|锻造"
+"造" = "制作|建造"
+"制作" = "制作"
+"制造" = "制作"
+"打造" = "制作|锻造"
+"锻造" = "锻造"
+"锻" = "锻造"
+"铸造" = "铸造"
+"建造" = "建造"
+"磨" = "打磨"
+"打磨" = "打磨"
+"平整" = "打磨"
+"雕刻" = "雕刻|雕凿"
+"雕凿" = "雕凿"
+"挖" = "挖掘"
+"挖掘" = "挖掘"
+"拆" = "拆除"
+"拆除" = "拆除"
+"摘" = "采集"
+"采集" = "采集"
+"收集" = "收集"
+"烹饪" = "烹饪"
+"砍" = "砍倒"
+"砍倒" = "砍倒"
+"拉" = "拉动"
+"拉动" = "拉动"
+
+[[rulesets]]
+name = "intent_order_force_counter"
+[rulesets.rules]
+"一张" = "one"
+"一个" = "one"
+"一把" = "one"
+"一件" = "one"
+"一面" = "one"
+"一双" = "one"
+"一对" = "one"
+"一块" = "one"
+"一根" = "one"
+"一顶" = "one"
+"一条" = "one"
+"一扇" = "one"
+"一棵" = "one"
+"一尊" = "one"
+"一座" = "one"
+"一份" = "one"
+"张" = "one"
+"个" = "one"
+"把" = "one"
+"件" = "one"
+"块" = "one"
+"双" = "one"
+
+[[rulesets]]
+name = "text"
+[rulesets.rules]
+"Hello there." = "你好啊。"
+"What are you up to?" = "忙什么呢？"
+"I'll see what's on before I fill a cup." = "我先去看看有什么喝的，再倒一杯。"
+"What's your trade?" = "你平时做哪一行？"
+"How have things been lately?" = "最近过得怎么样？"
+"Any stone you particularly like?" = "你特别喜欢哪种石头？"
+"What do you like to drink?" = "你爱喝什么？"
+"Any metal you particularly like?" = "你最中意哪种金属？"
+"Would you pour me some if you had it?" = "手头有的话，能给我也倒一点吗？"
+"If there was enough to go round, I'd pour two cups." = "要是够喝，我就倒两杯。"
+"Would you use it for just anything?" = "什么活你都愿意用它吗？"
+"I'd save it for something worth a second look." = "我会留着，做个让人想多看两眼的东西。"
+"Would you choose it for every piece?" = "做什么你都选它吗？"
+"Only where it makes sense. I still want the piece to do its job." = "合适才用。东西做出来总得好用。"
+"Anything you wish you had more time for?" = "有什么事你想多花点时间做吗？"
+"What would make that worth doing?" = "怎么做才算尽兴？"
+"I work in {::dwarf_talk_player::trade}." = "我做{::dwarf_talk_player::trade}。"
+"I haven't got much to tell you about that." = "这事我没什么可说的。"
+"I'm not sure what you mean. Ask me another way?" = "我没听明白，你能换个说法吗？"
+"Try: Haul goods or make stone crafts." = "可以试试：搬运一下，或做些石制工艺品。"
+"I can haul goods, wood, stone or food, or make stone crafts." = "我可以搬东西，也可以指明搬木头、石头或食物。还可以请我做些石制工艺品。"
+"Try: Get to work or haul goods." = "可以试试：去干活，或去搬运。"
+"Name a fortress job or activity." = "输入要塞里的工作或活动名称。"
+"Use the job name shown in the fortress job list." = "可以照要塞工作列表里的名称下指令。"
+"I'm already doing that activity." = "我正在做呢。"
+"The fortress decides when I can start that activity." = "这项活动得等游戏安排才能开始。"
+"I've taken the priority job." = "我接下这份优先差事了。"
+"I'm doing the priority job." = "我正在做你交代的优先差事。"
+"I'm waiting for a chance to take that job." = "我在等这份活能接手。"
+"I couldn't start that priority job." = "这份优先差事没能开工。"
+"I have temporary permission. I'm waiting to start." = "临时权限有了，我在等开工。"
+"I'm still working under the temporary assignment." = "我还在做刚才临时交代的活。"
+"The temporary assignment was replaced." = "刚才那份临时差事换掉了。"
+"There's no reachable marked tree I can take." = "我找不到能走到、又没人接手的标记树木。"
+"I'll take one of the marked trees." = "我去砍一棵标记好的树。"
+"I've reserved a tree. I'm getting an axe." = "树已经选好了，我先去拿斧头。"
+"I have the axe. I'm heading to the tree." = "斧头拿到了，我正往那棵树走。"
+"I'm cutting the tree." = "我正在砍树。"
+"I'm returning the borrowed axe." = "我去把借的斧头放回去。"
+"The tree is down." = "树砍倒了。"
+"The tree is down. The axe is back in storage." = "树砍倒了，斧头也放回库存了。"
+"I couldn't finish cutting that tree." = "那棵树没能砍倒。"
+"I couldn't finish cutting that tree. The axe is back in storage." = "那棵树没能砍倒，斧头已经放回库存了。"
+"I couldn't confirm the axe is back in storage." = "还没确认斧头放回库存。"
+"Priority request queued while paused." = "优先指令已排队，等游戏继续。"
+"Ask me to get to work, haul goods, or make stone crafts." = "你可以叫我去干活、搬东西，或做些石制工艺品。"
+"You can still ask about a job." = "还可以问我活做得怎么样。"
+"Ctrl+P: Resume" = "Ctrl+P 继续游戏"
+"I haven't taken a job from you yet." = "我还没接过你交代的活。"
+"I'm already working on the last job you gave me." = "你上次交代的活我还在做呢。"
+"I can't take a job right now." = "我现在接不了活。"
+"I'm not a citizen here. I can't take fortress jobs." = "我还不是这里的公民，接不了要塞的工作。"
+"I'm too young to take this work request." = "我还小，这活还轮不到我做。"
+"I'm eating right now. Ask me in a bit." = "我还在吃饭，等我吃完再问吧。"
+"I'm having a drink. Ask me in a bit." = "我这杯还没喝完，等会儿再问吧。"
+"I'm trying to sleep. Ask me when I'm up." = "我得睡会儿，有事等我起来再说。"
+"I can't step away from what I'm doing yet." = "我现在还走不开。"
+"I'm busy right now. Ask me again later." = "我手头还有事，晚点再来找我吧。"
+"I've had enough for now. Ask me again later." = "今天够累了。我想缓一缓，你晚些再问吧。"
+"There's no available hauling job I can take right now." = "眼下没有空着、又归我做的搬运活。"
+"Hauling isn't among my work details." = "我的工作分工里没有搬运。"
+"My work details don't cover {::dwarf_talk_player::order_haul_type}." = "我的分工里没有{::dwarf_talk_player::order_haul_type}。"
+"There's no {::dwarf_talk_player::order_haul_type} job available right now." = "眼下没有空着的{::dwarf_talk_player::order_haul_type}任务。"
+"I can't reach the item and stockpile for that job." = "这趟活我走不到取货处或仓库。"
+"I couldn't take that hauling job." = "这趟搬运我没接成。"
+"I've got the hauling job, but I couldn't set the route." = "搬运活接下了，可取货路线还没定下来。"
+"I'll take {::dwarf_talk_player::order_item} to the stockpile." = "我去把{::dwarf_talk_player::order_item}搬进仓库。"
+"I'm not assigned to make stone crafts." = "做石制工艺品不归我管。"
+"There's no craftsdwarf's workshop I can use right now." = "现在没有我能用的工艺坊。"
+"The workshop already has work waiting." = "工艺坊里还有别的活在排队。"
+"There's no usable stone I can reach for that job." = "能走到的地方没有这活能用的石料。"
+"I couldn't start that workshop job." = "这活没能在工艺坊开工。"
+"I'll make a batch of stone crafts." = "行，我去做一批石制工艺品。"
+"I'm going to pick it up." = "我去取东西了。"
+"I'm carrying it to the stockpile." = "我正把东西搬去仓库。"
+"I'm getting the stone." = "我去取石料了。"
+"I'm working on the stone crafts." = "我在工艺坊加工石料。"
+"Job queued while paused." = "活已接下，等游戏解除暂停。"
+"Work check queued while paused." = "等游戏继续，我再看看有什么活。"
+"I'll check what work is waiting." = "我去看看有哪份活等着我。"
+"I'm waiting for an assigned job." = "我还在等分派活儿。"
+"There isn't a job I can take right now. I'll keep an eye out." = "眼下没找到我能接的活，我再等等。"
+"I'll take the workshop job." = "工坊有份活，我去做。"
+"I've taken a workshop job." = "我接下了工坊的活。"
+"I'm doing the workshop job." = "我正在工坊干活。"
+"I'm already doing one of my assigned jobs." = "我已经在做分给我的活了。"
+"I've started one of my assigned jobs." = "我已经开工了。"
+"I haven't picked up any assigned work." = "我还没领到分给我的活。"
+"That job is no longer assigned to me." = "那份活现在不归我做了。"
+"The item is in the stockpile." = "已经搬进仓库了。"
+"I couldn't confirm delivery." = "这趟没能确认送到。"
+"I couldn't confirm the job finished." = "这活还没能确认做完。"
+"The stone crafts are finished." = "石制工艺品做好了。"
+"No craft output confirmed." = "工艺坊的活结束了，没能确认有成品。"
+
+[[rulesets]]
+name = "order_item"
+[rulesets.rules]
+"a barrel" = "一只桶"
+"a bin" = "一只大箱"
+"a boulder" = "一块石头"
+"a bucket" = "一只水桶"
+"a chest" = "一只箱子"
+"a log" = "一根原木"
+"a bag" = "一只袋子"
+"a load" = "一件待搬的东西"
+
+[[rulesets]]
+name = "order_haul_type"
+[rulesets.rules]
+"wood hauling" = "木材搬运"
+"stone hauling" = "石料搬运"
+"food hauling" = "食物搬运"
+
+[[rulesets]]
+name = "intent_order_work"
+[rulesets.rules]
+"去干活" = "去干活"
+"干活去" = "干活去"
+"去干活吧" = "去干活吧"
+"去干点活" = "去干点活"
+"去工作" = "去工作"
+"去做你的工作" = "去做你的工作"
+"去做你该做的活" = "去做你该做的活"
+"去做分给你的活" = "去做分给你的活"
+"继续干活" = "继续干活"
+"接着干活" = "接着干活"
+"回去干活" = "回去干活"
+"去幹活" = "去幹活"
+"幹活去" = "幹活去"
+"去幹活吧" = "去幹活吧"
+"去幹點活" = "去幹點活"
+"繼續幹活" = "繼續幹活"
+"回去幹活" = "回去幹活"
+"去做分給你的活" = "去做分給你的活"
+
+[[rulesets]]
+name = "intent_order_work_lead"
+[rulesets.rules]
+"请" = "请"
+"請" = "請"
+"麻烦你" = "麻烦你"
+"麻煩你" = "麻煩你"
+"能不能" = "能不能"
+"你能不能" = "你能不能"
+"别发呆了" = "别发呆了"
+"別發呆了" = "別發呆了"
+"别偷懒了" = "别偷懒了"
+"別偷懶了" = "別偷懶了"
+"别闲着了" = "别闲着了"
+"別閒著了" = "別閒著了"
+
+[[rulesets]]
+name = "intent_order_haul"
+[rulesets.rules]
+"搬运一下" = "搬运一下"
+"搬运" = "搬运"
+"去搬运一下" = "去搬运一下"
+"去搬运" = "去搬运"
+"帮我搬运一下" = "帮我搬运一下"
+"请去搬运一下" = "请去搬运一下"
+"帮忙搬点东西" = "帮忙搬点东西"
+"帮我搬点东西" = "帮我搬点东西"
+"搬些东西进仓库" = "搬些东西进仓库"
+"搬運一下" = "搬運一下"
+"去搬運一下" = "去搬運一下"
+"幫我搬點東西" = "幫我搬點東西"
+
+[[rulesets]]
+name = "intent_order_haul_wood"
+[rulesets.rules]
+"搬木头" = "搬木头"
+"去搬木头" = "去搬木头"
+"去搬点木头" = "去搬点木头"
+"帮我搬点木头" = "帮我搬点木头"
+"把木头搬进仓库" = "把木头搬进仓库"
+"搬木材" = "搬木材"
+"幫我搬點木頭" = "幫我搬點木頭"
+
+[[rulesets]]
+name = "intent_order_haul_stone"
+[rulesets.rules]
+"搬石头" = "搬石头"
+"去搬石头" = "去搬石头"
+"去搬点石头" = "去搬点石头"
+"帮我搬点石头" = "帮我搬点石头"
+"把石头搬进仓库" = "把石头搬进仓库"
+"搬石料" = "搬石料"
+"幫我搬點石頭" = "幫我搬點石頭"
+
+[[rulesets]]
+name = "intent_order_haul_food"
+[rulesets.rules]
+"搬食物" = "搬食物"
+"去搬食物" = "去搬食物"
+"去搬点食物" = "去搬点食物"
+"帮我搬点食物" = "帮我搬点食物"
+"把食物搬进仓库" = "把食物搬进仓库"
+"幫我搬點食物" = "幫我搬點食物"
+
+[[rulesets]]
+name = "intent_order_status"
+[rulesets.rules]
+"活做得怎么样了" = "活做得怎么样了"
+"那件活做完了吗" = "那件活做完了吗"
+"刚才的活做完了吗" = "刚才的活做完了吗"
+"刚才那件事怎么样了" = "刚才那件事怎么样了"
+"任务进度" = "任务进度"
+"任務進度" = "任務進度"
+"活做得怎麼樣了" = "活做得怎麼樣了"
+
+[[rulesets]]
+name = "intent_order_craft"
+[rulesets.rules]
+"做些石制工艺品" = "做些石制工艺品"
+"做石制工艺品" = "做石制工艺品"
+"做一些石制工艺品" = "做一些石制工艺品"
+"去做一批石制工艺品" = "去做一批石制工艺品"
+"帮我做些石制工艺品" = "帮我做些石制工艺品"
+"做些石製工藝品" = "做些石製工藝品"
+"幫我做些石製工藝品" = "幫我做些石製工藝品"
+
+[[rulesets]]
+name = "intent_order_help"
+[rulesets.rules]
+"帮我干点活" = "帮我干点活"
+"帮我个忙" = "帮我个忙"
+"幫我個忙" = "幫我個忙"
+
+[[rulesets]]
+name = "trade"
+[rulesets.rules]
+"mining" = "采矿的活"
+"woodworking" = "木工活"
+"stonework" = "石工活"
+"metalwork" = "金工活"
+"growing crops" = "种地的活"
+"brewing" = "酿酒的活"
+"cooking" = "灶上的活"
+"weaving" = "织布的活"
+"animal handling" = "驯兽的活"
+"medical care" = "照料伤病的活"
+"military practice" = "军训方面的活"
+"craftwork" = "做工艺品的活"
+"mechanisms" = "做机关的活"
+"fishing" = "捕鱼的活"
+
+[[rulesets]]
+name = "intent_follow"
+[rulesets.rules]
+"为什么" = "为什么"
+"為什麼" = "為什麼"
+"然后呢" = "然后呢"
+"然後呢" = "然後呢"
+"接着呢" = "接着呢"
+"接著呢" = "接著呢"
+"怎么说" = "怎么说"
+"怎麼說" = "怎麼說"
+"多说点" = "多说点"
+"多說點" = "多說點"
+"说下去" = "说下去"
+"說下去" = "說下去"
+"什么意思" = "什么意思"
+"什麼意思" = "什麼意思"
+
+[[rulesets]]
+name = "intent_meal"
+[rulesets.rules]
+"吃饭" = "吃饭"
+"吃飯" = "吃飯"
+"饭菜" = "饭菜"
+"飯菜" = "飯菜"
+"晚饭" = "晚饭"
+"晚飯" = "晚飯"
+"午饭" = "午饭"
+"午飯" = "午飯"
+"早餐" = "早餐"
+"餐桌" = "餐桌"
+"吃得" = "吃得"
+"吃了" = "吃了"
+"饭怎么样" = "饭怎么样"
+"飯怎麼樣" = "飯怎麼樣"
+
+[[rulesets]]
+name = "intent_sleep"
+[rulesets.rules]
+"睡觉" = "睡觉"
+"睡覺" = "睡覺"
+"睡得" = "睡得"
+"吵醒" = "吵醒"
+"睡着" = "睡着"
+"睡著" = "睡著"
+"昨晚睡" = "昨晚睡"
+
+[[rulesets]]
+name = "intent_weather"
+[rulesets.rules]
+"下雨" = "下雨"
+"雨天" = "雨天"
+"淋雨" = "淋雨"
+"天气" = "天气"
+"天氣" = "天氣"
+
+[[rulesets]]
+name = "intent_show"
+[rulesets.rules]
+"演出" = "演出"
+"表演" = "表演"
+"节目" = "节目"
+"節目" = "節目"
+"听歌" = "听歌"
+"聽歌" = "聽歌"
+
+[[rulesets]]
+name = "intent_trade"
+[rulesets.rules]
+"职业" = "职业"
+"職業" = "職業"
+"哪一行" = "哪一行"
+"做哪行" = "做哪行"
+"做什么的" = "做什么的"
+"做什麼的" = "做什麼的"
+"什么工种" = "什么工种"
+"什麼工種" = "什麼工種"
+
+[[rulesets]]
+name = "intent_drink"
+[rulesets.rules]
+"喝酒" = "喝酒"
+"喝的" = "喝的"
+"喝什么" = "喝什么"
+"喝什麼" = "喝什麼"
+"喝一杯" = "喝一杯"
+"来一杯" = "来一杯"
+"來一杯" = "來一杯"
+"饮料" = "饮料"
+"飲料" = "飲料"
+"啤酒" = "啤酒"
+"好喝" = "好喝"
+"喝点" = "喝点"
+"喝點" = "喝點"
+
+[[rulesets]]
+name = "intent_stone"
+[rulesets.rules]
+"石头" = "石头"
+"石頭" = "石頭"
+"石料" = "石料"
+"花岗岩" = "花岗岩"
+"花崗岩" = "花崗岩"
+"大理石" = "大理石"
+
+[[rulesets]]
+name = "intent_metal"
+[rulesets.rules]
+"金属" = "金属"
+"金屬" = "金屬"
+"钢" = "钢"
+"鋼" = "鋼"
+"铁" = "铁"
+"鐵" = "鐵"
+"铜" = "铜"
+"銅" = "銅"
+
+[[rulesets]]
+name = "intent_preference"
+[rulesets.rules]
+"喜欢" = "喜欢"
+"喜歡" = "喜歡"
+"偏好" = "偏好"
+"爱喝" = "爱喝"
+"愛喝" = "愛喝"
+"最爱" = "最爱"
+"最愛" = "最愛"
+
+[[rulesets]]
+name = "intent_need"
+[rulesets.rules]
+"需要" = "需要"
+"想要" = "想要"
+"想做什么" = "想做什么"
+"想做什麼" = "想做什麼"
+"有空想" = "有空想"
+"缺什么" = "缺什么"
+"缺什麼" = "缺什麼"
+"帮忙" = "帮忙"
+"幫忙" = "幫忙"
+
+[[rulesets]]
+name = "intent_work"
+[rulesets.rules]
+"忙什么" = "忙什么"
+"忙什麼" = "忙什麼"
+"忙啥" = "忙啥"
+"手头" = "手头"
+"手頭" = "手頭"
+"干嘛" = "干嘛"
+"幹嘛" = "幹嘛"
+"在做" = "在做"
+"在干" = "在干"
+"在幹" = "在幹"
+"手里" = "手里"
+"手裡" = "手裡"
+"工作" = "工作"
+
+[[rulesets]]
+name = "intent_experience"
+[rulesets.rules]
+"最近" = "最近"
+"近况" = "近况"
+"近況" = "近況"
+"过得" = "过得"
+"過得" = "過得"
+"怎么样" = "怎么样"
+"怎麼樣" = "怎麼樣"
+"还好吗" = "还好吗"
+"還好嗎" = "還好嗎"
+
+[[rulesets]]
+name = "intent_hello"
+[rulesets.rules]
+"你好" = "你好"
+"您好" = "您好"
+"哈喽" = "哈喽"
+"哈囉" = "哈囉"
+"早上好" = "早上好"
+"晚上好" = "晚上好"
+
+
+[[rulesets]]
+name = "intent_granite"
+[rulesets.rules]
+"花岗岩" = "花岗岩"
+"花崗岩" = "花崗岩"
+
+[[rulesets]]
+name = "intent_marble"
+[rulesets.rules]
+"大理石" = "大理石"
+
+[[rulesets]]
+name = "intent_copper"
+[rulesets.rules]
+"铜" = "铜"
+"銅" = "銅"
+
+[[rulesets]]
+name = "intent_gold"
+[rulesets.rules]
+"黄金" = "黄金"
+"黃金" = "黃金"
+"金子" = "金子"
+
+[[rulesets]]
+name = "intent_silver"
+[rulesets.rules]
+"白银" = "白银"
+"白銀" = "白銀"
+"银子" = "银子"
+"銀子" = "銀子"
+
+[[rulesets]]
+name = "intent_iron"
+[rulesets.rules]
+"铁" = "铁"
+"鐵" = "鐵"
+
+[[rulesets]]
+name = "intent_steel"
+[rulesets.rules]
+"钢" = "钢"
+"鋼" = "鋼"
+
+[[rulesets]]
+name = "intent_platinum"
+[rulesets.rules]
+"铂金" = "铂金"
+"鉑金" = "鉑金"
+
+[[rulesets]]
+name = "intent_dwarven_beer"
+[rulesets.rules]
+"啤酒" = "啤酒"
+
+[[rulesets]]
+name = "intent_dwarven_ale"
+[rulesets.rules]
+"麦酒" = "麦酒"
+"麥酒" = "麥酒"
+
+[[rulesets]]
+name = "intent_dwarven_wine"
+[rulesets.rules]
+"葡萄酒" = "葡萄酒"
+"蘑菇酒" = "蘑菇酒"
+
+[[rulesets]]
+name = "intent_dwarven_rum"
+[rulesets.rules]
+"朗姆酒" = "朗姆酒"

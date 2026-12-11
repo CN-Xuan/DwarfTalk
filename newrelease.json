@@ -1,0 +1,25 @@
+{
+  "id": "dwarf_talk",
+  "version": "0.69.0-alpha.1",
+  "numeric_version": 9078,
+  "author": "夜葵",
+  "year": 2026,
+  "name": "DwarfTalk: Fortress Chatter",
+  "name_zh": "DwarfTalk：要塞闲谈",
+  "description": "A shared conversation journal for real fortress residents with optional AI dialogue. Runs offline by default. Requires Dwarf Fortress and DFHack on Windows.",
+  "steam_description": "DwarfTalk observes real fortress encounters and writes conversations for a shared journal. Offline dialogue is the default. You can separately enable AI for fortress chatter or player conversations with your own compatible API. In API mode, fortress exchanges that fail or time out are skipped. Optional DFCN and the Chinese Dialogue extension provide Chinese display. Supports existing worlds on Windows with the matching Dwarf Fortress and DFHack versions.",
+  "steam_tags": [
+    "dfhack",
+    "mod",
+    "interface",
+    "beta"
+  ],
+  "steam_changelog": "Chinese priority commands now recognize more native job names and common spoken forms, including matching queued workshop reactions. DwarfTalk is now available under the MIT License.",
+  "copyright": "Copyright (c) 2026 夜葵 and contributors",
+  "license": "MIT",
+  "target": {
+    "platform": "Windows",
+    "df": "53.17",
+    "dfhack": "53.17-r1"
+  }
+}

@@ -1,0 +1,67 @@
+# Dated personal knowledge only. Unknown proper names pass through unchanged.
+base = "dwarf_talk_reports"
+
+[[rulesets]]
+name = "text"
+[rulesets.rules]
+"I hope they had time to prepare." = "希望他们那时候来得及准备。"
+"I'll look out for newer word. That saves sending anyone on a wild chase." = "我会留心有没有更新的消息，省得让人白跑。"
+"If I hear it's changed hands, I'll tell you." = "要是听说它换了主人，我告诉你。"
+"I'll say that's what you heard, if anyone asks." = "要是有人问，我就说这是你听来的。"
+"If anyone comes from that way, I'd like to hear how the place looks now." = "要是有人从那边来，我倒想听听那地方如今是什么样。"
+"I don't know if the army ever got there." = "我不知道那支军队最后到没到那儿。"
+"I haven't heard anyone else say it was destroyed." = "我没听别人说过它被毁了。"
+"It could have moved since." = "那之后它说不定已经挪了地方。"
+"It might be in other hands by now." = "这会儿说不定早在别人手里了。"
+"I don't know how things are there now." = "那儿如今怎么样，我就不知道了。"
+"I hope they had time to prepare. I would want a newer account before assuming how it ended." = "希望他们来得及准备。还得听听更新的消息，才能知道后来怎样了。"
+"I hope a later account brings better news of the people there." = "希望下回能听到那边的人平安的消息。"
+"Have you heard what happened to the people there?" = "你听说那边的人后来怎么样了吗？"
+"I only have that account from {::dwarf_talk_reports::season} of {#digits}; it does not tell me whether the army arrived or how it ended." = "我只知道{#digits}年{::dwarf_talk_reports::season}那份传闻，还不清楚军队有没有抵达、事情怎么收场。"
+"The report from {::dwarf_talk_reports::season} of {#digits} said an army was marching toward {@bt_site|::dwarf_talk_reports::native_name}. I do not know what happened afterward." = "据{#digits}年{::dwarf_talk_reports::season}的传闻，有支军队当时正向{@bt_site|::dwarf_talk_reports::native_name}进发。我不知道后来怎样了。"
+"The report from {::dwarf_talk_reports::season} of {#digits} said an army was marching toward {@bt_site|::dwarf_talk_reports::native_name}." = "据{#digits}年{::dwarf_talk_reports::season}的传闻，有支军队当时正向{@bt_site|::dwarf_talk_reports::native_name}进发。"
+"Have you heard anything of the artifact \"{@bt_title|::dwarf_talk_reports::native_name}\"?" = "你听说过神器“{@bt_title|::dwarf_talk_reports::native_name}”的消息吗？"
+"Have you heard anything of {@bt_site|::dwarf_talk_reports::native_name}?" = "你听说过{@bt_site|::dwarf_talk_reports::native_name}的消息吗？"
+"The report from {::dwarf_talk_reports::season} of {#digits} placed the artifact \"{@bt_title|::dwarf_talk_reports::native_name}\" at {@bt_site|::dwarf_talk_reports::native_name}." = "据{#digits}年{::dwarf_talk_reports::season}的传闻，神器“{@bt_title|::dwarf_talk_reports::native_name}”当时在{@bt_site|::dwarf_talk_reports::native_name}。"
+"The report from {::dwarf_talk_reports::season} of {#digits} placed the artifact \"{@bt_title|::dwarf_talk_reports::native_name}\" with {@bt_person|::dwarf_talk_reports::native_name}." = "据{#digits}年{::dwarf_talk_reports::season}的传闻，神器“{@bt_title|::dwarf_talk_reports::native_name}”当时在{@bt_person|::dwarf_talk_reports::native_name}手里。"
+"The report from {::dwarf_talk_reports::season} of {#digits} said the artifact \"{@bt_title|::dwarf_talk_reports::native_name}\" had been destroyed." = "据{#digits}年{::dwarf_talk_reports::season}的传闻，神器“{@bt_title|::dwarf_talk_reports::native_name}”当时已经被毁。"
+"The report from {::dwarf_talk_reports::season} of {#digits} said {@bt_site|::dwarf_talk_reports::native_name} had been founded." = "据{#digits}年{::dwarf_talk_reports::season}的传闻，{@bt_site|::dwarf_talk_reports::native_name}当时已经建成。"
+"The report from {::dwarf_talk_reports::season} of {#digits} said {@bt_site|::dwarf_talk_reports::native_name} had been reclaimed." = "据{#digits}年{::dwarf_talk_reports::season}的传闻，{@bt_site|::dwarf_talk_reports::native_name}当时已经收复。"
+"I only have that account from {::dwarf_talk_reports::season} of {#digits}; it does not tell me {::dwarf_talk_reports::unknown}." = "我只知道{#digits}年{::dwarf_talk_reports::season}那份传闻，还不清楚{::dwarf_talk_reports::unknown}。"
+"I only have that report from {::dwarf_talk_reports::season} of {#digits}; I cannot confirm the destruction independently." = "我只有{#digits}年{::dwarf_talk_reports::season}那份传闻，还没有别的消息能证实它确实被毁了。"
+"The account I know is from {::dwarf_talk_reports::season} of {#digits} too. {::dwarf_talk_reports::question}" = "我听说的也是{#digits}年{::dwarf_talk_reports::season}那份传闻。{::dwarf_talk_reports::question}"
+"{::dwarf_talk_reports::question}" = "{::dwarf_talk_reports::question}"
+"Then a newer account would matter before treating that as its current whereabouts." = "那要弄清它现在在哪儿，还得找更新的消息。"
+"Then I would keep the report and a confirmed fact separate when passing it on." = "那我再往外说的时候，会分清哪些是传闻，哪些已经证实。"
+
+[[rulesets]]
+name = "season"
+[rulesets.rules]
+"spring" = "春季"
+"summer" = "夏季"
+"autumn" = "秋季"
+"winter" = "冬季"
+
+[[rulesets]]
+name = "unknown"
+[rulesets.rules]
+"where it is now" = "它现在在哪里"
+"who holds it now" = "它现在在谁手里"
+"how the place is doing now" = "那个地方如今怎么样了"
+
+[[rulesets]]
+name = "question"
+[rulesets.rules]
+"Any word from the people there since?" = "后来有那边的人的消息吗？"
+"Think it might still be there?" = "你说它会不会还在那儿？"
+"Any word on whose hands it's in now?" = "有消息说它现在在谁手里吗？"
+"Has anyone else said the same?" = "还有别人也这么说吗？"
+"Have you heard how they're getting on there?" = "听说那儿的人后来过得怎么样了吗？"
+"Do you know whether it is still there?" = "你知道它现在还在那里吗？"
+"Do you know who holds it now?" = "你知道它现在在谁手里吗？"
+"Has anyone confirmed that account?" = "有人证实过这个说法吗？"
+"Do you know how the place has fared since?" = "你知道那里后来怎么样了吗？"
+
+[[rulesets]]
+name = "native_name"
+[rulesets.rules]

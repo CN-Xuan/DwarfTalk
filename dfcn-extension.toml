@@ -1,0 +1,7 @@
+schema = 1
+id = "dwarf-talk-zh-hans"
+version = 9078
+language = "zh-Hans"
+name = "DwarfTalk: Fortress Chatter 中文显示"
+translations = "dfcn/translations.tsv"
+rulesets = "dfcn/rulesets/zh-Hans"

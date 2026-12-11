@@ -1,0 +1,9 @@
+# Optional dialogue and speaker name translation, scoped to DwarfTalk.
+DFHack GUI Extension prose: focus:dwarf-talk||generated_speech	::dwarf_talk_dialogue::speech	l
+DFHack GUI Extension prose: DwarfTalk / Bubble||generated_speech	::dwarf_talk_dialogue::speech	l
+DFHack GUI Extension prose: focus:dwarf-talk||speaker_name	::dwarf_language	l
+DFHack GUI Extension prose: focus:dwarf-talk/speaker||speaker_name	::dwarf_language	l
+DFHack GUI Extension prose: focus:dwarf-talk/player||generated_speech	::dwarf_talk_dialogue::speech	l
+DFHack GUI Extension prose: focus:dwarf-talk/player||speaker_name	::dwarf_language	l
+DFHack GUI Extension prose: DwarfTalk / Conversation||generated_speech	::dwarf_talk_dialogue::speech	l
+DFHack GUI Extension prose: DwarfTalk / Conversation||speaker_name	::dwarf_language	l

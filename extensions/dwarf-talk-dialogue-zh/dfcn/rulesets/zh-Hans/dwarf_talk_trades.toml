@@ -1,0 +1,888 @@
+# Generated from reviewed semantic vocabulary. No runtime code.
+base = "dwarf_talk_trades"
+
+[[rulesets]]
+name = "text"
+[rulesets.rules]
+"{::dwarf_talk_trades::animal_trainer_text}" = "{::dwarf_talk_trades::animal_trainer_text}"
+"{::dwarf_talk_trades::axeman_text}" = "{::dwarf_talk_trades::axeman_text}"
+"{::dwarf_talk_trades::blacksmith_text}" = "{::dwarf_talk_trades::blacksmith_text}"
+"{::dwarf_talk_trades::brewer_text}" = "{::dwarf_talk_trades::brewer_text}"
+"{::dwarf_talk_trades::carpenter_text}" = "{::dwarf_talk_trades::carpenter_text}"
+"{::dwarf_talk_trades::cook_text}" = "{::dwarf_talk_trades::cook_text}"
+"{::dwarf_talk_trades::doctor_text}" = "{::dwarf_talk_trades::doctor_text}"
+"{::dwarf_talk_trades::fisherman_text}" = "{::dwarf_talk_trades::fisherman_text}"
+"{::dwarf_talk_trades::mason_text}" = "{::dwarf_talk_trades::mason_text}"
+"{::dwarf_talk_trades::mechanic_text}" = "{::dwarf_talk_trades::mechanic_text}"
+"{::dwarf_talk_trades::miner_text}" = "{::dwarf_talk_trades::miner_text}"
+"{::dwarf_talk_trades::planter_text}" = "{::dwarf_talk_trades::planter_text}"
+"{::dwarf_talk_trades::weaver_text}" = "{::dwarf_talk_trades::weaver_text}"
+"{::dwarf_talk_trades::woodcrafter_text}" = "{::dwarf_talk_trades::woodcrafter_text}"
+
+[[rulesets]]
+name = "animal_trainer_name"
+[rulesets.rules]
+"animal handling" = "照料训练动物"
+
+[[rulesets]]
+name = "animal_trainer_focus"
+[rulesets.rules]
+"a slow approach" = "慢慢接近"
+"a consistent routine" = "固定的规律"
+
+[[rulesets]]
+name = "animal_trainer_focus_cap"
+[rulesets.rules]
+"A slow approach" = "慢慢接近"
+"A consistent routine" = "固定的规律"
+
+[[rulesets]]
+name = "animal_trainer_effect"
+[rulesets.rules]
+"how much time an animal has to settle" = "动物有没有足够时间平静下来"
+"how easily an animal can learn what comes next" = "动物能不能学会接下来会发生什么"
+
+[[rulesets]]
+name = "animal_trainer_prior"
+[rulesets.rules]
+"a slow approach" = "慢慢接近"
+
+[[rulesets]]
+name = "animal_trainer_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::animal_trainer_name}?" = "说到{::dwarf_talk_trades::animal_trainer_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::animal_trainer_name}, I would pay attention to {::dwarf_talk_trades::animal_trainer_focus}." = "说到{::dwarf_talk_trades::animal_trainer_name}，我会留意{::dwarf_talk_trades::animal_trainer_focus}。"
+"For {::dwarf_talk_trades::animal_trainer_name}, I would pay attention to {::dwarf_talk_trades::animal_trainer_focus}." = "做{::dwarf_talk_trades::animal_trainer_name}，我会留意{::dwarf_talk_trades::animal_trainer_focus}。"
+"When I think about {::dwarf_talk_trades::animal_trainer_name}, I keep wondering about {::dwarf_talk_trades::animal_trainer_focus}." = "说到{::dwarf_talk_trades::animal_trainer_name}，我总在琢磨{::dwarf_talk_trades::animal_trainer_focus}。"
+"I would not ignore {::dwarf_talk_trades::animal_trainer_focus} in {::dwarf_talk_trades::animal_trainer_name}." = "说到{::dwarf_talk_trades::animal_trainer_name}，可不能忽略{::dwarf_talk_trades::animal_trainer_focus}。"
+"I have little to add about {::dwarf_talk_trades::animal_trainer_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::animal_trainer_name}。"
+"I would rather drop {::dwarf_talk_trades::animal_trainer_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::animal_trainer_name}了。"
+"We had {::dwarf_talk_trades::animal_trainer_prior} in mind last time. When I think about {::dwarf_talk_trades::animal_trainer_name}, I would pay attention to {::dwarf_talk_trades::animal_trainer_focus}." = "上次提过{::dwarf_talk_trades::animal_trainer_prior}。这次说到{::dwarf_talk_trades::animal_trainer_name}，我会留意{::dwarf_talk_trades::animal_trainer_focus}。"
+"We had {::dwarf_talk_trades::animal_trainer_prior} in mind last time. For {::dwarf_talk_trades::animal_trainer_name}, I would pay attention to {::dwarf_talk_trades::animal_trainer_focus}." = "上次提过{::dwarf_talk_trades::animal_trainer_prior}。这次说到{::dwarf_talk_trades::animal_trainer_name}，我会留意{::dwarf_talk_trades::animal_trainer_focus}。"
+"We had {::dwarf_talk_trades::animal_trainer_prior} in mind last time. When I think about {::dwarf_talk_trades::animal_trainer_name}, I keep wondering about {::dwarf_talk_trades::animal_trainer_focus}." = "上次提过{::dwarf_talk_trades::animal_trainer_prior}。这次说到{::dwarf_talk_trades::animal_trainer_name}，我总在琢磨{::dwarf_talk_trades::animal_trainer_focus}。"
+"We had {::dwarf_talk_trades::animal_trainer_prior} in mind last time. I would not ignore {::dwarf_talk_trades::animal_trainer_focus} in {::dwarf_talk_trades::animal_trainer_name}." = "上次提过{::dwarf_talk_trades::animal_trainer_prior}。说到{::dwarf_talk_trades::animal_trainer_name}，可不能忽略{::dwarf_talk_trades::animal_trainer_focus}。"
+"What makes {::dwarf_talk_trades::animal_trainer_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::animal_trainer_focus}？"
+"{::dwarf_talk_trades::animal_trainer_focus_cap} can change {::dwarf_talk_trades::animal_trainer_effect}." = "{::dwarf_talk_trades::animal_trainer_focus_cap}会影响{::dwarf_talk_trades::animal_trainer_effect}。"
+"Could checking {::dwarf_talk_trades::animal_trainer_prior} alone tell you {::dwarf_talk_trades::animal_trainer_effect}?" = "光检查{::dwarf_talk_trades::animal_trainer_prior}，就能知道{::dwarf_talk_trades::animal_trainer_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::animal_trainer_focus} for that. It can change {::dwarf_talk_trades::animal_trainer_effect}." = "不够，这还得检查{::dwarf_talk_trades::animal_trainer_focus}。那一处也会影响{::dwarf_talk_trades::animal_trainer_effect}。"
+"Then I would check {::dwarf_talk_trades::animal_trainer_prior} before deciding about {::dwarf_talk_trades::animal_trainer_focus}." = "那我会先检查{::dwarf_talk_trades::animal_trainer_prior}，再决定{::dwarf_talk_trades::animal_trainer_focus}。"
+"Then I would check {::dwarf_talk_trades::animal_trainer_focus} before deciding about {::dwarf_talk_trades::animal_trainer_prior}." = "那我会先检查{::dwarf_talk_trades::animal_trainer_focus}，再决定{::dwarf_talk_trades::animal_trainer_prior}。"
+"I would check {::dwarf_talk_trades::animal_trainer_focus} as well." = "我也会检查{::dwarf_talk_trades::animal_trainer_focus}。"
+"I would consider {::dwarf_talk_trades::animal_trainer_focus}." = "我会把{::dwarf_talk_trades::animal_trainer_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::animal_trainer_focus}?" = "那{::dwarf_talk_trades::animal_trainer_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::animal_trainer_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::animal_trainer_focus}吗？"
+"True; I would check {::dwarf_talk_trades::animal_trainer_prior}, then {::dwarf_talk_trades::animal_trainer_other}." = "确实，我会先检查{::dwarf_talk_trades::animal_trainer_prior}，再看{::dwarf_talk_trades::animal_trainer_other}。"
+"True; I would check {::dwarf_talk_trades::animal_trainer_prior}, then {::dwarf_talk_trades::animal_trainer_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::animal_trainer_prior}，再看{::dwarf_talk_trades::animal_trainer_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::animal_trainer_other}, then {::dwarf_talk_trades::animal_trainer_prior}." = "确实，我会先检查{::dwarf_talk_trades::animal_trainer_other}，再看{::dwarf_talk_trades::animal_trainer_prior}。"
+"True; I would check {::dwarf_talk_trades::animal_trainer_other}, then {::dwarf_talk_trades::animal_trainer_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::animal_trainer_other}，再看{::dwarf_talk_trades::animal_trainer_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "animal_trainer_other"
+[rulesets.rules]
+"a consistent routine" = "固定的规律"
+
+[[rulesets]]
+name = "axeman_name"
+[rulesets.rules]
+"military practice" = "军事训练"
+
+[[rulesets]]
+name = "axeman_focus"
+[rulesets.rules]
+"repetition" = "反复练习"
+"clear instruction" = "清楚的讲解"
+
+[[rulesets]]
+name = "axeman_focus_cap"
+[rulesets.rules]
+"Repetition" = "反复练习"
+"Clear instruction" = "清楚的讲解"
+
+[[rulesets]]
+name = "axeman_effect"
+[rulesets.rules]
+"how readily a movement comes back under pressure" = "紧张时能不能记起动作"
+"how easily a correction can be understood" = "能不能听懂该改哪里"
+
+[[rulesets]]
+name = "axeman_prior"
+[rulesets.rules]
+"repetition" = "反复练习"
+
+[[rulesets]]
+name = "axeman_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::axeman_name}?" = "说到{::dwarf_talk_trades::axeman_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::axeman_name}, I would pay attention to {::dwarf_talk_trades::axeman_focus}." = "说到{::dwarf_talk_trades::axeman_name}，我会留意{::dwarf_talk_trades::axeman_focus}。"
+"For {::dwarf_talk_trades::axeman_name}, I would pay attention to {::dwarf_talk_trades::axeman_focus}." = "做{::dwarf_talk_trades::axeman_name}，我会留意{::dwarf_talk_trades::axeman_focus}。"
+"When I think about {::dwarf_talk_trades::axeman_name}, I keep wondering about {::dwarf_talk_trades::axeman_focus}." = "说到{::dwarf_talk_trades::axeman_name}，我总在琢磨{::dwarf_talk_trades::axeman_focus}。"
+"I would not ignore {::dwarf_talk_trades::axeman_focus} in {::dwarf_talk_trades::axeman_name}." = "说到{::dwarf_talk_trades::axeman_name}，可不能忽略{::dwarf_talk_trades::axeman_focus}。"
+"I have little to add about {::dwarf_talk_trades::axeman_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::axeman_name}。"
+"I would rather drop {::dwarf_talk_trades::axeman_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::axeman_name}了。"
+"We had {::dwarf_talk_trades::axeman_prior} in mind last time. When I think about {::dwarf_talk_trades::axeman_name}, I would pay attention to {::dwarf_talk_trades::axeman_focus}." = "上次提过{::dwarf_talk_trades::axeman_prior}。这次说到{::dwarf_talk_trades::axeman_name}，我会留意{::dwarf_talk_trades::axeman_focus}。"
+"We had {::dwarf_talk_trades::axeman_prior} in mind last time. For {::dwarf_talk_trades::axeman_name}, I would pay attention to {::dwarf_talk_trades::axeman_focus}." = "上次提过{::dwarf_talk_trades::axeman_prior}。这次说到{::dwarf_talk_trades::axeman_name}，我会留意{::dwarf_talk_trades::axeman_focus}。"
+"We had {::dwarf_talk_trades::axeman_prior} in mind last time. When I think about {::dwarf_talk_trades::axeman_name}, I keep wondering about {::dwarf_talk_trades::axeman_focus}." = "上次提过{::dwarf_talk_trades::axeman_prior}。这次说到{::dwarf_talk_trades::axeman_name}，我总在琢磨{::dwarf_talk_trades::axeman_focus}。"
+"We had {::dwarf_talk_trades::axeman_prior} in mind last time. I would not ignore {::dwarf_talk_trades::axeman_focus} in {::dwarf_talk_trades::axeman_name}." = "上次提过{::dwarf_talk_trades::axeman_prior}。说到{::dwarf_talk_trades::axeman_name}，可不能忽略{::dwarf_talk_trades::axeman_focus}。"
+"What makes {::dwarf_talk_trades::axeman_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::axeman_focus}？"
+"{::dwarf_talk_trades::axeman_focus_cap} can change {::dwarf_talk_trades::axeman_effect}." = "{::dwarf_talk_trades::axeman_focus_cap}会影响{::dwarf_talk_trades::axeman_effect}。"
+"Could checking {::dwarf_talk_trades::axeman_prior} alone tell you {::dwarf_talk_trades::axeman_effect}?" = "光检查{::dwarf_talk_trades::axeman_prior}，就能知道{::dwarf_talk_trades::axeman_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::axeman_focus} for that. It can change {::dwarf_talk_trades::axeman_effect}." = "不够，这还得检查{::dwarf_talk_trades::axeman_focus}。那一处也会影响{::dwarf_talk_trades::axeman_effect}。"
+"Then I would check {::dwarf_talk_trades::axeman_prior} before deciding about {::dwarf_talk_trades::axeman_focus}." = "那我会先检查{::dwarf_talk_trades::axeman_prior}，再决定{::dwarf_talk_trades::axeman_focus}。"
+"Then I would check {::dwarf_talk_trades::axeman_focus} before deciding about {::dwarf_talk_trades::axeman_prior}." = "那我会先检查{::dwarf_talk_trades::axeman_focus}，再决定{::dwarf_talk_trades::axeman_prior}。"
+"I would check {::dwarf_talk_trades::axeman_focus} as well." = "我也会检查{::dwarf_talk_trades::axeman_focus}。"
+"I would consider {::dwarf_talk_trades::axeman_focus}." = "我会把{::dwarf_talk_trades::axeman_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::axeman_focus}?" = "那{::dwarf_talk_trades::axeman_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::axeman_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::axeman_focus}吗？"
+"True; I would check {::dwarf_talk_trades::axeman_prior}, then {::dwarf_talk_trades::axeman_other}." = "确实，我会先检查{::dwarf_talk_trades::axeman_prior}，再看{::dwarf_talk_trades::axeman_other}。"
+"True; I would check {::dwarf_talk_trades::axeman_prior}, then {::dwarf_talk_trades::axeman_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::axeman_prior}，再看{::dwarf_talk_trades::axeman_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::axeman_other}, then {::dwarf_talk_trades::axeman_prior}." = "确实，我会先检查{::dwarf_talk_trades::axeman_other}，再看{::dwarf_talk_trades::axeman_prior}。"
+"True; I would check {::dwarf_talk_trades::axeman_other}, then {::dwarf_talk_trades::axeman_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::axeman_other}，再看{::dwarf_talk_trades::axeman_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "axeman_other"
+[rulesets.rules]
+"clear instruction" = "清楚的讲解"
+
+[[rulesets]]
+name = "blacksmith_name"
+[rulesets.rules]
+"metalwork" = "金属加工"
+
+[[rulesets]]
+name = "blacksmith_focus"
+[rulesets.rules]
+"the fit" = "接合情况"
+"the order of finishing" = "收尾加工的顺序"
+
+[[rulesets]]
+name = "blacksmith_focus_cap"
+[rulesets.rules]
+"The fit" = "接合情况"
+"The order of finishing" = "收尾加工的顺序"
+
+[[rulesets]]
+name = "blacksmith_effect"
+[rulesets.rules]
+"how the parts meet" = "零件之间怎么对上"
+"which surfaces remain accessible" = "哪些表面还够得到"
+
+[[rulesets]]
+name = "blacksmith_prior"
+[rulesets.rules]
+"the fit" = "接合情况"
+
+[[rulesets]]
+name = "blacksmith_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::blacksmith_name}?" = "说到{::dwarf_talk_trades::blacksmith_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::blacksmith_name}, I would pay attention to {::dwarf_talk_trades::blacksmith_focus}." = "说到{::dwarf_talk_trades::blacksmith_name}，我会留意{::dwarf_talk_trades::blacksmith_focus}。"
+"For {::dwarf_talk_trades::blacksmith_name}, I would pay attention to {::dwarf_talk_trades::blacksmith_focus}." = "做{::dwarf_talk_trades::blacksmith_name}，我会留意{::dwarf_talk_trades::blacksmith_focus}。"
+"When I think about {::dwarf_talk_trades::blacksmith_name}, I keep wondering about {::dwarf_talk_trades::blacksmith_focus}." = "说到{::dwarf_talk_trades::blacksmith_name}，我总在琢磨{::dwarf_talk_trades::blacksmith_focus}。"
+"I would not ignore {::dwarf_talk_trades::blacksmith_focus} in {::dwarf_talk_trades::blacksmith_name}." = "说到{::dwarf_talk_trades::blacksmith_name}，可不能忽略{::dwarf_talk_trades::blacksmith_focus}。"
+"I have little to add about {::dwarf_talk_trades::blacksmith_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::blacksmith_name}。"
+"I would rather drop {::dwarf_talk_trades::blacksmith_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::blacksmith_name}了。"
+"We had {::dwarf_talk_trades::blacksmith_prior} in mind last time. When I think about {::dwarf_talk_trades::blacksmith_name}, I would pay attention to {::dwarf_talk_trades::blacksmith_focus}." = "上次提过{::dwarf_talk_trades::blacksmith_prior}。这次说到{::dwarf_talk_trades::blacksmith_name}，我会留意{::dwarf_talk_trades::blacksmith_focus}。"
+"We had {::dwarf_talk_trades::blacksmith_prior} in mind last time. For {::dwarf_talk_trades::blacksmith_name}, I would pay attention to {::dwarf_talk_trades::blacksmith_focus}." = "上次提过{::dwarf_talk_trades::blacksmith_prior}。这次说到{::dwarf_talk_trades::blacksmith_name}，我会留意{::dwarf_talk_trades::blacksmith_focus}。"
+"We had {::dwarf_talk_trades::blacksmith_prior} in mind last time. When I think about {::dwarf_talk_trades::blacksmith_name}, I keep wondering about {::dwarf_talk_trades::blacksmith_focus}." = "上次提过{::dwarf_talk_trades::blacksmith_prior}。这次说到{::dwarf_talk_trades::blacksmith_name}，我总在琢磨{::dwarf_talk_trades::blacksmith_focus}。"
+"We had {::dwarf_talk_trades::blacksmith_prior} in mind last time. I would not ignore {::dwarf_talk_trades::blacksmith_focus} in {::dwarf_talk_trades::blacksmith_name}." = "上次提过{::dwarf_talk_trades::blacksmith_prior}。说到{::dwarf_talk_trades::blacksmith_name}，可不能忽略{::dwarf_talk_trades::blacksmith_focus}。"
+"What makes {::dwarf_talk_trades::blacksmith_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::blacksmith_focus}？"
+"{::dwarf_talk_trades::blacksmith_focus_cap} can change {::dwarf_talk_trades::blacksmith_effect}." = "{::dwarf_talk_trades::blacksmith_focus_cap}会影响{::dwarf_talk_trades::blacksmith_effect}。"
+"Could checking {::dwarf_talk_trades::blacksmith_prior} alone tell you {::dwarf_talk_trades::blacksmith_effect}?" = "光检查{::dwarf_talk_trades::blacksmith_prior}，就能知道{::dwarf_talk_trades::blacksmith_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::blacksmith_focus} for that. It can change {::dwarf_talk_trades::blacksmith_effect}." = "不够，这还得检查{::dwarf_talk_trades::blacksmith_focus}。那一处也会影响{::dwarf_talk_trades::blacksmith_effect}。"
+"Then I would check {::dwarf_talk_trades::blacksmith_prior} before deciding about {::dwarf_talk_trades::blacksmith_focus}." = "那我会先检查{::dwarf_talk_trades::blacksmith_prior}，再决定{::dwarf_talk_trades::blacksmith_focus}。"
+"Then I would check {::dwarf_talk_trades::blacksmith_focus} before deciding about {::dwarf_talk_trades::blacksmith_prior}." = "那我会先检查{::dwarf_talk_trades::blacksmith_focus}，再决定{::dwarf_talk_trades::blacksmith_prior}。"
+"I would check {::dwarf_talk_trades::blacksmith_focus} as well." = "我也会检查{::dwarf_talk_trades::blacksmith_focus}。"
+"I would consider {::dwarf_talk_trades::blacksmith_focus}." = "我会把{::dwarf_talk_trades::blacksmith_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::blacksmith_focus}?" = "那{::dwarf_talk_trades::blacksmith_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::blacksmith_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::blacksmith_focus}吗？"
+"True; I would check {::dwarf_talk_trades::blacksmith_prior}, then {::dwarf_talk_trades::blacksmith_other}." = "确实，我会先检查{::dwarf_talk_trades::blacksmith_prior}，再看{::dwarf_talk_trades::blacksmith_other}。"
+"True; I would check {::dwarf_talk_trades::blacksmith_prior}, then {::dwarf_talk_trades::blacksmith_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::blacksmith_prior}，再看{::dwarf_talk_trades::blacksmith_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::blacksmith_other}, then {::dwarf_talk_trades::blacksmith_prior}." = "确实，我会先检查{::dwarf_talk_trades::blacksmith_other}，再看{::dwarf_talk_trades::blacksmith_prior}。"
+"True; I would check {::dwarf_talk_trades::blacksmith_other}, then {::dwarf_talk_trades::blacksmith_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::blacksmith_other}，再看{::dwarf_talk_trades::blacksmith_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "blacksmith_other"
+[rulesets.rules]
+"the order of finishing" = "收尾加工的顺序"
+
+[[rulesets]]
+name = "brewer_name"
+[rulesets.rules]
+"brewing" = "酿酒"
+
+[[rulesets]]
+name = "brewer_focus"
+[rulesets.rules]
+"access to the vessels" = "容器是否方便取用"
+"the order of preparation" = "准备工作的顺序"
+
+[[rulesets]]
+name = "brewer_focus_cap"
+[rulesets.rules]
+"Access to the vessels" = "容器是否方便取用"
+"The order of preparation" = "准备工作的顺序"
+
+[[rulesets]]
+name = "brewer_effect"
+[rulesets.rules]
+"how easily the work can be reached" = "干活时能不能顺手够到东西"
+"what must be ready before the next step" = "下一步之前得先备好什么"
+
+[[rulesets]]
+name = "brewer_prior"
+[rulesets.rules]
+"access to the vessels" = "容器是否方便取用"
+
+[[rulesets]]
+name = "brewer_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::brewer_name}?" = "说到{::dwarf_talk_trades::brewer_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::brewer_name}, I would pay attention to {::dwarf_talk_trades::brewer_focus}." = "说到{::dwarf_talk_trades::brewer_name}，我会留意{::dwarf_talk_trades::brewer_focus}。"
+"For {::dwarf_talk_trades::brewer_name}, I would pay attention to {::dwarf_talk_trades::brewer_focus}." = "做{::dwarf_talk_trades::brewer_name}，我会留意{::dwarf_talk_trades::brewer_focus}。"
+"When I think about {::dwarf_talk_trades::brewer_name}, I keep wondering about {::dwarf_talk_trades::brewer_focus}." = "说到{::dwarf_talk_trades::brewer_name}，我总在琢磨{::dwarf_talk_trades::brewer_focus}。"
+"I would not ignore {::dwarf_talk_trades::brewer_focus} in {::dwarf_talk_trades::brewer_name}." = "说到{::dwarf_talk_trades::brewer_name}，可不能忽略{::dwarf_talk_trades::brewer_focus}。"
+"I have little to add about {::dwarf_talk_trades::brewer_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::brewer_name}。"
+"I would rather drop {::dwarf_talk_trades::brewer_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::brewer_name}了。"
+"We had {::dwarf_talk_trades::brewer_prior} in mind last time. When I think about {::dwarf_talk_trades::brewer_name}, I would pay attention to {::dwarf_talk_trades::brewer_focus}." = "上次提过{::dwarf_talk_trades::brewer_prior}。这次说到{::dwarf_talk_trades::brewer_name}，我会留意{::dwarf_talk_trades::brewer_focus}。"
+"We had {::dwarf_talk_trades::brewer_prior} in mind last time. For {::dwarf_talk_trades::brewer_name}, I would pay attention to {::dwarf_talk_trades::brewer_focus}." = "上次提过{::dwarf_talk_trades::brewer_prior}。这次说到{::dwarf_talk_trades::brewer_name}，我会留意{::dwarf_talk_trades::brewer_focus}。"
+"We had {::dwarf_talk_trades::brewer_prior} in mind last time. When I think about {::dwarf_talk_trades::brewer_name}, I keep wondering about {::dwarf_talk_trades::brewer_focus}." = "上次提过{::dwarf_talk_trades::brewer_prior}。这次说到{::dwarf_talk_trades::brewer_name}，我总在琢磨{::dwarf_talk_trades::brewer_focus}。"
+"We had {::dwarf_talk_trades::brewer_prior} in mind last time. I would not ignore {::dwarf_talk_trades::brewer_focus} in {::dwarf_talk_trades::brewer_name}." = "上次提过{::dwarf_talk_trades::brewer_prior}。说到{::dwarf_talk_trades::brewer_name}，可不能忽略{::dwarf_talk_trades::brewer_focus}。"
+"What makes {::dwarf_talk_trades::brewer_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::brewer_focus}？"
+"{::dwarf_talk_trades::brewer_focus_cap} can change {::dwarf_talk_trades::brewer_effect}." = "{::dwarf_talk_trades::brewer_focus_cap}会影响{::dwarf_talk_trades::brewer_effect}。"
+"Could checking {::dwarf_talk_trades::brewer_prior} alone tell you {::dwarf_talk_trades::brewer_effect}?" = "光检查{::dwarf_talk_trades::brewer_prior}，就能知道{::dwarf_talk_trades::brewer_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::brewer_focus} for that. It can change {::dwarf_talk_trades::brewer_effect}." = "不够，这还得检查{::dwarf_talk_trades::brewer_focus}。那一处也会影响{::dwarf_talk_trades::brewer_effect}。"
+"Then I would check {::dwarf_talk_trades::brewer_prior} before deciding about {::dwarf_talk_trades::brewer_focus}." = "那我会先检查{::dwarf_talk_trades::brewer_prior}，再决定{::dwarf_talk_trades::brewer_focus}。"
+"Then I would check {::dwarf_talk_trades::brewer_focus} before deciding about {::dwarf_talk_trades::brewer_prior}." = "那我会先检查{::dwarf_talk_trades::brewer_focus}，再决定{::dwarf_talk_trades::brewer_prior}。"
+"I would check {::dwarf_talk_trades::brewer_focus} as well." = "我也会检查{::dwarf_talk_trades::brewer_focus}。"
+"I would consider {::dwarf_talk_trades::brewer_focus}." = "我会把{::dwarf_talk_trades::brewer_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::brewer_focus}?" = "那{::dwarf_talk_trades::brewer_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::brewer_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::brewer_focus}吗？"
+"True; I would check {::dwarf_talk_trades::brewer_prior}, then {::dwarf_talk_trades::brewer_other}." = "确实，我会先检查{::dwarf_talk_trades::brewer_prior}，再看{::dwarf_talk_trades::brewer_other}。"
+"True; I would check {::dwarf_talk_trades::brewer_prior}, then {::dwarf_talk_trades::brewer_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::brewer_prior}，再看{::dwarf_talk_trades::brewer_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::brewer_other}, then {::dwarf_talk_trades::brewer_prior}." = "确实，我会先检查{::dwarf_talk_trades::brewer_other}，再看{::dwarf_talk_trades::brewer_prior}。"
+"True; I would check {::dwarf_talk_trades::brewer_other}, then {::dwarf_talk_trades::brewer_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::brewer_other}，再看{::dwarf_talk_trades::brewer_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "brewer_other"
+[rulesets.rules]
+"the order of preparation" = "准备工作的顺序"
+
+[[rulesets]]
+name = "carpenter_name"
+[rulesets.rules]
+"woodworking" = "木工活"
+
+[[rulesets]]
+name = "carpenter_focus"
+[rulesets.rules]
+"the grain" = "木纹"
+"the order of cuts" = "下刀顺序"
+
+[[rulesets]]
+name = "carpenter_focus_cap"
+[rulesets.rules]
+"The grain" = "木纹"
+"The order of cuts" = "下刀顺序"
+
+[[rulesets]]
+name = "carpenter_effect"
+[rulesets.rules]
+"how wood splits" = "木头会怎么劈开"
+"which surfaces remain easy to reach" = "哪些表面还容易够到"
+
+[[rulesets]]
+name = "carpenter_prior"
+[rulesets.rules]
+"the grain" = "木纹"
+
+[[rulesets]]
+name = "carpenter_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::carpenter_name}?" = "说到{::dwarf_talk_trades::carpenter_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::carpenter_name}, I would pay attention to {::dwarf_talk_trades::carpenter_focus}." = "说到{::dwarf_talk_trades::carpenter_name}，我会留意{::dwarf_talk_trades::carpenter_focus}。"
+"For {::dwarf_talk_trades::carpenter_name}, I would pay attention to {::dwarf_talk_trades::carpenter_focus}." = "做{::dwarf_talk_trades::carpenter_name}，我会留意{::dwarf_talk_trades::carpenter_focus}。"
+"When I think about {::dwarf_talk_trades::carpenter_name}, I keep wondering about {::dwarf_talk_trades::carpenter_focus}." = "说到{::dwarf_talk_trades::carpenter_name}，我总在琢磨{::dwarf_talk_trades::carpenter_focus}。"
+"I would not ignore {::dwarf_talk_trades::carpenter_focus} in {::dwarf_talk_trades::carpenter_name}." = "说到{::dwarf_talk_trades::carpenter_name}，可不能忽略{::dwarf_talk_trades::carpenter_focus}。"
+"I have little to add about {::dwarf_talk_trades::carpenter_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::carpenter_name}。"
+"I would rather drop {::dwarf_talk_trades::carpenter_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::carpenter_name}了。"
+"We had {::dwarf_talk_trades::carpenter_prior} in mind last time. When I think about {::dwarf_talk_trades::carpenter_name}, I would pay attention to {::dwarf_talk_trades::carpenter_focus}." = "上次提过{::dwarf_talk_trades::carpenter_prior}。这次说到{::dwarf_talk_trades::carpenter_name}，我会留意{::dwarf_talk_trades::carpenter_focus}。"
+"We had {::dwarf_talk_trades::carpenter_prior} in mind last time. For {::dwarf_talk_trades::carpenter_name}, I would pay attention to {::dwarf_talk_trades::carpenter_focus}." = "上次提过{::dwarf_talk_trades::carpenter_prior}。这次说到{::dwarf_talk_trades::carpenter_name}，我会留意{::dwarf_talk_trades::carpenter_focus}。"
+"We had {::dwarf_talk_trades::carpenter_prior} in mind last time. When I think about {::dwarf_talk_trades::carpenter_name}, I keep wondering about {::dwarf_talk_trades::carpenter_focus}." = "上次提过{::dwarf_talk_trades::carpenter_prior}。这次说到{::dwarf_talk_trades::carpenter_name}，我总在琢磨{::dwarf_talk_trades::carpenter_focus}。"
+"We had {::dwarf_talk_trades::carpenter_prior} in mind last time. I would not ignore {::dwarf_talk_trades::carpenter_focus} in {::dwarf_talk_trades::carpenter_name}." = "上次提过{::dwarf_talk_trades::carpenter_prior}。说到{::dwarf_talk_trades::carpenter_name}，可不能忽略{::dwarf_talk_trades::carpenter_focus}。"
+"What makes {::dwarf_talk_trades::carpenter_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::carpenter_focus}？"
+"{::dwarf_talk_trades::carpenter_focus_cap} can change {::dwarf_talk_trades::carpenter_effect}." = "{::dwarf_talk_trades::carpenter_focus_cap}会影响{::dwarf_talk_trades::carpenter_effect}。"
+"Could checking {::dwarf_talk_trades::carpenter_prior} alone tell you {::dwarf_talk_trades::carpenter_effect}?" = "光检查{::dwarf_talk_trades::carpenter_prior}，就能知道{::dwarf_talk_trades::carpenter_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::carpenter_focus} for that. It can change {::dwarf_talk_trades::carpenter_effect}." = "不够，这还得检查{::dwarf_talk_trades::carpenter_focus}。那一处也会影响{::dwarf_talk_trades::carpenter_effect}。"
+"Then I would check {::dwarf_talk_trades::carpenter_prior} before deciding about {::dwarf_talk_trades::carpenter_focus}." = "那我会先检查{::dwarf_talk_trades::carpenter_prior}，再决定{::dwarf_talk_trades::carpenter_focus}。"
+"Then I would check {::dwarf_talk_trades::carpenter_focus} before deciding about {::dwarf_talk_trades::carpenter_prior}." = "那我会先检查{::dwarf_talk_trades::carpenter_focus}，再决定{::dwarf_talk_trades::carpenter_prior}。"
+"I would check {::dwarf_talk_trades::carpenter_focus} as well." = "我也会检查{::dwarf_talk_trades::carpenter_focus}。"
+"I would consider {::dwarf_talk_trades::carpenter_focus}." = "我会把{::dwarf_talk_trades::carpenter_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::carpenter_focus}?" = "那{::dwarf_talk_trades::carpenter_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::carpenter_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::carpenter_focus}吗？"
+"True; I would check {::dwarf_talk_trades::carpenter_prior}, then {::dwarf_talk_trades::carpenter_other}." = "确实，我会先检查{::dwarf_talk_trades::carpenter_prior}，再看{::dwarf_talk_trades::carpenter_other}。"
+"True; I would check {::dwarf_talk_trades::carpenter_prior}, then {::dwarf_talk_trades::carpenter_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::carpenter_prior}，再看{::dwarf_talk_trades::carpenter_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::carpenter_other}, then {::dwarf_talk_trades::carpenter_prior}." = "确实，我会先检查{::dwarf_talk_trades::carpenter_other}，再看{::dwarf_talk_trades::carpenter_prior}。"
+"True; I would check {::dwarf_talk_trades::carpenter_other}, then {::dwarf_talk_trades::carpenter_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::carpenter_other}，再看{::dwarf_talk_trades::carpenter_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "carpenter_other"
+[rulesets.rules]
+"the order of cuts" = "下刀顺序"
+
+[[rulesets]]
+name = "cook_name"
+[rulesets.rules]
+"cooking" = "做饭"
+
+[[rulesets]]
+name = "cook_focus"
+[rulesets.rules]
+"the timing" = "时机"
+"the arrangement of ingredients" = "食材的摆放"
+
+[[rulesets]]
+name = "cook_focus_cap"
+[rulesets.rules]
+"The timing" = "时机"
+"The arrangement of ingredients" = "食材的摆放"
+
+[[rulesets]]
+name = "cook_effect"
+[rulesets.rules]
+"which preparation must come first" = "哪一道准备得先做"
+"how much searching interrupts the work" = "干活时得花多少工夫找东西"
+
+[[rulesets]]
+name = "cook_prior"
+[rulesets.rules]
+"the timing" = "时机"
+
+[[rulesets]]
+name = "cook_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::cook_name}?" = "说到{::dwarf_talk_trades::cook_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::cook_name}, I would pay attention to {::dwarf_talk_trades::cook_focus}." = "说到{::dwarf_talk_trades::cook_name}，我会留意{::dwarf_talk_trades::cook_focus}。"
+"For {::dwarf_talk_trades::cook_name}, I would pay attention to {::dwarf_talk_trades::cook_focus}." = "做{::dwarf_talk_trades::cook_name}，我会留意{::dwarf_talk_trades::cook_focus}。"
+"When I think about {::dwarf_talk_trades::cook_name}, I keep wondering about {::dwarf_talk_trades::cook_focus}." = "说到{::dwarf_talk_trades::cook_name}，我总在琢磨{::dwarf_talk_trades::cook_focus}。"
+"I would not ignore {::dwarf_talk_trades::cook_focus} in {::dwarf_talk_trades::cook_name}." = "说到{::dwarf_talk_trades::cook_name}，可不能忽略{::dwarf_talk_trades::cook_focus}。"
+"I have little to add about {::dwarf_talk_trades::cook_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::cook_name}。"
+"I would rather drop {::dwarf_talk_trades::cook_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::cook_name}了。"
+"We had {::dwarf_talk_trades::cook_prior} in mind last time. When I think about {::dwarf_talk_trades::cook_name}, I would pay attention to {::dwarf_talk_trades::cook_focus}." = "上次提过{::dwarf_talk_trades::cook_prior}。这次说到{::dwarf_talk_trades::cook_name}，我会留意{::dwarf_talk_trades::cook_focus}。"
+"We had {::dwarf_talk_trades::cook_prior} in mind last time. For {::dwarf_talk_trades::cook_name}, I would pay attention to {::dwarf_talk_trades::cook_focus}." = "上次提过{::dwarf_talk_trades::cook_prior}。这次说到{::dwarf_talk_trades::cook_name}，我会留意{::dwarf_talk_trades::cook_focus}。"
+"We had {::dwarf_talk_trades::cook_prior} in mind last time. When I think about {::dwarf_talk_trades::cook_name}, I keep wondering about {::dwarf_talk_trades::cook_focus}." = "上次提过{::dwarf_talk_trades::cook_prior}。这次说到{::dwarf_talk_trades::cook_name}，我总在琢磨{::dwarf_talk_trades::cook_focus}。"
+"We had {::dwarf_talk_trades::cook_prior} in mind last time. I would not ignore {::dwarf_talk_trades::cook_focus} in {::dwarf_talk_trades::cook_name}." = "上次提过{::dwarf_talk_trades::cook_prior}。说到{::dwarf_talk_trades::cook_name}，可不能忽略{::dwarf_talk_trades::cook_focus}。"
+"What makes {::dwarf_talk_trades::cook_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::cook_focus}？"
+"{::dwarf_talk_trades::cook_focus_cap} can change {::dwarf_talk_trades::cook_effect}." = "{::dwarf_talk_trades::cook_focus_cap}会影响{::dwarf_talk_trades::cook_effect}。"
+"Could checking {::dwarf_talk_trades::cook_prior} alone tell you {::dwarf_talk_trades::cook_effect}?" = "光检查{::dwarf_talk_trades::cook_prior}，就能知道{::dwarf_talk_trades::cook_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::cook_focus} for that. It can change {::dwarf_talk_trades::cook_effect}." = "不够，这还得检查{::dwarf_talk_trades::cook_focus}。那一处也会影响{::dwarf_talk_trades::cook_effect}。"
+"Then I would check {::dwarf_talk_trades::cook_prior} before deciding about {::dwarf_talk_trades::cook_focus}." = "那我会先检查{::dwarf_talk_trades::cook_prior}，再决定{::dwarf_talk_trades::cook_focus}。"
+"Then I would check {::dwarf_talk_trades::cook_focus} before deciding about {::dwarf_talk_trades::cook_prior}." = "那我会先检查{::dwarf_talk_trades::cook_focus}，再决定{::dwarf_talk_trades::cook_prior}。"
+"I would check {::dwarf_talk_trades::cook_focus} as well." = "我也会检查{::dwarf_talk_trades::cook_focus}。"
+"I would consider {::dwarf_talk_trades::cook_focus}." = "我会把{::dwarf_talk_trades::cook_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::cook_focus}?" = "那{::dwarf_talk_trades::cook_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::cook_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::cook_focus}吗？"
+"True; I would check {::dwarf_talk_trades::cook_prior}, then {::dwarf_talk_trades::cook_other}." = "确实，我会先检查{::dwarf_talk_trades::cook_prior}，再看{::dwarf_talk_trades::cook_other}。"
+"True; I would check {::dwarf_talk_trades::cook_prior}, then {::dwarf_talk_trades::cook_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::cook_prior}，再看{::dwarf_talk_trades::cook_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::cook_other}, then {::dwarf_talk_trades::cook_prior}." = "确实，我会先检查{::dwarf_talk_trades::cook_other}，再看{::dwarf_talk_trades::cook_prior}。"
+"True; I would check {::dwarf_talk_trades::cook_other}, then {::dwarf_talk_trades::cook_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::cook_other}，再看{::dwarf_talk_trades::cook_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "cook_other"
+[rulesets.rules]
+"the arrangement of ingredients" = "食材的摆放"
+
+[[rulesets]]
+name = "doctor_name"
+[rulesets.rules]
+"medical care" = "照护伤病"
+
+[[rulesets]]
+name = "doctor_focus"
+[rulesets.rules]
+"access to supplies" = "物资是否方便取用"
+"quiet" = "安静的环境"
+
+[[rulesets]]
+name = "doctor_focus_cap"
+[rulesets.rules]
+"Access to supplies" = "物资是否方便取用"
+"Quiet" = "安静的环境"
+
+[[rulesets]]
+name = "doctor_effect"
+[rulesets.rules]
+"how much searching interrupts care" = "照护时会不会总被找东西打断"
+"how easily someone can rest" = "人能不能好好休息"
+
+[[rulesets]]
+name = "doctor_prior"
+[rulesets.rules]
+"access to supplies" = "物资是否方便取用"
+
+[[rulesets]]
+name = "doctor_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::doctor_name}?" = "说到{::dwarf_talk_trades::doctor_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::doctor_name}, I would pay attention to {::dwarf_talk_trades::doctor_focus}." = "说到{::dwarf_talk_trades::doctor_name}，我会留意{::dwarf_talk_trades::doctor_focus}。"
+"For {::dwarf_talk_trades::doctor_name}, I would pay attention to {::dwarf_talk_trades::doctor_focus}." = "做{::dwarf_talk_trades::doctor_name}，我会留意{::dwarf_talk_trades::doctor_focus}。"
+"When I think about {::dwarf_talk_trades::doctor_name}, I keep wondering about {::dwarf_talk_trades::doctor_focus}." = "说到{::dwarf_talk_trades::doctor_name}，我总在琢磨{::dwarf_talk_trades::doctor_focus}。"
+"I would not ignore {::dwarf_talk_trades::doctor_focus} in {::dwarf_talk_trades::doctor_name}." = "说到{::dwarf_talk_trades::doctor_name}，可不能忽略{::dwarf_talk_trades::doctor_focus}。"
+"I have little to add about {::dwarf_talk_trades::doctor_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::doctor_name}。"
+"I would rather drop {::dwarf_talk_trades::doctor_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::doctor_name}了。"
+"We had {::dwarf_talk_trades::doctor_prior} in mind last time. When I think about {::dwarf_talk_trades::doctor_name}, I would pay attention to {::dwarf_talk_trades::doctor_focus}." = "上次提过{::dwarf_talk_trades::doctor_prior}。这次说到{::dwarf_talk_trades::doctor_name}，我会留意{::dwarf_talk_trades::doctor_focus}。"
+"We had {::dwarf_talk_trades::doctor_prior} in mind last time. For {::dwarf_talk_trades::doctor_name}, I would pay attention to {::dwarf_talk_trades::doctor_focus}." = "上次提过{::dwarf_talk_trades::doctor_prior}。这次说到{::dwarf_talk_trades::doctor_name}，我会留意{::dwarf_talk_trades::doctor_focus}。"
+"We had {::dwarf_talk_trades::doctor_prior} in mind last time. When I think about {::dwarf_talk_trades::doctor_name}, I keep wondering about {::dwarf_talk_trades::doctor_focus}." = "上次提过{::dwarf_talk_trades::doctor_prior}。这次说到{::dwarf_talk_trades::doctor_name}，我总在琢磨{::dwarf_talk_trades::doctor_focus}。"
+"We had {::dwarf_talk_trades::doctor_prior} in mind last time. I would not ignore {::dwarf_talk_trades::doctor_focus} in {::dwarf_talk_trades::doctor_name}." = "上次提过{::dwarf_talk_trades::doctor_prior}。说到{::dwarf_talk_trades::doctor_name}，可不能忽略{::dwarf_talk_trades::doctor_focus}。"
+"What makes {::dwarf_talk_trades::doctor_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::doctor_focus}？"
+"{::dwarf_talk_trades::doctor_focus_cap} can change {::dwarf_talk_trades::doctor_effect}." = "{::dwarf_talk_trades::doctor_focus_cap}会影响{::dwarf_talk_trades::doctor_effect}。"
+"Could checking {::dwarf_talk_trades::doctor_prior} alone tell you {::dwarf_talk_trades::doctor_effect}?" = "光检查{::dwarf_talk_trades::doctor_prior}，就能知道{::dwarf_talk_trades::doctor_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::doctor_focus} for that. It can change {::dwarf_talk_trades::doctor_effect}." = "不够，这还得检查{::dwarf_talk_trades::doctor_focus}。那一处也会影响{::dwarf_talk_trades::doctor_effect}。"
+"Then I would check {::dwarf_talk_trades::doctor_prior} before deciding about {::dwarf_talk_trades::doctor_focus}." = "那我会先检查{::dwarf_talk_trades::doctor_prior}，再决定{::dwarf_talk_trades::doctor_focus}。"
+"Then I would check {::dwarf_talk_trades::doctor_focus} before deciding about {::dwarf_talk_trades::doctor_prior}." = "那我会先检查{::dwarf_talk_trades::doctor_focus}，再决定{::dwarf_talk_trades::doctor_prior}。"
+"I would check {::dwarf_talk_trades::doctor_focus} as well." = "我也会检查{::dwarf_talk_trades::doctor_focus}。"
+"I would consider {::dwarf_talk_trades::doctor_focus}." = "我会把{::dwarf_talk_trades::doctor_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::doctor_focus}?" = "那{::dwarf_talk_trades::doctor_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::doctor_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::doctor_focus}吗？"
+"True; I would check {::dwarf_talk_trades::doctor_prior}, then {::dwarf_talk_trades::doctor_other}." = "确实，我会先检查{::dwarf_talk_trades::doctor_prior}，再看{::dwarf_talk_trades::doctor_other}。"
+"True; I would check {::dwarf_talk_trades::doctor_prior}, then {::dwarf_talk_trades::doctor_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::doctor_prior}，再看{::dwarf_talk_trades::doctor_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::doctor_other}, then {::dwarf_talk_trades::doctor_prior}." = "确实，我会先检查{::dwarf_talk_trades::doctor_other}，再看{::dwarf_talk_trades::doctor_prior}。"
+"True; I would check {::dwarf_talk_trades::doctor_other}, then {::dwarf_talk_trades::doctor_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::doctor_other}，再看{::dwarf_talk_trades::doctor_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "doctor_other"
+[rulesets.rules]
+"quiet" = "安静的环境"
+
+[[rulesets]]
+name = "fisherman_name"
+[rulesets.rules]
+"fishing" = "钓鱼"
+
+[[rulesets]]
+name = "fisherman_focus"
+[rulesets.rules]
+"keeping still" = "保持安静不动"
+"a safe place to stand" = "安全的落脚处"
+
+[[rulesets]]
+name = "fisherman_focus_cap"
+[rulesets.rules]
+"Keeping still" = "保持安静不动"
+"A safe place to stand" = "安全的落脚处"
+
+[[rulesets]]
+name = "fisherman_effect"
+[rulesets.rules]
+"how much disturbance reaches the water" = "会有多少动静传到水里"
+"whether a long wait is bearable" = "人能不能在那里久等"
+
+[[rulesets]]
+name = "fisherman_prior"
+[rulesets.rules]
+"keeping still" = "保持安静不动"
+
+[[rulesets]]
+name = "fisherman_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::fisherman_name}?" = "说到{::dwarf_talk_trades::fisherman_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::fisherman_name}, I would pay attention to {::dwarf_talk_trades::fisherman_focus}." = "说到{::dwarf_talk_trades::fisherman_name}，我会留意{::dwarf_talk_trades::fisherman_focus}。"
+"For {::dwarf_talk_trades::fisherman_name}, I would pay attention to {::dwarf_talk_trades::fisherman_focus}." = "做{::dwarf_talk_trades::fisherman_name}，我会留意{::dwarf_talk_trades::fisherman_focus}。"
+"When I think about {::dwarf_talk_trades::fisherman_name}, I keep wondering about {::dwarf_talk_trades::fisherman_focus}." = "说到{::dwarf_talk_trades::fisherman_name}，我总在琢磨{::dwarf_talk_trades::fisherman_focus}。"
+"I would not ignore {::dwarf_talk_trades::fisherman_focus} in {::dwarf_talk_trades::fisherman_name}." = "说到{::dwarf_talk_trades::fisherman_name}，可不能忽略{::dwarf_talk_trades::fisherman_focus}。"
+"I have little to add about {::dwarf_talk_trades::fisherman_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::fisherman_name}。"
+"I would rather drop {::dwarf_talk_trades::fisherman_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::fisherman_name}了。"
+"We had {::dwarf_talk_trades::fisherman_prior} in mind last time. When I think about {::dwarf_talk_trades::fisherman_name}, I would pay attention to {::dwarf_talk_trades::fisherman_focus}." = "上次提过{::dwarf_talk_trades::fisherman_prior}。这次说到{::dwarf_talk_trades::fisherman_name}，我会留意{::dwarf_talk_trades::fisherman_focus}。"
+"We had {::dwarf_talk_trades::fisherman_prior} in mind last time. For {::dwarf_talk_trades::fisherman_name}, I would pay attention to {::dwarf_talk_trades::fisherman_focus}." = "上次提过{::dwarf_talk_trades::fisherman_prior}。这次说到{::dwarf_talk_trades::fisherman_name}，我会留意{::dwarf_talk_trades::fisherman_focus}。"
+"We had {::dwarf_talk_trades::fisherman_prior} in mind last time. When I think about {::dwarf_talk_trades::fisherman_name}, I keep wondering about {::dwarf_talk_trades::fisherman_focus}." = "上次提过{::dwarf_talk_trades::fisherman_prior}。这次说到{::dwarf_talk_trades::fisherman_name}，我总在琢磨{::dwarf_talk_trades::fisherman_focus}。"
+"We had {::dwarf_talk_trades::fisherman_prior} in mind last time. I would not ignore {::dwarf_talk_trades::fisherman_focus} in {::dwarf_talk_trades::fisherman_name}." = "上次提过{::dwarf_talk_trades::fisherman_prior}。说到{::dwarf_talk_trades::fisherman_name}，可不能忽略{::dwarf_talk_trades::fisherman_focus}。"
+"What makes {::dwarf_talk_trades::fisherman_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::fisherman_focus}？"
+"{::dwarf_talk_trades::fisherman_focus_cap} can change {::dwarf_talk_trades::fisherman_effect}." = "{::dwarf_talk_trades::fisherman_focus_cap}会影响{::dwarf_talk_trades::fisherman_effect}。"
+"Could checking {::dwarf_talk_trades::fisherman_prior} alone tell you {::dwarf_talk_trades::fisherman_effect}?" = "光检查{::dwarf_talk_trades::fisherman_prior}，就能知道{::dwarf_talk_trades::fisherman_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::fisherman_focus} for that. It can change {::dwarf_talk_trades::fisherman_effect}." = "不够，这还得检查{::dwarf_talk_trades::fisherman_focus}。那一处也会影响{::dwarf_talk_trades::fisherman_effect}。"
+"Then I would check {::dwarf_talk_trades::fisherman_prior} before deciding about {::dwarf_talk_trades::fisherman_focus}." = "那我会先检查{::dwarf_talk_trades::fisherman_prior}，再决定{::dwarf_talk_trades::fisherman_focus}。"
+"Then I would check {::dwarf_talk_trades::fisherman_focus} before deciding about {::dwarf_talk_trades::fisherman_prior}." = "那我会先检查{::dwarf_talk_trades::fisherman_focus}，再决定{::dwarf_talk_trades::fisherman_prior}。"
+"I would check {::dwarf_talk_trades::fisherman_focus} as well." = "我也会检查{::dwarf_talk_trades::fisherman_focus}。"
+"I would consider {::dwarf_talk_trades::fisherman_focus}." = "我会把{::dwarf_talk_trades::fisherman_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::fisherman_focus}?" = "那{::dwarf_talk_trades::fisherman_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::fisherman_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::fisherman_focus}吗？"
+"True; I would check {::dwarf_talk_trades::fisherman_prior}, then {::dwarf_talk_trades::fisherman_other}." = "确实，我会先检查{::dwarf_talk_trades::fisherman_prior}，再看{::dwarf_talk_trades::fisherman_other}。"
+"True; I would check {::dwarf_talk_trades::fisherman_prior}, then {::dwarf_talk_trades::fisherman_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::fisherman_prior}，再看{::dwarf_talk_trades::fisherman_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::fisherman_other}, then {::dwarf_talk_trades::fisherman_prior}." = "确实，我会先检查{::dwarf_talk_trades::fisherman_other}，再看{::dwarf_talk_trades::fisherman_prior}。"
+"True; I would check {::dwarf_talk_trades::fisherman_other}, then {::dwarf_talk_trades::fisherman_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::fisherman_other}，再看{::dwarf_talk_trades::fisherman_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "fisherman_other"
+[rulesets.rules]
+"a safe place to stand" = "安全的落脚处"
+
+[[rulesets]]
+name = "mason_name"
+[rulesets.rules]
+"stonework" = "石工活"
+
+[[rulesets]]
+name = "mason_focus"
+[rulesets.rules]
+"the shape" = "形状"
+"the finish" = "表面处理"
+
+[[rulesets]]
+name = "mason_focus_cap"
+[rulesets.rules]
+"The shape" = "形状"
+"The finish" = "表面处理"
+
+[[rulesets]]
+name = "mason_effect"
+[rulesets.rules]
+"how the pieces fit" = "石块之间怎么拼合"
+"how clearly a surface can be judged" = "能不能看清表面的情况"
+
+[[rulesets]]
+name = "mason_prior"
+[rulesets.rules]
+"the shape" = "形状"
+
+[[rulesets]]
+name = "mason_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::mason_name}?" = "说到{::dwarf_talk_trades::mason_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::mason_name}, I would pay attention to {::dwarf_talk_trades::mason_focus}." = "说到{::dwarf_talk_trades::mason_name}，我会留意{::dwarf_talk_trades::mason_focus}。"
+"For {::dwarf_talk_trades::mason_name}, I would pay attention to {::dwarf_talk_trades::mason_focus}." = "做{::dwarf_talk_trades::mason_name}，我会留意{::dwarf_talk_trades::mason_focus}。"
+"When I think about {::dwarf_talk_trades::mason_name}, I keep wondering about {::dwarf_talk_trades::mason_focus}." = "说到{::dwarf_talk_trades::mason_name}，我总在琢磨{::dwarf_talk_trades::mason_focus}。"
+"I would not ignore {::dwarf_talk_trades::mason_focus} in {::dwarf_talk_trades::mason_name}." = "说到{::dwarf_talk_trades::mason_name}，可不能忽略{::dwarf_talk_trades::mason_focus}。"
+"I have little to add about {::dwarf_talk_trades::mason_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::mason_name}。"
+"I would rather drop {::dwarf_talk_trades::mason_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::mason_name}了。"
+"We had {::dwarf_talk_trades::mason_prior} in mind last time. When I think about {::dwarf_talk_trades::mason_name}, I would pay attention to {::dwarf_talk_trades::mason_focus}." = "上次提过{::dwarf_talk_trades::mason_prior}。这次说到{::dwarf_talk_trades::mason_name}，我会留意{::dwarf_talk_trades::mason_focus}。"
+"We had {::dwarf_talk_trades::mason_prior} in mind last time. For {::dwarf_talk_trades::mason_name}, I would pay attention to {::dwarf_talk_trades::mason_focus}." = "上次提过{::dwarf_talk_trades::mason_prior}。这次说到{::dwarf_talk_trades::mason_name}，我会留意{::dwarf_talk_trades::mason_focus}。"
+"We had {::dwarf_talk_trades::mason_prior} in mind last time. When I think about {::dwarf_talk_trades::mason_name}, I keep wondering about {::dwarf_talk_trades::mason_focus}." = "上次提过{::dwarf_talk_trades::mason_prior}。这次说到{::dwarf_talk_trades::mason_name}，我总在琢磨{::dwarf_talk_trades::mason_focus}。"
+"We had {::dwarf_talk_trades::mason_prior} in mind last time. I would not ignore {::dwarf_talk_trades::mason_focus} in {::dwarf_talk_trades::mason_name}." = "上次提过{::dwarf_talk_trades::mason_prior}。说到{::dwarf_talk_trades::mason_name}，可不能忽略{::dwarf_talk_trades::mason_focus}。"
+"What makes {::dwarf_talk_trades::mason_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::mason_focus}？"
+"{::dwarf_talk_trades::mason_focus_cap} can change {::dwarf_talk_trades::mason_effect}." = "{::dwarf_talk_trades::mason_focus_cap}会影响{::dwarf_talk_trades::mason_effect}。"
+"Could checking {::dwarf_talk_trades::mason_prior} alone tell you {::dwarf_talk_trades::mason_effect}?" = "光检查{::dwarf_talk_trades::mason_prior}，就能知道{::dwarf_talk_trades::mason_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::mason_focus} for that. It can change {::dwarf_talk_trades::mason_effect}." = "不够，这还得检查{::dwarf_talk_trades::mason_focus}。那一处也会影响{::dwarf_talk_trades::mason_effect}。"
+"Then I would check {::dwarf_talk_trades::mason_prior} before deciding about {::dwarf_talk_trades::mason_focus}." = "那我会先检查{::dwarf_talk_trades::mason_prior}，再决定{::dwarf_talk_trades::mason_focus}。"
+"Then I would check {::dwarf_talk_trades::mason_focus} before deciding about {::dwarf_talk_trades::mason_prior}." = "那我会先检查{::dwarf_talk_trades::mason_focus}，再决定{::dwarf_talk_trades::mason_prior}。"
+"I would check {::dwarf_talk_trades::mason_focus} as well." = "我也会检查{::dwarf_talk_trades::mason_focus}。"
+"I would consider {::dwarf_talk_trades::mason_focus}." = "我会把{::dwarf_talk_trades::mason_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::mason_focus}?" = "那{::dwarf_talk_trades::mason_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::mason_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::mason_focus}吗？"
+"True; I would check {::dwarf_talk_trades::mason_prior}, then {::dwarf_talk_trades::mason_other}." = "确实，我会先检查{::dwarf_talk_trades::mason_prior}，再看{::dwarf_talk_trades::mason_other}。"
+"True; I would check {::dwarf_talk_trades::mason_prior}, then {::dwarf_talk_trades::mason_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::mason_prior}，再看{::dwarf_talk_trades::mason_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::mason_other}, then {::dwarf_talk_trades::mason_prior}." = "确实，我会先检查{::dwarf_talk_trades::mason_other}，再看{::dwarf_talk_trades::mason_prior}。"
+"True; I would check {::dwarf_talk_trades::mason_other}, then {::dwarf_talk_trades::mason_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::mason_other}，再看{::dwarf_talk_trades::mason_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "mason_other"
+[rulesets.rules]
+"the finish" = "表面处理"
+
+[[rulesets]]
+name = "mechanic_name"
+[rulesets.rules]
+"mechanisms" = "制作机关"
+
+[[rulesets]]
+name = "mechanic_focus"
+[rulesets.rules]
+"clearance" = "活动间隙"
+"access" = "检修空间"
+
+[[rulesets]]
+name = "mechanic_focus_cap"
+[rulesets.rules]
+"Clearance" = "活动间隙"
+"Access" = "检修空间"
+
+[[rulesets]]
+name = "mechanic_effect"
+[rulesets.rules]
+"whether moving parts can pass without catching on each other" = "活动零件会不会互相卡住"
+"how easily a part can be inspected" = "能不能方便地检查零件"
+
+[[rulesets]]
+name = "mechanic_prior"
+[rulesets.rules]
+"clearance" = "活动间隙"
+
+[[rulesets]]
+name = "mechanic_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::mechanic_name}?" = "说到{::dwarf_talk_trades::mechanic_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::mechanic_name}, I would pay attention to {::dwarf_talk_trades::mechanic_focus}." = "说到{::dwarf_talk_trades::mechanic_name}，我会留意{::dwarf_talk_trades::mechanic_focus}。"
+"For {::dwarf_talk_trades::mechanic_name}, I would pay attention to {::dwarf_talk_trades::mechanic_focus}." = "做{::dwarf_talk_trades::mechanic_name}，我会留意{::dwarf_talk_trades::mechanic_focus}。"
+"When I think about {::dwarf_talk_trades::mechanic_name}, I keep wondering about {::dwarf_talk_trades::mechanic_focus}." = "说到{::dwarf_talk_trades::mechanic_name}，我总在琢磨{::dwarf_talk_trades::mechanic_focus}。"
+"I would not ignore {::dwarf_talk_trades::mechanic_focus} in {::dwarf_talk_trades::mechanic_name}." = "说到{::dwarf_talk_trades::mechanic_name}，可不能忽略{::dwarf_talk_trades::mechanic_focus}。"
+"I have little to add about {::dwarf_talk_trades::mechanic_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::mechanic_name}。"
+"I would rather drop {::dwarf_talk_trades::mechanic_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::mechanic_name}了。"
+"We had {::dwarf_talk_trades::mechanic_prior} in mind last time. When I think about {::dwarf_talk_trades::mechanic_name}, I would pay attention to {::dwarf_talk_trades::mechanic_focus}." = "上次提过{::dwarf_talk_trades::mechanic_prior}。这次说到{::dwarf_talk_trades::mechanic_name}，我会留意{::dwarf_talk_trades::mechanic_focus}。"
+"We had {::dwarf_talk_trades::mechanic_prior} in mind last time. For {::dwarf_talk_trades::mechanic_name}, I would pay attention to {::dwarf_talk_trades::mechanic_focus}." = "上次提过{::dwarf_talk_trades::mechanic_prior}。这次说到{::dwarf_talk_trades::mechanic_name}，我会留意{::dwarf_talk_trades::mechanic_focus}。"
+"We had {::dwarf_talk_trades::mechanic_prior} in mind last time. When I think about {::dwarf_talk_trades::mechanic_name}, I keep wondering about {::dwarf_talk_trades::mechanic_focus}." = "上次提过{::dwarf_talk_trades::mechanic_prior}。这次说到{::dwarf_talk_trades::mechanic_name}，我总在琢磨{::dwarf_talk_trades::mechanic_focus}。"
+"We had {::dwarf_talk_trades::mechanic_prior} in mind last time. I would not ignore {::dwarf_talk_trades::mechanic_focus} in {::dwarf_talk_trades::mechanic_name}." = "上次提过{::dwarf_talk_trades::mechanic_prior}。说到{::dwarf_talk_trades::mechanic_name}，可不能忽略{::dwarf_talk_trades::mechanic_focus}。"
+"What makes {::dwarf_talk_trades::mechanic_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::mechanic_focus}？"
+"{::dwarf_talk_trades::mechanic_focus_cap} can change {::dwarf_talk_trades::mechanic_effect}." = "{::dwarf_talk_trades::mechanic_focus_cap}会影响{::dwarf_talk_trades::mechanic_effect}。"
+"Could checking {::dwarf_talk_trades::mechanic_prior} alone tell you {::dwarf_talk_trades::mechanic_effect}?" = "光检查{::dwarf_talk_trades::mechanic_prior}，就能知道{::dwarf_talk_trades::mechanic_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::mechanic_focus} for that. It can change {::dwarf_talk_trades::mechanic_effect}." = "不够，这还得检查{::dwarf_talk_trades::mechanic_focus}。那一处也会影响{::dwarf_talk_trades::mechanic_effect}。"
+"Then I would check {::dwarf_talk_trades::mechanic_prior} before deciding about {::dwarf_talk_trades::mechanic_focus}." = "那我会先检查{::dwarf_talk_trades::mechanic_prior}，再决定{::dwarf_talk_trades::mechanic_focus}。"
+"Then I would check {::dwarf_talk_trades::mechanic_focus} before deciding about {::dwarf_talk_trades::mechanic_prior}." = "那我会先检查{::dwarf_talk_trades::mechanic_focus}，再决定{::dwarf_talk_trades::mechanic_prior}。"
+"I would check {::dwarf_talk_trades::mechanic_focus} as well." = "我也会检查{::dwarf_talk_trades::mechanic_focus}。"
+"I would consider {::dwarf_talk_trades::mechanic_focus}." = "我会把{::dwarf_talk_trades::mechanic_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::mechanic_focus}?" = "那{::dwarf_talk_trades::mechanic_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::mechanic_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::mechanic_focus}吗？"
+"True; I would check {::dwarf_talk_trades::mechanic_prior}, then {::dwarf_talk_trades::mechanic_other}." = "确实，我会先检查{::dwarf_talk_trades::mechanic_prior}，再看{::dwarf_talk_trades::mechanic_other}。"
+"True; I would check {::dwarf_talk_trades::mechanic_prior}, then {::dwarf_talk_trades::mechanic_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::mechanic_prior}，再看{::dwarf_talk_trades::mechanic_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::mechanic_other}, then {::dwarf_talk_trades::mechanic_prior}." = "确实，我会先检查{::dwarf_talk_trades::mechanic_other}，再看{::dwarf_talk_trades::mechanic_prior}。"
+"True; I would check {::dwarf_talk_trades::mechanic_other}, then {::dwarf_talk_trades::mechanic_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::mechanic_other}，再看{::dwarf_talk_trades::mechanic_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "mechanic_other"
+[rulesets.rules]
+"access" = "检修空间"
+
+[[rulesets]]
+name = "miner_name"
+[rulesets.rules]
+"mining" = "采矿"
+
+[[rulesets]]
+name = "miner_focus"
+[rulesets.rules]
+"the digging order" = "开挖顺序"
+"access" = "通行条件"
+
+[[rulesets]]
+name = "miner_focus_cap"
+[rulesets.rules]
+"The digging order" = "开挖顺序"
+"Access" = "通行条件"
+
+[[rulesets]]
+name = "miner_effect"
+[rulesets.rules]
+"which passage opens first" = "先打通哪条通道"
+"how easily someone can reach the work" = "人能不能方便地到达作业处"
+
+[[rulesets]]
+name = "miner_prior"
+[rulesets.rules]
+"the digging order" = "开挖顺序"
+
+[[rulesets]]
+name = "miner_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::miner_name}?" = "说到{::dwarf_talk_trades::miner_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::miner_name}, I would pay attention to {::dwarf_talk_trades::miner_focus}." = "说到{::dwarf_talk_trades::miner_name}，我会留意{::dwarf_talk_trades::miner_focus}。"
+"For {::dwarf_talk_trades::miner_name}, I would pay attention to {::dwarf_talk_trades::miner_focus}." = "做{::dwarf_talk_trades::miner_name}，我会留意{::dwarf_talk_trades::miner_focus}。"
+"When I think about {::dwarf_talk_trades::miner_name}, I keep wondering about {::dwarf_talk_trades::miner_focus}." = "说到{::dwarf_talk_trades::miner_name}，我总在琢磨{::dwarf_talk_trades::miner_focus}。"
+"I would not ignore {::dwarf_talk_trades::miner_focus} in {::dwarf_talk_trades::miner_name}." = "说到{::dwarf_talk_trades::miner_name}，可不能忽略{::dwarf_talk_trades::miner_focus}。"
+"I have little to add about {::dwarf_talk_trades::miner_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::miner_name}。"
+"I would rather drop {::dwarf_talk_trades::miner_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::miner_name}了。"
+"We had {::dwarf_talk_trades::miner_prior} in mind last time. When I think about {::dwarf_talk_trades::miner_name}, I would pay attention to {::dwarf_talk_trades::miner_focus}." = "上次提过{::dwarf_talk_trades::miner_prior}。这次说到{::dwarf_talk_trades::miner_name}，我会留意{::dwarf_talk_trades::miner_focus}。"
+"We had {::dwarf_talk_trades::miner_prior} in mind last time. For {::dwarf_talk_trades::miner_name}, I would pay attention to {::dwarf_talk_trades::miner_focus}." = "上次提过{::dwarf_talk_trades::miner_prior}。这次说到{::dwarf_talk_trades::miner_name}，我会留意{::dwarf_talk_trades::miner_focus}。"
+"We had {::dwarf_talk_trades::miner_prior} in mind last time. When I think about {::dwarf_talk_trades::miner_name}, I keep wondering about {::dwarf_talk_trades::miner_focus}." = "上次提过{::dwarf_talk_trades::miner_prior}。这次说到{::dwarf_talk_trades::miner_name}，我总在琢磨{::dwarf_talk_trades::miner_focus}。"
+"We had {::dwarf_talk_trades::miner_prior} in mind last time. I would not ignore {::dwarf_talk_trades::miner_focus} in {::dwarf_talk_trades::miner_name}." = "上次提过{::dwarf_talk_trades::miner_prior}。说到{::dwarf_talk_trades::miner_name}，可不能忽略{::dwarf_talk_trades::miner_focus}。"
+"What makes {::dwarf_talk_trades::miner_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::miner_focus}？"
+"{::dwarf_talk_trades::miner_focus_cap} can change {::dwarf_talk_trades::miner_effect}." = "{::dwarf_talk_trades::miner_focus_cap}会影响{::dwarf_talk_trades::miner_effect}。"
+"Could checking {::dwarf_talk_trades::miner_prior} alone tell you {::dwarf_talk_trades::miner_effect}?" = "光检查{::dwarf_talk_trades::miner_prior}，就能知道{::dwarf_talk_trades::miner_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::miner_focus} for that. It can change {::dwarf_talk_trades::miner_effect}." = "不够，这还得检查{::dwarf_talk_trades::miner_focus}。那一处也会影响{::dwarf_talk_trades::miner_effect}。"
+"Then I would check {::dwarf_talk_trades::miner_prior} before deciding about {::dwarf_talk_trades::miner_focus}." = "那我会先检查{::dwarf_talk_trades::miner_prior}，再决定{::dwarf_talk_trades::miner_focus}。"
+"Then I would check {::dwarf_talk_trades::miner_focus} before deciding about {::dwarf_talk_trades::miner_prior}." = "那我会先检查{::dwarf_talk_trades::miner_focus}，再决定{::dwarf_talk_trades::miner_prior}。"
+"I would check {::dwarf_talk_trades::miner_focus} as well." = "我也会检查{::dwarf_talk_trades::miner_focus}。"
+"I would consider {::dwarf_talk_trades::miner_focus}." = "我会把{::dwarf_talk_trades::miner_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::miner_focus}?" = "那{::dwarf_talk_trades::miner_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::miner_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::miner_focus}吗？"
+"True; I would check {::dwarf_talk_trades::miner_prior}, then {::dwarf_talk_trades::miner_other}." = "确实，我会先检查{::dwarf_talk_trades::miner_prior}，再看{::dwarf_talk_trades::miner_other}。"
+"True; I would check {::dwarf_talk_trades::miner_prior}, then {::dwarf_talk_trades::miner_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::miner_prior}，再看{::dwarf_talk_trades::miner_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::miner_other}, then {::dwarf_talk_trades::miner_prior}." = "确实，我会先检查{::dwarf_talk_trades::miner_other}，再看{::dwarf_talk_trades::miner_prior}。"
+"True; I would check {::dwarf_talk_trades::miner_other}, then {::dwarf_talk_trades::miner_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::miner_other}，再看{::dwarf_talk_trades::miner_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "miner_other"
+[rulesets.rules]
+"access" = "通行条件"
+
+[[rulesets]]
+name = "planter_name"
+[rulesets.rules]
+"growing crops" = "种庄稼"
+
+[[rulesets]]
+name = "planter_focus"
+[rulesets.rules]
+"the planting season" = "播种季节"
+"keeping seed types apart" = "种子分类"
+
+[[rulesets]]
+name = "planter_focus_cap"
+[rulesets.rules]
+"The planting season" = "播种季节"
+"Keeping seed types apart" = "种子分类"
+
+[[rulesets]]
+name = "planter_effect"
+[rulesets.rules]
+"which crops have time to mature" = "哪些作物来得及成熟"
+"how quickly the next planting can be prepared" = "下一轮播种能多快准备好"
+
+[[rulesets]]
+name = "planter_prior"
+[rulesets.rules]
+"the planting season" = "播种季节"
+
+[[rulesets]]
+name = "planter_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::planter_name}?" = "说到{::dwarf_talk_trades::planter_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::planter_name}, I would pay attention to {::dwarf_talk_trades::planter_focus}." = "说到{::dwarf_talk_trades::planter_name}，我会留意{::dwarf_talk_trades::planter_focus}。"
+"For {::dwarf_talk_trades::planter_name}, I would pay attention to {::dwarf_talk_trades::planter_focus}." = "做{::dwarf_talk_trades::planter_name}，我会留意{::dwarf_talk_trades::planter_focus}。"
+"When I think about {::dwarf_talk_trades::planter_name}, I keep wondering about {::dwarf_talk_trades::planter_focus}." = "说到{::dwarf_talk_trades::planter_name}，我总在琢磨{::dwarf_talk_trades::planter_focus}。"
+"I would not ignore {::dwarf_talk_trades::planter_focus} in {::dwarf_talk_trades::planter_name}." = "说到{::dwarf_talk_trades::planter_name}，可不能忽略{::dwarf_talk_trades::planter_focus}。"
+"I have little to add about {::dwarf_talk_trades::planter_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::planter_name}。"
+"I would rather drop {::dwarf_talk_trades::planter_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::planter_name}了。"
+"We had {::dwarf_talk_trades::planter_prior} in mind last time. When I think about {::dwarf_talk_trades::planter_name}, I would pay attention to {::dwarf_talk_trades::planter_focus}." = "上次提过{::dwarf_talk_trades::planter_prior}。这次说到{::dwarf_talk_trades::planter_name}，我会留意{::dwarf_talk_trades::planter_focus}。"
+"We had {::dwarf_talk_trades::planter_prior} in mind last time. For {::dwarf_talk_trades::planter_name}, I would pay attention to {::dwarf_talk_trades::planter_focus}." = "上次提过{::dwarf_talk_trades::planter_prior}。这次说到{::dwarf_talk_trades::planter_name}，我会留意{::dwarf_talk_trades::planter_focus}。"
+"We had {::dwarf_talk_trades::planter_prior} in mind last time. When I think about {::dwarf_talk_trades::planter_name}, I keep wondering about {::dwarf_talk_trades::planter_focus}." = "上次提过{::dwarf_talk_trades::planter_prior}。这次说到{::dwarf_talk_trades::planter_name}，我总在琢磨{::dwarf_talk_trades::planter_focus}。"
+"We had {::dwarf_talk_trades::planter_prior} in mind last time. I would not ignore {::dwarf_talk_trades::planter_focus} in {::dwarf_talk_trades::planter_name}." = "上次提过{::dwarf_talk_trades::planter_prior}。说到{::dwarf_talk_trades::planter_name}，可不能忽略{::dwarf_talk_trades::planter_focus}。"
+"What makes {::dwarf_talk_trades::planter_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::planter_focus}？"
+"{::dwarf_talk_trades::planter_focus_cap} can change {::dwarf_talk_trades::planter_effect}." = "{::dwarf_talk_trades::planter_focus_cap}会影响{::dwarf_talk_trades::planter_effect}。"
+"Could checking {::dwarf_talk_trades::planter_prior} alone tell you {::dwarf_talk_trades::planter_effect}?" = "光检查{::dwarf_talk_trades::planter_prior}，就能知道{::dwarf_talk_trades::planter_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::planter_focus} for that. It can change {::dwarf_talk_trades::planter_effect}." = "不够，这还得检查{::dwarf_talk_trades::planter_focus}。那一处也会影响{::dwarf_talk_trades::planter_effect}。"
+"Then I would check {::dwarf_talk_trades::planter_prior} before deciding about {::dwarf_talk_trades::planter_focus}." = "那我会先检查{::dwarf_talk_trades::planter_prior}，再决定{::dwarf_talk_trades::planter_focus}。"
+"Then I would check {::dwarf_talk_trades::planter_focus} before deciding about {::dwarf_talk_trades::planter_prior}." = "那我会先检查{::dwarf_talk_trades::planter_focus}，再决定{::dwarf_talk_trades::planter_prior}。"
+"I would check {::dwarf_talk_trades::planter_focus} as well." = "我也会检查{::dwarf_talk_trades::planter_focus}。"
+"I would consider {::dwarf_talk_trades::planter_focus}." = "我会把{::dwarf_talk_trades::planter_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::planter_focus}?" = "那{::dwarf_talk_trades::planter_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::planter_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::planter_focus}吗？"
+"True; I would check {::dwarf_talk_trades::planter_prior}, then {::dwarf_talk_trades::planter_other}." = "确实，我会先检查{::dwarf_talk_trades::planter_prior}，再看{::dwarf_talk_trades::planter_other}。"
+"True; I would check {::dwarf_talk_trades::planter_prior}, then {::dwarf_talk_trades::planter_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::planter_prior}，再看{::dwarf_talk_trades::planter_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::planter_other}, then {::dwarf_talk_trades::planter_prior}." = "确实，我会先检查{::dwarf_talk_trades::planter_other}，再看{::dwarf_talk_trades::planter_prior}。"
+"True; I would check {::dwarf_talk_trades::planter_other}, then {::dwarf_talk_trades::planter_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::planter_other}，再看{::dwarf_talk_trades::planter_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "planter_other"
+[rulesets.rules]
+"keeping seed types apart" = "种子分类"
+
+[[rulesets]]
+name = "weaver_name"
+[rulesets.rules]
+"weaving" = "织布"
+
+[[rulesets]]
+name = "weaver_focus"
+[rulesets.rules]
+"the tension" = "松紧"
+"a steady rhythm" = "稳定的节奏"
+
+[[rulesets]]
+name = "weaver_focus_cap"
+[rulesets.rules]
+"The tension" = "松紧"
+"A steady rhythm" = "稳定的节奏"
+
+[[rulesets]]
+name = "weaver_effect"
+[rulesets.rules]
+"how evenly the threads lie" = "线排得匀不匀"
+"how easily an uneven row can be noticed" = "能不能及早看出不齐的一行"
+
+[[rulesets]]
+name = "weaver_prior"
+[rulesets.rules]
+"the tension" = "松紧"
+
+[[rulesets]]
+name = "weaver_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::weaver_name}?" = "说到{::dwarf_talk_trades::weaver_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::weaver_name}, I would pay attention to {::dwarf_talk_trades::weaver_focus}." = "说到{::dwarf_talk_trades::weaver_name}，我会留意{::dwarf_talk_trades::weaver_focus}。"
+"For {::dwarf_talk_trades::weaver_name}, I would pay attention to {::dwarf_talk_trades::weaver_focus}." = "做{::dwarf_talk_trades::weaver_name}，我会留意{::dwarf_talk_trades::weaver_focus}。"
+"When I think about {::dwarf_talk_trades::weaver_name}, I keep wondering about {::dwarf_talk_trades::weaver_focus}." = "说到{::dwarf_talk_trades::weaver_name}，我总在琢磨{::dwarf_talk_trades::weaver_focus}。"
+"I would not ignore {::dwarf_talk_trades::weaver_focus} in {::dwarf_talk_trades::weaver_name}." = "说到{::dwarf_talk_trades::weaver_name}，可不能忽略{::dwarf_talk_trades::weaver_focus}。"
+"I have little to add about {::dwarf_talk_trades::weaver_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::weaver_name}。"
+"I would rather drop {::dwarf_talk_trades::weaver_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::weaver_name}了。"
+"We had {::dwarf_talk_trades::weaver_prior} in mind last time. When I think about {::dwarf_talk_trades::weaver_name}, I would pay attention to {::dwarf_talk_trades::weaver_focus}." = "上次提过{::dwarf_talk_trades::weaver_prior}。这次说到{::dwarf_talk_trades::weaver_name}，我会留意{::dwarf_talk_trades::weaver_focus}。"
+"We had {::dwarf_talk_trades::weaver_prior} in mind last time. For {::dwarf_talk_trades::weaver_name}, I would pay attention to {::dwarf_talk_trades::weaver_focus}." = "上次提过{::dwarf_talk_trades::weaver_prior}。这次说到{::dwarf_talk_trades::weaver_name}，我会留意{::dwarf_talk_trades::weaver_focus}。"
+"We had {::dwarf_talk_trades::weaver_prior} in mind last time. When I think about {::dwarf_talk_trades::weaver_name}, I keep wondering about {::dwarf_talk_trades::weaver_focus}." = "上次提过{::dwarf_talk_trades::weaver_prior}。这次说到{::dwarf_talk_trades::weaver_name}，我总在琢磨{::dwarf_talk_trades::weaver_focus}。"
+"We had {::dwarf_talk_trades::weaver_prior} in mind last time. I would not ignore {::dwarf_talk_trades::weaver_focus} in {::dwarf_talk_trades::weaver_name}." = "上次提过{::dwarf_talk_trades::weaver_prior}。说到{::dwarf_talk_trades::weaver_name}，可不能忽略{::dwarf_talk_trades::weaver_focus}。"
+"What makes {::dwarf_talk_trades::weaver_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::weaver_focus}？"
+"{::dwarf_talk_trades::weaver_focus_cap} can change {::dwarf_talk_trades::weaver_effect}." = "{::dwarf_talk_trades::weaver_focus_cap}会影响{::dwarf_talk_trades::weaver_effect}。"
+"Could checking {::dwarf_talk_trades::weaver_prior} alone tell you {::dwarf_talk_trades::weaver_effect}?" = "光检查{::dwarf_talk_trades::weaver_prior}，就能知道{::dwarf_talk_trades::weaver_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::weaver_focus} for that. It can change {::dwarf_talk_trades::weaver_effect}." = "不够，这还得检查{::dwarf_talk_trades::weaver_focus}。那一处也会影响{::dwarf_talk_trades::weaver_effect}。"
+"Then I would check {::dwarf_talk_trades::weaver_prior} before deciding about {::dwarf_talk_trades::weaver_focus}." = "那我会先检查{::dwarf_talk_trades::weaver_prior}，再决定{::dwarf_talk_trades::weaver_focus}。"
+"Then I would check {::dwarf_talk_trades::weaver_focus} before deciding about {::dwarf_talk_trades::weaver_prior}." = "那我会先检查{::dwarf_talk_trades::weaver_focus}，再决定{::dwarf_talk_trades::weaver_prior}。"
+"I would check {::dwarf_talk_trades::weaver_focus} as well." = "我也会检查{::dwarf_talk_trades::weaver_focus}。"
+"I would consider {::dwarf_talk_trades::weaver_focus}." = "我会把{::dwarf_talk_trades::weaver_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::weaver_focus}?" = "那{::dwarf_talk_trades::weaver_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::weaver_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::weaver_focus}吗？"
+"True; I would check {::dwarf_talk_trades::weaver_prior}, then {::dwarf_talk_trades::weaver_other}." = "确实，我会先检查{::dwarf_talk_trades::weaver_prior}，再看{::dwarf_talk_trades::weaver_other}。"
+"True; I would check {::dwarf_talk_trades::weaver_prior}, then {::dwarf_talk_trades::weaver_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::weaver_prior}，再看{::dwarf_talk_trades::weaver_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::weaver_other}, then {::dwarf_talk_trades::weaver_prior}." = "确实，我会先检查{::dwarf_talk_trades::weaver_other}，再看{::dwarf_talk_trades::weaver_prior}。"
+"True; I would check {::dwarf_talk_trades::weaver_other}, then {::dwarf_talk_trades::weaver_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::weaver_other}，再看{::dwarf_talk_trades::weaver_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "weaver_other"
+[rulesets.rules]
+"a steady rhythm" = "稳定的节奏"
+
+[[rulesets]]
+name = "woodcrafter_name"
+[rulesets.rules]
+"craftwork" = "制作工艺品"
+
+[[rulesets]]
+name = "woodcrafter_focus"
+[rulesets.rules]
+"the intended use" = "预定用途"
+"the order of finishing" = "收尾加工的顺序"
+
+[[rulesets]]
+name = "woodcrafter_focus_cap"
+[rulesets.rules]
+"The intended use" = "预定用途"
+"The order of finishing" = "收尾加工的顺序"
+
+[[rulesets]]
+name = "woodcrafter_effect"
+[rulesets.rules]
+"which details deserve attention" = "哪些细节值得花心思"
+"which details remain easy to reach" = "哪些细节还容易够到"
+
+[[rulesets]]
+name = "woodcrafter_prior"
+[rulesets.rules]
+"the intended use" = "预定用途"
+
+[[rulesets]]
+name = "woodcrafter_text"
+[rulesets.rules]
+"What would you pay attention to in {::dwarf_talk_trades::woodcrafter_name}?" = "说到{::dwarf_talk_trades::woodcrafter_name}，你会特别留意什么？"
+"When I think about {::dwarf_talk_trades::woodcrafter_name}, I would pay attention to {::dwarf_talk_trades::woodcrafter_focus}." = "说到{::dwarf_talk_trades::woodcrafter_name}，我会留意{::dwarf_talk_trades::woodcrafter_focus}。"
+"For {::dwarf_talk_trades::woodcrafter_name}, I would pay attention to {::dwarf_talk_trades::woodcrafter_focus}." = "做{::dwarf_talk_trades::woodcrafter_name}，我会留意{::dwarf_talk_trades::woodcrafter_focus}。"
+"When I think about {::dwarf_talk_trades::woodcrafter_name}, I keep wondering about {::dwarf_talk_trades::woodcrafter_focus}." = "说到{::dwarf_talk_trades::woodcrafter_name}，我总在琢磨{::dwarf_talk_trades::woodcrafter_focus}。"
+"I would not ignore {::dwarf_talk_trades::woodcrafter_focus} in {::dwarf_talk_trades::woodcrafter_name}." = "说到{::dwarf_talk_trades::woodcrafter_name}，可不能忽略{::dwarf_talk_trades::woodcrafter_focus}。"
+"I have little to add about {::dwarf_talk_trades::woodcrafter_name} just now." = "这会儿我没什么想说的，不太想聊{::dwarf_talk_trades::woodcrafter_name}。"
+"I would rather drop {::dwarf_talk_trades::woodcrafter_name} just now." = "这会儿我不想再聊{::dwarf_talk_trades::woodcrafter_name}了。"
+"We had {::dwarf_talk_trades::woodcrafter_prior} in mind last time. When I think about {::dwarf_talk_trades::woodcrafter_name}, I would pay attention to {::dwarf_talk_trades::woodcrafter_focus}." = "上次提过{::dwarf_talk_trades::woodcrafter_prior}。这次说到{::dwarf_talk_trades::woodcrafter_name}，我会留意{::dwarf_talk_trades::woodcrafter_focus}。"
+"We had {::dwarf_talk_trades::woodcrafter_prior} in mind last time. For {::dwarf_talk_trades::woodcrafter_name}, I would pay attention to {::dwarf_talk_trades::woodcrafter_focus}." = "上次提过{::dwarf_talk_trades::woodcrafter_prior}。这次说到{::dwarf_talk_trades::woodcrafter_name}，我会留意{::dwarf_talk_trades::woodcrafter_focus}。"
+"We had {::dwarf_talk_trades::woodcrafter_prior} in mind last time. When I think about {::dwarf_talk_trades::woodcrafter_name}, I keep wondering about {::dwarf_talk_trades::woodcrafter_focus}." = "上次提过{::dwarf_talk_trades::woodcrafter_prior}。这次说到{::dwarf_talk_trades::woodcrafter_name}，我总在琢磨{::dwarf_talk_trades::woodcrafter_focus}。"
+"We had {::dwarf_talk_trades::woodcrafter_prior} in mind last time. I would not ignore {::dwarf_talk_trades::woodcrafter_focus} in {::dwarf_talk_trades::woodcrafter_name}." = "上次提过{::dwarf_talk_trades::woodcrafter_prior}。说到{::dwarf_talk_trades::woodcrafter_name}，可不能忽略{::dwarf_talk_trades::woodcrafter_focus}。"
+"What makes {::dwarf_talk_trades::woodcrafter_focus} worth that attention?" = "为什么特别值得留意{::dwarf_talk_trades::woodcrafter_focus}？"
+"{::dwarf_talk_trades::woodcrafter_focus_cap} can change {::dwarf_talk_trades::woodcrafter_effect}." = "{::dwarf_talk_trades::woodcrafter_focus_cap}会影响{::dwarf_talk_trades::woodcrafter_effect}。"
+"Could checking {::dwarf_talk_trades::woodcrafter_prior} alone tell you {::dwarf_talk_trades::woodcrafter_effect}?" = "光检查{::dwarf_talk_trades::woodcrafter_prior}，就能知道{::dwarf_talk_trades::woodcrafter_effect}吗？"
+"No; I would need to check {::dwarf_talk_trades::woodcrafter_focus} for that. It can change {::dwarf_talk_trades::woodcrafter_effect}." = "不够，这还得检查{::dwarf_talk_trades::woodcrafter_focus}。那一处也会影响{::dwarf_talk_trades::woodcrafter_effect}。"
+"Then I would check {::dwarf_talk_trades::woodcrafter_prior} before deciding about {::dwarf_talk_trades::woodcrafter_focus}." = "那我会先检查{::dwarf_talk_trades::woodcrafter_prior}，再决定{::dwarf_talk_trades::woodcrafter_focus}。"
+"Then I would check {::dwarf_talk_trades::woodcrafter_focus} before deciding about {::dwarf_talk_trades::woodcrafter_prior}." = "那我会先检查{::dwarf_talk_trades::woodcrafter_focus}，再决定{::dwarf_talk_trades::woodcrafter_prior}。"
+"I would check {::dwarf_talk_trades::woodcrafter_focus} as well." = "我也会检查{::dwarf_talk_trades::woodcrafter_focus}。"
+"I would consider {::dwarf_talk_trades::woodcrafter_focus}." = "我会把{::dwarf_talk_trades::woodcrafter_focus}考虑进去。"
+"And what about {::dwarf_talk_trades::woodcrafter_focus}?" = "那{::dwarf_talk_trades::woodcrafter_focus}呢？"
+"Wouldn't {::dwarf_talk_trades::woodcrafter_focus} need attention as well?" = "不也得留意{::dwarf_talk_trades::woodcrafter_focus}吗？"
+"True; I would check {::dwarf_talk_trades::woodcrafter_prior}, then {::dwarf_talk_trades::woodcrafter_other}." = "确实，我会先检查{::dwarf_talk_trades::woodcrafter_prior}，再看{::dwarf_talk_trades::woodcrafter_other}。"
+"True; I would check {::dwarf_talk_trades::woodcrafter_prior}, then {::dwarf_talk_trades::woodcrafter_other}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::woodcrafter_prior}，再看{::dwarf_talk_trades::woodcrafter_other}。这两项检查，谁也替代不了谁。"
+"True; I would check {::dwarf_talk_trades::woodcrafter_other}, then {::dwarf_talk_trades::woodcrafter_prior}." = "确实，我会先检查{::dwarf_talk_trades::woodcrafter_other}，再看{::dwarf_talk_trades::woodcrafter_prior}。"
+"True; I would check {::dwarf_talk_trades::woodcrafter_other}, then {::dwarf_talk_trades::woodcrafter_prior}. Neither check would replace the other." = "确实，我会先检查{::dwarf_talk_trades::woodcrafter_other}，再看{::dwarf_talk_trades::woodcrafter_prior}。这两项检查，谁也替代不了谁。"
+
+[[rulesets]]
+name = "woodcrafter_other"
+[rulesets.rules]
+"the order of finishing" = "收尾加工的顺序"

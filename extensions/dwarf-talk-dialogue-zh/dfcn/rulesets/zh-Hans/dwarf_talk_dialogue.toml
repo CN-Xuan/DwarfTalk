@@ -1,0 +1,224 @@
+# Finite grammatical frames and vocabulary. Never a list of whole exchanges.
+base = "dwarf_talk_dialogue"
+
+[[rulesets]]
+name = "speech"
+[rulesets.rules]
+"\"{::dwarf_talk_player::text}\"" = "“{::dwarf_talk_player::text}”"
+"\"{::dwarf_talk_turns::need_detail}\"" = "“{::dwarf_talk_turns::need_detail}”"
+"\"{::dwarf_talk_turns::text}\"" = "“{::dwarf_talk_turns::text}”"
+"\"{::dwarf_talk_support::text}\"" = "“{::dwarf_talk_support::text}”"
+"\"{::dwarf_talk_everyday::text}\"" = "“{::dwarf_talk_everyday::text}”"
+"\"{::dwarf_talk_situated::text}\"" = "“{::dwarf_talk_situated::text}”"
+"\"{::dwarf_talk_lived::text}\"" = "“{::dwarf_talk_lived::text}”"
+"\"{::dwarf_talk_current::text}\"" = "“{::dwarf_talk_current::text}”"
+"\"{::dwarf_talk_dialogue::clause}\"" = "“{::dwarf_talk_dialogue::clause}”"
+"\"{::dwarf_talk_dialogue::paragraph}\"" = "“{::dwarf_talk_dialogue::paragraph}”"
+"\"{::dwarf_talk_methods::text}\"" = "“{::dwarf_talk_methods::text}”"
+"\"{::dwarf_talk_projects::text}\"" = "“{::dwarf_talk_projects::text}”"
+"\"{::dwarf_talk_reports::text}\"" = "“{::dwarf_talk_reports::text}”"
+"\"{::dwarf_talk_trades::text}\"" = "“{::dwarf_talk_trades::text}”"
+"\"{::dwarf_talk_instruction::text}\"" = "“{::dwarf_talk_instruction::text}”"
+"\"{::dwarf_talk_general::text}\"" = "“{::dwarf_talk_general::text}”"
+
+[[rulesets]]
+name = "paragraph"
+[rulesets.rules]
+"For myself, I would like to {::dwarf_talk_dialogue::goal}. What would make {::dwarf_talk_dialogue::need} worthwhile to you?" = "我倒想{::dwarf_talk_dialogue::goal}。不过说到{::dwarf_talk_dialogue::need}，你最在意什么？"
+"For myself, I would like to {::dwarf_talk_dialogue::goal}. What would you leave for later?" = "我倒想{::dwarf_talk_dialogue::goal}。那你呢，哪些事可以先不急着定？"
+"I would like that too. What would make {::dwarf_talk_dialogue::need} worthwhile to you?" = "我也有这个念头。说到{::dwarf_talk_dialogue::need}，你最在意什么？"
+"I would like that too. What would you leave for later?" = "我也有这个念头。哪些事可以先不急着定？"
+"It keeps pulling at my attention. I would want {::dwarf_talk_dialogue::aim}, without {::dwarf_talk_dialogue::pitfall}." = "这事总让我分心。我想{::dwarf_talk_dialogue::aim}，但不想{::dwarf_talk_dialogue::pitfall}。"
+"I like {::dwarf_talk_dialogue::preference} too. {::dwarf_talk_dialogue::preference_question}" = "我也喜欢{::dwarf_talk_dialogue::preference}。{::dwarf_talk_dialogue::preference_question}"
+"For my part, I like {::dwarf_talk_dialogue::preference}. {::dwarf_talk_dialogue::preference_question}" = "要说我的喜好，我喜欢{::dwarf_talk_dialogue::preference}。{::dwarf_talk_dialogue::preference_question}"
+
+[[rulesets]]
+name = "preference_question"
+[rulesets.rules]
+"If we were choosing for a whole table, would everyone have to drink the same thing?" = "要给一整桌人点酒，难道都得喝同一种？"
+"For a part that had to fit another piece, would the fit or the finish come first?" = "要做能和别的部件接合的零件，你先管接合，还是先管表面？"
+"For a carved piece, would you settle its shape before the finer details?" = "雕东西的时候，你会先定好轮廓，再琢磨细节吗？"
+
+[[rulesets]]
+name = "clause"
+[rulesets.rules]
+"I would like to {::dwarf_talk_dialogue::goal}." = "我想{::dwarf_talk_dialogue::goal}。"
+"If I get a moment, I would like to {::dwarf_talk_dialogue::goal}." = "要是能腾出点时间，我想{::dwarf_talk_dialogue::goal}。"
+"For myself, I would like to {::dwarf_talk_dialogue::goal}." = "我倒想{::dwarf_talk_dialogue::goal}。"
+"I would like that too." = "我也有这个念头。"
+"What would make {::dwarf_talk_dialogue::need} worthwhile to you?" = "说到{::dwarf_talk_dialogue::need}，你最在意什么？"
+"I would want {::dwarf_talk_dialogue::aim}, without {::dwarf_talk_dialogue::pitfall}." = "我想{::dwarf_talk_dialogue::aim}，但不想{::dwarf_talk_dialogue::pitfall}。"
+"Then you could leave {::dwarf_talk_dialogue::limit}." = "那就{::dwarf_talk_dialogue::limit}。"
+"I could leave {::dwarf_talk_dialogue::limit}." = "我可以{::dwarf_talk_dialogue::limit}。"
+"It keeps pulling at my attention." = "这事总让我分心。"
+"What would you leave for later?" = "哪些事可以先不急着定？"
+"I like {::dwarf_talk_dialogue::preference}." = "我挺喜欢{::dwarf_talk_dialogue::preference}。"
+"{::dwarf_talk_dialogue::preference_cap} appeals to me." = "我挺中意{::dwarf_talk_dialogue::preference_cap}。"
+"I have a liking for {::dwarf_talk_dialogue::preference}." = "我对{::dwarf_talk_dialogue::preference}挺有好感。"
+"Would {::dwarf_talk_dialogue::preference} be your first choice, or would the job decide?" = "你会先挑{::dwarf_talk_dialogue::preference}，还是看这活适合什么？"
+"I like {::dwarf_talk_dialogue::preference}, but the work would still have to suit it." = "我喜欢{::dwarf_talk_dialogue::preference}，不过也得看这活适不适合用它。"
+"We can allow different tastes." = "各有各的喜好，也没什么不好。"
+"Perhaps I could {::dwarf_talk_dialogue::goal}." = "也许我可以{::dwarf_talk_dialogue::goal}。"
+"I would start with {::dwarf_talk_dialogue::step}, if I get the chance." = "要是有机会，我会先从{::dwarf_talk_dialogue::step}开始。"
+"Could we compare two first attempts, rather than plan a whole project?" = "不急着安排一整项活，先比一比各自的头一次尝试，怎么样？"
+"That would keep the first attempt focused on one part." = "这样头一次试的时候，就能只盯住一处。"
+"I like {::dwarf_talk_dialogue::preference} too." = "我也喜欢{::dwarf_talk_dialogue::preference}。"
+"For my part, I like {::dwarf_talk_dialogue::preference}." = "要说我的喜好，我喜欢{::dwarf_talk_dialogue::preference}。"
+"If you were choosing a drink, what would appeal to you?" = "要是让你挑酒，你会中意哪种？"
+"If you were choosing a material, what would appeal to you?" = "要是让你挑材料，你会中意哪种？"
+"If we were choosing for a whole table, would everyone have to drink the same thing?" = "要给一整桌人点酒，难道都得喝同一种？"
+"I could choose {::dwarf_talk_dialogue::preference} for my own cup and ask what the others wanted." = "我可以给自己来杯{::dwarf_talk_dialogue::preference}，再问问别人想喝什么。"
+"Then one order would not have to settle everyone's choice." = "那就各点各的，不必一杯酒替所有人做主。"
+"For a part that had to fit another piece, would the fit or the finish come first?" = "要做能和别的部件接合的零件，你先管接合，还是先管表面？"
+"I would check the fit before judging the finish; liking {::dwarf_talk_dialogue::preference} would not settle whether the part worked." = "我会先试试合不合，再看表面好不好。喜欢{::dwarf_talk_dialogue::preference}，可不等于用它做出来就一定合用。"
+"Then the fitting surfaces would need attention before the decorative ones." = "那就先处理接合面，装饰面可以往后放。"
+"For a carved piece, would you settle its shape before the finer details?" = "雕东西的时候，你会先定好轮廓，再琢磨细节吗？"
+"I would work out the shape first; my liking for {::dwarf_talk_dialogue::preference} would not tell me which details belonged on it." = "我会先把轮廓想清楚。喜欢{::dwarf_talk_dialogue::preference}是一回事，什么细节适合它，又是另一回事。"
+"Then a fine detail could wait until there was room for it in the shape." = "那就等轮廓定下来，再看哪些细节放得进去。"
+"I find {::dwarf_talk_dialogue::subject} {::dwarf_talk_dialogue::feeling}." = "我觉得{::dwarf_talk_dialogue::subject}{::dwarf_talk_dialogue::feeling}。"
+"{::dwarf_talk_dialogue::subject_title} is {::dwarf_talk_dialogue::feeling}." = "{::dwarf_talk_dialogue::subject_title}{::dwarf_talk_dialogue::feeling}。"
+
+[[rulesets]]
+name = "goal"
+[rulesets.rules]
+"spend some time talking" = "找点时间聊聊天"
+"spend some time with friends" = "和朋友待一会儿"
+"spend some time with family" = "陪陪家人"
+"make something with my own hands" = "亲手做点东西"
+"put a skill into practice" = "找机会练练手"
+"learn something new" = "学点新东西"
+"try an idea of my own" = "试试自己的点子"
+"take things easy for a while" = "好好歇一会儿"
+
+[[rulesets]]
+name = "need"
+[rulesets.rules]
+"social company" = "找人聊天"
+"time with friends" = "和朋友相处"
+"family company" = "陪伴家人"
+"making an object" = "做东西"
+"practising a skill" = "练手艺"
+"learning something" = "学东西"
+"creative expression" = "尝试新点子"
+"taking a break" = "休息"
+
+[[rulesets]]
+name = "aim"
+[rulesets.rules]
+"a little back-and-forth" = "有来有往地聊几句"
+"time to hear how a friend is getting on" = "留点时间，听听朋友的近况"
+"a little time together" = "一起待一会儿"
+"one piece that fits its intended use" = "做出一件合用的东西"
+"one part I can repeat carefully" = "挑一处能认真反复练的地方"
+"one question I can explain in my own words" = "弄懂一个问题，能用自己的话讲明白"
+"room to change one part of the idea" = "留点余地，改一改点子中的某一部分"
+"time with no task attached" = "有一段不用惦记活计的时间"
+
+[[rulesets]]
+name = "pitfall"
+[rulesets.rules]
+"doing all the talking" = "只顾自己说话"
+"turning the visit into another demand" = "让探望也变成一项负担"
+"planning every moment for everyone" = "把所有人的时间都安排得满满当当"
+"adding more details than the piece needs" = "添上一堆用不着的细节"
+"rushing straight to a harder attempt" = "还没练稳就急着加难度"
+"collecting answers I do not understand" = "只记住答案，却弄不懂道理"
+"trying to settle every detail at once" = "一口气定下所有细节"
+"filling it with different work" = "换些别的活来填满它"
+
+[[rulesets]]
+name = "limit"
+[rulesets.rules]
+"room for the other person to choose the subject" = "也让对方挑挑话题"
+"the timing open for my friend to choose" = "让朋友挑个方便的时候"
+"room for everyone to suggest something" = "也听听其他人想做什么"
+"extra decoration until the basic shape works" = "先放一放装饰，等基本形状合适了再说"
+"a harder variation for another attempt" = "把更难的变化留到下次练"
+"the next question until I can explain this one" = "先讲明白这一个问题，再想下一个"
+"the other changes for a separate experiment" = "把其他改动留到另一次试验"
+"the next errand until after the break" = "歇过这一阵，再忙下一件事"
+
+[[rulesets]]
+name = "step"
+[rulesets.rules]
+"one small piece" = "做一件小东西"
+"one careful attempt" = "认真试一次"
+"one question I can work through" = "弄懂一个问题"
+"one small experiment" = "一次小试验"
+"a short conversation" = "聊几句"
+"a quiet moment with a friend" = "和朋友安静坐一会儿"
+"a quiet family moment" = "陪家人安静待一会儿"
+"a short break" = "歇一小会儿"
+
+[[rulesets]]
+name = "preference_cap"
+[rulesets.rules]
+"Iron" = "铁"
+"Copper" = "铜"
+"Silver" = "银"
+"Gold" = "金"
+"Steel" = "钢"
+"Platinum" = "铂"
+"Granite" = "花岗岩"
+"Marble" = "大理石"
+"Dwarven wine" = "矮人葡萄酒"
+"Dwarven ale" = "矮人麦酒"
+"Dwarven beer" = "矮人啤酒"
+"Dwarven rum" = "矮人朗姆酒"
+
+[[rulesets]]
+name = "preference"
+[rulesets.rules]
+"iron" = "铁"
+"copper" = "铜"
+"silver" = "银"
+"gold" = "金"
+"steel" = "钢"
+"platinum" = "铂"
+"granite" = "花岗岩"
+"marble" = "大理石"
+"dwarven wine" = "矮人葡萄酒"
+"dwarven ale" = "矮人麦酒"
+"dwarven beer" = "矮人啤酒"
+"dwarven rum" = "矮人朗姆酒"
+
+[[rulesets]]
+name = "subject"
+[rulesets.rules]
+"drinking vomit" = "喝呕吐物这事"
+"drinking water without a well" = "没井还得找水喝这事"
+"a good drink" = "这口好酒"
+"that work" = "这份活"
+"that building" = "那座建筑"
+"that arrangement" = "那样的布置"
+"that performance" = "这场表演"
+
+[[rulesets]]
+name = "subject_title"
+[rulesets.rules]
+"Drinking vomit" = "喝呕吐物这事"
+"Drinking water without a well" = "没井还得找水喝这事"
+"A good drink" = "这口好酒"
+"That work" = "这份活"
+"That building" = "那座建筑"
+"That arrangement" = "那样的布置"
+"That performance" = "这场表演"
+
+[[rulesets]]
+name = "feeling"
+[rulesets.rules]
+"revolting" = "真恶心"
+"intolerable" = "实在让人受不了"
+"irritating" = "真烦人"
+"infuriating" = "真叫人生气"
+"unsettling" = "让人不踏实"
+"welcome" = "来得正好"
+"comforting" = "让人心里舒坦"
+"worth appreciating" = "值得细品"
+"satisfying" = "做得挺有成就感"
+"worth taking pride in" = "值得骄傲"
+"rewarding" = "没白忙活"
+"worth a closer look" = "值得多看两眼"
+"pleasing" = "看着真舒服"
+"worth thinking about" = "还值得琢磨琢磨"
+"enjoyable" = "挺有意思"

@@ -1,0 +1,17 @@
+# Optional DFCN public extension declarations. Canonical journal text stays English.
+DFHack GUI Extension prose: focus:dwarf-talk||interface	::dwarf_talk::interface	l
+DFHack GUI Extension prose: focus:dwarf-talk||saving_warning	::dwarf_talk::interface	l
+DFHack GUI Extension prose: focus:dwarf-talk||source	::dwarf_talk::source	l
+DFHack GUI Extension prose: focus:dwarf-talk/people||interface	::dwarf_talk::interface	l
+DFHack GUI Extension prose: focus:dwarf-talk/speaker||interface	::dwarf_talk::interface	l
+DFHack GUI Extension prose: focus:dwarf-talk/player||interface	::dwarf_talk::interface	l
+DFHack GUI Extension prose: focus:dwarf-talk/settings||interface	::dwarf_talk::interface	l
+DFHack GUI Extension prose: focus:dwarf-talk/settings/ai||interface	::dwarf_talk::interface	l
+DFHack GUI Extension prose: DwarfTalk / Conversation||interface	::dwarf_talk::interface	l
+DFHack GUI Extension prose: DwarfTalk / Recent||interface	::dwarf_talk::interface	l
+DFHack GUI Title: DwarfTalk	DwarfTalk：要塞闲谈	l
+DFHack GUI Title: DwarfTalk / Residents	DwarfTalk / 居民	l
+DFHack GUI Title: DwarfTalk / Speaker	DwarfTalk / 发言者	l
+DFHack GUI Title: DwarfTalk / Conversation	DwarfTalk / 交谈	l
+DFHack GUI Title: DwarfTalk / Settings	DwarfTalk / 设置	l
+DFHack GUI Title: DwarfTalk / AI Settings	DwarfTalk / AI 设置	l

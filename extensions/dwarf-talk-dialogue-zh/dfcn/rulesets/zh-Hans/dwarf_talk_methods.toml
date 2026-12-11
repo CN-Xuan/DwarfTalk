@@ -1,0 +1,304 @@
+# Generated from reviewed semantic vocabulary. No runtime code.
+base = "dwarf_talk_methods"
+
+[[rulesets]]
+name = "text"
+[rulesets.rules]
+"Getting the answer's one thing. I'd like to watch how someone gets there." = "知道答案是一回事，我想看看人家是怎么一步步想出来的。"
+"I'd like to put two answers to the same question side by side and see where they part company." = "我想把同一个问题的两个答案摆在一起，看看是哪一步走岔的。"
+"I'd like to say why an answer works in my own words. That's the bit I want to get right." = "我想试试用自己的话说清答案为什么对。这一步我得弄明白。"
+"I want to {::dwarf_talk_methods::goal}. First, I'd {::dwarf_talk_methods::a_action}." = "我想{::dwarf_talk_methods::goal}。第一步，我会{::dwarf_talk_methods::a_action}。"
+"I would {::dwarf_talk_methods::a_do}." = "我会{::dwarf_talk_methods::a_do}。"
+"What if {::dwarf_talk_methods::a_obstacle}?" = "要是{::dwarf_talk_methods::a_obstacle}，你会怎么办？"
+"{::dwarf_talk_methods::a_question_cap}?" = "{::dwarf_talk_methods::a_question_cap}？"
+"I would {::dwarf_talk_methods::a_answer}. {::dwarf_talk_methods::a_reason_cap}." = "我会{::dwarf_talk_methods::a_answer}。{::dwarf_talk_methods::a_reason_cap}。"
+"Then {::dwarf_talk_methods::a_effect}." = "这样，{::dwarf_talk_methods::a_effect}。"
+"Then {::dwarf_talk_methods::a_next_effect}." = "这样，{::dwarf_talk_methods::a_next_effect}。"
+"If I got the chance to {::dwarf_talk_methods::goal}, I would {::dwarf_talk_methods::a_action}." = "要是能{::dwarf_talk_methods::goal}，我会{::dwarf_talk_methods::a_action}。"
+"If you got the chance to {::dwarf_talk_methods::your_goal}, you could {::dwarf_talk_methods::a_action}. {::dwarf_talk_methods::a_question_cap}?" = "要是有机会{::dwarf_talk_methods::your_goal}，你可以{::dwarf_talk_methods::a_action}。{::dwarf_talk_methods::a_question_cap}？"
+"I would like to {::dwarf_talk_methods::goal}. {::dwarf_talk_methods::a_question_cap}?" = "我想{::dwarf_talk_methods::goal}。{::dwarf_talk_methods::a_question_cap}？"
+"I would like to {::dwarf_talk_methods::goal}. What if {::dwarf_talk_methods::a_obstacle}?" = "我想{::dwarf_talk_methods::goal}。要是{::dwarf_talk_methods::a_obstacle}，你会怎么办？"
+"Me too. {::dwarf_talk_methods::a_question_cap}?" = "我也想。{::dwarf_talk_methods::a_question_cap}？"
+"Me too. What if {::dwarf_talk_methods::a_obstacle}?" = "我也想。要是{::dwarf_talk_methods::a_obstacle}，你会怎么办？"
+"We talked about whether to {::dwarf_talk_methods::a_prior}. I would now {::dwarf_talk_methods::a_check}." = "上次聊到过{::dwarf_talk_methods::a_prior}。要接着试，我会{::dwarf_talk_methods::a_check}。"
+"We talked about whether to {::dwarf_talk_methods::a_prior}. What would you check next?" = "上次聊到过{::dwarf_talk_methods::a_prior}。下一步你会检查什么？"
+"I would {::dwarf_talk_methods::s_do}." = "我会{::dwarf_talk_methods::s_do}。"
+"What if {::dwarf_talk_methods::s_obstacle}?" = "要是{::dwarf_talk_methods::s_obstacle}，你会怎么办？"
+"{::dwarf_talk_methods::s_question_cap}?" = "{::dwarf_talk_methods::s_question_cap}？"
+"I would {::dwarf_talk_methods::s_action}. {::dwarf_talk_methods::s_reason_cap}." = "我会{::dwarf_talk_methods::s_action}。{::dwarf_talk_methods::s_reason_cap}。"
+"Then {::dwarf_talk_methods::s_effect}." = "这样，{::dwarf_talk_methods::s_effect}。"
+"I would like to learn by {::dwarf_talk_methods::s_activity}." = "我想试着通过{::dwarf_talk_methods::s_activity}来学。"
+"If you were {::dwarf_talk_methods::s_activity}, {::dwarf_talk_methods::s_question}?" = "要是想{::dwarf_talk_methods::s_activity}，{::dwarf_talk_methods::s_question}？"
+"I would like to learn something new too. {::dwarf_talk_methods::s_question_cap}?" = "我也想学点新东西。{::dwarf_talk_methods::s_question_cap}？"
+"For my part, I would like to {::dwarf_talk_methods::goal}. {::dwarf_talk_methods::s_question_cap}?" = "我倒想{::dwarf_talk_methods::goal}。{::dwarf_talk_methods::s_question_cap}？"
+"We talked about {::dwarf_talk_methods::s_activity}. I would try to {::dwarf_talk_methods::s_check}." = "上次聊过{::dwarf_talk_methods::s_activity}。我会试着{::dwarf_talk_methods::s_check}。"
+"We talked about {::dwarf_talk_methods::s_activity}. What would you check next?" = "上次聊过{::dwarf_talk_methods::s_activity}。接下来你会检查什么？"
+"Then the next question could wait until that was clearer." = "那就先把这一处弄明白，再想下一个问题。"
+
+[[rulesets]]
+name = "goal"
+[rulesets.rules]
+"spend some time talking" = "找点时间聊聊天"
+"spend some time with friends" = "和朋友待一会儿"
+"spend some time with family" = "陪陪家人"
+"make something with my own hands" = "亲手做点东西"
+"put a skill into practice" = "找机会练练手"
+"learn something new" = "学点新东西"
+"try an idea of my own" = "试试自己的点子"
+"take things easy for a while" = "好好歇一会儿"
+"practise animal handling" = "练练驯兽的本事"
+"practise military practice" = "练练军事技能"
+"practise metalwork" = "练练金工手艺"
+"practise brewing" = "练练酿酒手艺"
+"practise woodworking" = "练练木工手艺"
+"practise cooking" = "练练厨艺"
+"practise medical care" = "练练照护伤病的本事"
+"practise fishing" = "练练钓鱼的本事"
+"practise stonework" = "练练石工手艺"
+"practise mechanisms" = "练练制作机关的手艺"
+"practise mining" = "练练采矿手艺"
+"practise growing crops" = "练练种植的本事"
+"practise weaving" = "练练织布手艺"
+"practise craftwork" = "练练做工艺品的手艺"
+"shape a small piece of stonework" = "做一件小石制品"
+"make a small wooden object" = "做个小木制品"
+"work a small piece of metal" = "加工一件小金属制品"
+"weave a small piece of cloth" = "织一小块布"
+"carve a small wooden object" = "雕个小木制品"
+
+[[rulesets]]
+name = "your_goal"
+[rulesets.rules]
+"spend some time talking" = "找点时间聊聊天"
+"spend some time with friends" = "和朋友待一会儿"
+"spend some time with family" = "陪陪家人"
+"make something with your own hands" = "亲手做点东西"
+"put a skill into practice" = "找机会练练手"
+"learn something new" = "学点新东西"
+"try an idea of your own" = "试试自己的点子"
+"take things easy for a while" = "好好歇一会儿"
+"practise animal handling" = "练练驯兽的本事"
+"practise military practice" = "练练军事技能"
+"practise metalwork" = "练练金工手艺"
+"practise brewing" = "练练酿酒手艺"
+"practise woodworking" = "练练木工手艺"
+"practise cooking" = "练练厨艺"
+"practise medical care" = "练练照护伤病的本事"
+"practise fishing" = "练练钓鱼的本事"
+"practise stonework" = "练练石工手艺"
+"practise mechanisms" = "练练制作机关的手艺"
+"practise mining" = "练练采矿手艺"
+"practise growing crops" = "练练种植的本事"
+"practise weaving" = "练练织布手艺"
+"practise craftwork" = "练练做工艺品的手艺"
+"shape a small piece of stonework" = "做一件小石制品"
+"make a small wooden object" = "做个小木制品"
+"work a small piece of metal" = "加工一件小金属制品"
+"weave a small piece of cloth" = "织一小块布"
+"carve a small wooden object" = "雕个小木制品"
+
+[[rulesets]]
+name = "a_action"
+[rulesets.rules]
+"sketch two versions around the same central idea" = "围绕同一个核心点子，画出两个版本"
+"stop at the first step that went wrong and work back from there" = "在最先出错的那一步停下，再往回找原因"
+"decide what the piece should do before adding decoration" = "先想清东西要拿来做什么，再添装饰"
+"try the same part twice without changing the starting conditions" = "起手条件不变，把同一部分试两遍"
+"work out which surfaces would become hard to reach" = "先想想哪些表面装好以后就够不着了"
+"keep the basic idea and change one feature" = "保留原来的想法，只改一处特点"
+
+[[rulesets]]
+name = "a_answer"
+[rulesets.rules]
+"look at what each version made clearer and what it lost" = "看看各自说清了什么，又丢掉了什么"
+"try that step on its own before folding it back into the full sequence" = "先单独试那一步，再放回整套步骤里"
+"check the plain shape against that use before spending time on the surface" = "先拿不加修饰的形状试试用途，再花心思处理表面"
+"use the same order of steps and watch where the results began to differ" = "按同样的顺序做，留意结果从哪一步开始不同"
+"finish those surfaces before closing off access" = "趁还够得到，先把那些表面处理好"
+"keep the central part and change the shape around it" = "把核心留下，改一改围绕它的形状"
+
+[[rulesets]]
+name = "a_reason_cap"
+[rulesets.rules]
+"A new detail would not help if it hid the point of the idea" = "新添的细节要是遮住了重点，就没什么帮助"
+"Another full attempt could hide the same mistake in a different place" = "整套再做一次，可能只是把同样的错误藏到了别处"
+"A polished surface would not make up for the wrong shape" = "形状不对，表面磨得再亮也补救不了"
+"Changing everything at once would hide which part needed practice" = "什么都一起变，就看不出究竟哪一处该练了"
+"Putting it together could hide the very surface that still needed work" = "一旦装起来，没做完的那一面可能就被遮住了"
+"Replacing every part would make the comparison harder" = "把每一部分都换掉，就更难比较了"
+
+[[rulesets]]
+name = "a_question_cap"
+[rulesets.rules]
+"Would you compare the versions side by side before choosing" = "你会把两个版本并排比较，再做选择吗"
+"Would you repeat the whole thing or isolate that step" = "你会从头再来，还是把那一步单独拆出来试"
+"How would you tell whether the basic shape suited its intended use" = "你会怎么判断基本形状合不合用"
+"What would you keep the same so the attempts were worth comparing" = "你会保留哪些条件，好让两次尝试值得比较"
+"Would you leave the awkward surfaces until after putting the parts together" = "你会等零件装起来以后，再处理那些难够到的表面吗"
+"What would you keep so it still felt like the same idea" = "你会保留什么，让它仍像原来那个点子"
+
+[[rulesets]]
+name = "a_question"
+[rulesets.rules]
+"would you compare the versions side by side before choosing" = "你会把两个版本并排比较，再做选择吗"
+"would you repeat the whole thing or isolate that step" = "你会从头再来，还是把那一步单独拆出来试"
+"how would you tell whether the basic shape suited its intended use" = "你会怎么判断基本形状合不合用"
+"what would you keep the same so the attempts were worth comparing" = "你会保留哪些条件，好让两次尝试值得比较"
+"would you leave the awkward surfaces until after putting the parts together" = "你会等零件装起来以后，再处理那些难够到的表面吗"
+"what would you keep so it still felt like the same idea" = "你会保留什么，让它仍像原来那个点子"
+
+[[rulesets]]
+name = "a_effect"
+[rulesets.rules]
+"you would be choosing between effects rather than just adding details" = "就能按效果来取舍，而不是一味往上添细节"
+"you could distinguish trouble in a step from trouble getting into it" = "就能分清是这一步本身有问题，还是接入这一步时出了岔子"
+"the intended use would decide which details earned their place" = "用途就能帮你判断哪些细节值得保留"
+"a difference would point to a particular step to practise" = "差异就能指向某个值得专门练习的步骤"
+"you could judge the finish without losing sight of the fit" = "就能兼顾表面和接合，不至于顾此失彼"
+"you could tell whether the change strengthened the idea or distracted from it" = "就能看出改动是在突出想法，还是分散注意"
+
+[[rulesets]]
+name = "a_check"
+[rulesets.rules]
+"try one extra detail in the clearer version" = "在更清楚的版本里试加一处细节"
+"try that step with the step immediately before it" = "把这一步和紧挨着的前一步连起来试"
+"test the plain version against its intended use before adding anything" = "先用朴素的版本试试合不合用，别急着添东西"
+"compare the first troublesome step at a fixed pace" = "按固定节奏比较最先出问题的那一步"
+"test how the finished parts would go into place" = "试试处理好的零件能不能顺利装进原位"
+"judge the changed part together with the parts beside it" = "把改过的地方和旁边的部分一起看"
+
+[[rulesets]]
+name = "a_obstacle"
+[rulesets.rules]
+"one version was clearer but lost a detail you wanted to keep" = "一个版本更清楚，却丢掉了你想保留的细节"
+"the extra detail made that version harder to read" = "新细节反而让那个版本更难看明白了"
+"that step worked alone but failed in the full sequence" = "那一步单独做得好，放回整套步骤却失败了"
+"changing the transition shifted the error to the next step" = "改了衔接以后，错误又挪到了下一步"
+"the shape suited one use but got in the way of another" = "这形状适合一种用途，却妨碍了另一种用途"
+"a change improved one part but made another part less useful" = "改动让一处更好用了，却让另一处变得不方便"
+"the second attempt looked better only because you took much longer" = "第二遍看着更好了，却只是因为你慢了许多"
+"keeping the pace made the same error return" = "节奏一固定，同样的错误又回来了"
+"finishing an inside surface changed how the parts met" = "处理内侧表面以后，零件反倒合不上了"
+"the parts fitted separately but caught when brought together" = "零件单独试都合适，合起来时却卡住了"
+"the change drew attention away from that central part" = "改过的地方反倒抢走了核心的风头"
+"the changed part made the rest of the design feel disconnected" = "那一处改动让整个设计显得互不相干了"
+
+[[rulesets]]
+name = "a_do"
+[rulesets.rules]
+"try that detail in the clearer version without changing its central part" = "把那处细节放进更清楚的版本试试，先别动核心"
+"try one extra detail in the clearer version" = "在更清楚的版本里试加一处细节"
+"simplify the detail rather than rebuilding the whole design" = "先把细节简化，别把整个设计推倒重来"
+"check the transition into it instead of repeating it in isolation" = "看看前一步怎么接过来的，别光把这一步拆出来重做"
+"try that step with the step immediately before it" = "把这一步和紧挨着的前一步连起来试"
+"check those two steps together before speeding up" = "先把那两步连起来检查，别急着提速"
+"choose which use mattered most and change the shape around that" = "先定下哪种用途更要紧，再围绕它改形状"
+"test the plain version against its intended use before adding anything" = "先用朴素的版本试试合不合用，别急着添东西"
+"check what the intended use required from both parts before changing either again" = "先看这两处各自承担什么用途，再决定怎么改"
+"keep the pace the same before deciding whether it was more consistent" = "先保持同样的节奏，再判断是不是更稳了"
+"compare the first troublesome step at a fixed pace" = "按固定节奏比较最先出问题的那一步"
+"slow just that step down and check what changed" = "只把那一步放慢，看看有什么变化"
+"check the fit again before joining anything" = "先重新试试接合，别急着装到一起"
+"test how the finished parts would go into place" = "试试处理好的零件能不能顺利装进原位"
+"test their full path into place rather than just the final position" = "试一遍整个装入过程，别只看最后的位置"
+"bring that part forward again before changing anything else" = "先把核心重新突出出来，别急着改别的"
+"judge the changed part together with the parts beside it" = "把改过的地方和旁边的部分一起看"
+"adjust how it met its neighbours rather than adding another feature" = "先改好它和相邻部分的衔接，别再添新花样"
+
+[[rulesets]]
+name = "a_next_effect"
+[rulesets.rules]
+"the simpler detail could be judged against the same central idea" = "就能围绕同一个核心，判断简化后的细节是否合适"
+"the join between the steps would become part of the practice" = "步骤之间的衔接也就成了要练的一部分"
+"each change would have to preserve what the piece was meant to do" = "每一处改动都得保住原本要发挥的作用"
+"you could work on that step without treating the whole attempt as a failure" = "就能专门练那一步，不必把整次尝试都当作失败"
+"the route into place would matter as much as the final fit" = "装进去的路线和最后合不合缝一样要紧"
+"the relationship between the parts would be the next thing to judge" = "下一步就该看各部分之间的关系了"
+
+[[rulesets]]
+name = "a_prior"
+[rulesets.rules]
+"sketch two versions around the same central idea" = "围绕同一个核心点子，画出两个版本"
+"look at what each version made clearer and what it lost" = "看看各自说清了什么，又丢掉了什么"
+"stop at the first step that went wrong and work back from there" = "在最先出错的那一步停下，再往回找原因"
+"try that step on its own before folding it back into the full sequence" = "先单独试那一步，再放回整套步骤里"
+"decide what the piece should do before adding decoration" = "先想清东西要拿来做什么，再添装饰"
+"check the plain shape against that use before spending time on the surface" = "先拿不加修饰的形状试试用途，再花心思处理表面"
+"try the same part twice without changing the starting conditions" = "起手条件不变，把同一部分试两遍"
+"use the same order of steps and watch where the results began to differ" = "按同样的顺序做，留意结果从哪一步开始不同"
+"work out which surfaces would become hard to reach" = "先想想哪些表面装好以后就够不着了"
+"finish those surfaces before closing off access" = "趁还够得到，先把那些表面处理好"
+"keep the basic idea and change one feature" = "保留原来的想法，只改一处特点"
+"keep the central part and change the shape around it" = "把核心留下，改一改围绕它的形状"
+
+[[rulesets]]
+name = "s_action"
+[rulesets.rules]
+"keep the question the same and change one part of the approach" = "问题不变，只改解法中的一处"
+"follow each step and note where it stopped making sense" = "逐步跟着做，记下从哪一步开始不明白"
+"try explaining why each step was needed" = "试着解释为什么需要每一步"
+
+[[rulesets]]
+name = "s_reason_cap"
+[rulesets.rules]
+"Otherwise I could not tell what made the difference" = "不然，我就分不清差别是从哪里来的"
+"An answer alone would not show me how to reach it" = "光有答案，可不会告诉我该怎么推到那里"
+"Repeating an answer would not tell me whether I understood it" = "能重复答案，不代表我真弄懂了"
+
+[[rulesets]]
+name = "s_question_cap"
+[rulesets.rules]
+"Would you keep the question the same while changing the approach" = "你会保持问题不变，只换一种解法吗"
+"Would you follow the steps before looking at the answer" = "你会先自己跟着步骤走，再看答案吗"
+"Would you check the reason for each step rather than repeat the answer" = "你会检查每一步的道理，而不是只把答案背一遍吗"
+
+[[rulesets]]
+name = "s_question"
+[rulesets.rules]
+"would you keep the question the same while changing the approach" = "你会保持问题不变，只换一种解法吗"
+"would you follow the steps before looking at the answer" = "你会先自己跟着步骤走，再看答案吗"
+"would you check the reason for each step rather than repeat the answer" = "你会检查每一步的道理，而不是只把答案背一遍吗"
+
+[[rulesets]]
+name = "s_effect"
+[rulesets.rules]
+"a difference would be something to investigate, rather than just another answer" = "差异就成了值得追究的线索，而不只是又一个答案"
+"the unclear step would give you a question to ask" = "不明白的那一步，就成了可以追问的问题"
+"a gap in the explanation would show you where to ask another question" = "解释中讲不通的地方，就提醒你该在哪里再问一句"
+
+[[rulesets]]
+name = "s_check"
+[rulesets.rules]
+"see whether the difference remained with the same starting point" = "起点相同的时候，再看差异是否还在"
+"try the steps without looking at the answer" = "不看答案，自己把步骤推一遍"
+"explain the steps without borrowing the wording" = "不用原来的措辞，自己把步骤讲明白"
+
+[[rulesets]]
+name = "s_obstacle"
+[rulesets.rules]
+"the two approaches seemed to give different answers" = "两种解法似乎给出了不同答案"
+"the approaches still disagreed after you matched the starting assumptions" = "起始前提对齐以后，两种解法仍然对不上"
+"one step did not seem to follow from the last" = "有一步看不出是怎么从上一步得来的"
+"you found a step you could copy but could not justify" = "有一步你照着做得出，却说不清凭什么"
+"you could repeat the answer but not explain a step" = "你能重复答案，却解释不清其中一步"
+"your explanation sounded clear but did not cover an exception" = "你的解释听着很清楚，却漏掉了一个例外"
+
+[[rulesets]]
+name = "s_do"
+[rulesets.rules]
+"check whether they started from the same assumptions" = "先检查它们是不是从相同的前提出发"
+"see whether the difference remained with the same starting point" = "起点相同的时候，再看差异是否还在"
+"find the first step where the approaches made different choices" = "找出两种解法第一次作出不同选择的那一步"
+"find which assumption that step depended on" = "找找那一步依赖了什么前提"
+"try the steps without looking at the answer" = "不看答案，自己把步骤推一遍"
+"work back to the given information and check what that step used" = "回到已知条件，看看那一步究竟用了什么"
+"go back to that step instead of collecting another answer" = "回到那一步弄明白，先别急着再收集一个答案"
+"explain the steps without borrowing the wording" = "不用原来的措辞，自己把步骤讲明白"
+"test it against that exception before moving on" = "先用那个例外试试这套解释，再往下走"
+
+[[rulesets]]
+name = "s_activity"
+[rulesets.rules]
+"comparing two ways of answering the same question" = "比较同一问题的两种解法"
+"following a worked example" = "跟着一个完整示例推一遍"
+"explaining an answer without repeating its wording" = "不照搬原话，自己讲清答案"

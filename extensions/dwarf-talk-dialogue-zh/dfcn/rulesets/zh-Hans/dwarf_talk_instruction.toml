@@ -1,0 +1,317 @@
+# Generated from reviewed semantic vocabulary. No runtime code.
+base = "dwarf_talk_instruction"
+
+[[rulesets]]
+name = "text"
+[rulesets.rules]
+"{::dwarf_talk_instruction::armor_text}" = "{::dwarf_talk_instruction::armor_text}"
+"{::dwarf_talk_instruction::dodging_text}" = "{::dwarf_talk_instruction::dodging_text}"
+"{::dwarf_talk_instruction::shield_text}" = "{::dwarf_talk_instruction::shield_text}"
+"Why start with that check?" = "为什么先查这一处？"
+"What makes that check useful before the next movement?" = "下一步动作之前，查这一处能帮上什么忙？"
+"Could we keep this to one part instead of a whole sequence?" = "能不能先只练一处，别一下子来一整套？"
+"Not just now; I would rather leave that question for another time." = "这会儿不太想谈，那个问题留到别的时候吧。"
+"One part, then; I would leave the rest for later." = "那就先练这一处，其余的以后再说。"
+"I would check that before trusting the position." = "先查清这一处，我才放心照这个姿势做。"
+"One check before going further, then." = "那就先查这一处，再往下练。"
+"That would give me something specific to check before the next attempt." = "那下次尝试之前，我就有具体该查的地方了。"
+
+[[rulesets]]
+name = "armor_label"
+[rulesets.rules]
+"finding a restriction" = "找出哪里妨碍动作"
+"keeping a steady stance" = "保持稳当的站姿"
+
+[[rulesets]]
+name = "armor_check"
+[rulesets.rules]
+"try one slow bend and notice where movement is restricted" = "慢慢弯曲一次，留意动作在哪里受了限制"
+"check the stance before linking two movements" = "把两个动作连起来之前，先检查站姿"
+
+[[rulesets]]
+name = "armor_reason"
+[rulesets.rules]
+"a restriction is easier to locate in one movement than a whole sequence" = "只做一个动作，比连着做一整套更容易找出哪里卡住"
+"a second movement can make an unsettled start harder to correct" = "起手还没站稳就加第二个动作，会更难纠正"
+
+[[rulesets]]
+name = "armor_reason_cap"
+[rulesets.rules]
+"A restriction is easier to locate in one movement than a whole sequence" = "只做一个动作，比连着做一整套更容易找出哪里卡住"
+"A second movement can make an unsettled start harder to correct" = "起手还没站稳就加第二个动作，会更难纠正"
+
+[[rulesets]]
+name = "armor_obstacle"
+[rulesets.rules]
+"one joint still felt restricted" = "某个关节还是伸展不开"
+"the first movement upset the stance" = "第一个动作就带乱了站姿"
+
+[[rulesets]]
+name = "armor_adjust"
+[rulesets.rules]
+"check that part before adding another movement" = "先检查那一处，再加别的动作"
+"return to the starting stance and separate the two movements" = "先回到起手的站姿，把两个动作分开练"
+
+[[rulesets]]
+name = "armor_short_reason"
+[rulesets.rules]
+"one movement is easier to check" = "一个动作更容易查清"
+"start from a steady stance" = "从稳当的站姿开始"
+
+[[rulesets]]
+name = "armor_prior"
+[rulesets.rules]
+"try one slow bend and notice where movement is restricted" = "慢慢弯曲一次，留意动作在哪里受了限制"
+"check the stance before linking two movements" = "把两个动作连起来之前，先检查站姿"
+
+[[rulesets]]
+name = "armor_text"
+[rulesets.rules]
+"{::dwarf_talk_instruction::armor_check_cap}." = "{::dwarf_talk_instruction::armor_check_cap}。"
+"I'd {::dwarf_talk_instruction::armor_check}." = "我会{::dwarf_talk_instruction::armor_check}。"
+"Last time, we considered how to {::dwarf_talk_instruction::armor_prior}. {::dwarf_talk_instruction::armor_check_cap}." = "上次聊过怎么{::dwarf_talk_instruction::armor_prior}。这次先{::dwarf_talk_instruction::armor_check_cap}。"
+"Last time, we considered how to {::dwarf_talk_instruction::armor_prior}. I'd {::dwarf_talk_instruction::armor_check}." = "上次聊过怎么{::dwarf_talk_instruction::armor_prior}。这次我会{::dwarf_talk_instruction::armor_check}。"
+"Right. Next time, I'll {::dwarf_talk_instruction::armor_check}." = "懂了。下回我会{::dwarf_talk_instruction::armor_check}。"
+"{::dwarf_talk_instruction::armor_reason_cap}. That's why I'd {::dwarf_talk_instruction::armor_check}." = "{::dwarf_talk_instruction::armor_reason_cap}。所以我会{::dwarf_talk_instruction::armor_check}。"
+"Try it this way: {::dwarf_talk_instruction::armor_check}." = "这么试试：{::dwarf_talk_instruction::armor_check}。"
+"In moving in armor, for {::dwarf_talk_instruction::armor_label}, I would {::dwarf_talk_instruction::armor_check}." = "穿着护甲行动时，说到{::dwarf_talk_instruction::armor_label}，我会{::dwarf_talk_instruction::armor_check}。"
+"For {::dwarf_talk_instruction::armor_label}, I would {::dwarf_talk_instruction::armor_check}." = "要{::dwarf_talk_instruction::armor_label}，我会{::dwarf_talk_instruction::armor_check}。"
+"Last time, we considered how to {::dwarf_talk_instruction::armor_prior}. In moving in armor, for {::dwarf_talk_instruction::armor_label}, I would {::dwarf_talk_instruction::armor_check}." = "上次聊过{::dwarf_talk_instruction::armor_prior}。这次穿着护甲行动时，说到{::dwarf_talk_instruction::armor_label}，我会{::dwarf_talk_instruction::armor_check}。"
+"Last time, we considered how to {::dwarf_talk_instruction::armor_prior}. For {::dwarf_talk_instruction::armor_label}, I would {::dwarf_talk_instruction::armor_check}." = "上次聊过{::dwarf_talk_instruction::armor_prior}。这次要{::dwarf_talk_instruction::armor_label}，我会{::dwarf_talk_instruction::armor_check}。"
+"{::dwarf_talk_instruction::armor_reason_cap}." = "{::dwarf_talk_instruction::armor_reason_cap}。"
+"It may help because {::dwarf_talk_instruction::armor_reason}." = "这么做或许有用，因为{::dwarf_talk_instruction::armor_reason}。"
+"What if {::dwarf_talk_instruction::armor_obstacle}?" = "要是{::dwarf_talk_instruction::armor_obstacle}呢？"
+"And if {::dwarf_talk_instruction::armor_obstacle}?" = "那要是{::dwarf_talk_instruction::armor_obstacle}呢？"
+"Then {::dwarf_talk_instruction::armor_adjust}." = "那就{::dwarf_talk_instruction::armor_adjust}。"
+"Then I would {::dwarf_talk_instruction::armor_adjust}." = "那我会{::dwarf_talk_instruction::armor_adjust}。"
+"Just {::dwarf_talk_instruction::armor_check}, then" = "那就先{::dwarf_talk_instruction::armor_check}"
+"Just {::dwarf_talk_instruction::armor_check}, then." = "那就先{::dwarf_talk_instruction::armor_check}。"
+"Just {::dwarf_talk_instruction::armor_check}, then. The rest could wait." = "那就先{::dwarf_talk_instruction::armor_check}。剩下的可以等等。"
+"{::dwarf_talk_instruction::armor_check_cap}. {::dwarf_talk_instruction::armor_reason_cap}." = "{::dwarf_talk_instruction::armor_check_cap}。{::dwarf_talk_instruction::armor_reason_cap}。"
+"{::dwarf_talk_instruction::armor_check_cap}; {::dwarf_talk_instruction::armor_short_reason}." = "{::dwarf_talk_instruction::armor_check_cap}；{::dwarf_talk_instruction::armor_short_reason}。"
+"What would you change if {::dwarf_talk_instruction::armor_obstacle}? {::dwarf_talk_instruction::armor_check_cap}. {::dwarf_talk_instruction::armor_reason_cap}." = "要是{::dwarf_talk_instruction::armor_obstacle}，你会怎么改？{::dwarf_talk_instruction::armor_check_cap}。{::dwarf_talk_instruction::armor_reason_cap}。"
+"I would {::dwarf_talk_instruction::armor_check}. {::dwarf_talk_instruction::armor_reason_cap}." = "我会{::dwarf_talk_instruction::armor_check}。{::dwarf_talk_instruction::armor_reason_cap}。"
+"I would {::dwarf_talk_instruction::armor_check}; {::dwarf_talk_instruction::armor_short_reason}." = "我会{::dwarf_talk_instruction::armor_check}；{::dwarf_talk_instruction::armor_short_reason}。"
+"Next, i would {::dwarf_talk_instruction::armor_check}. {::dwarf_talk_instruction::armor_reason_cap}." = "接下来，我会{::dwarf_talk_instruction::armor_check}。{::dwarf_talk_instruction::armor_reason_cap}。"
+"What would you change if {::dwarf_talk_instruction::armor_obstacle}? I would {::dwarf_talk_instruction::armor_check}. {::dwarf_talk_instruction::armor_reason_cap}." = "要是{::dwarf_talk_instruction::armor_obstacle}，你会怎么改？我会{::dwarf_talk_instruction::armor_check}。{::dwarf_talk_instruction::armor_reason_cap}。"
+"You could {::dwarf_talk_instruction::armor_check}. {::dwarf_talk_instruction::armor_reason_cap}." = "可以{::dwarf_talk_instruction::armor_check}。{::dwarf_talk_instruction::armor_reason_cap}。"
+"You could {::dwarf_talk_instruction::armor_check}; {::dwarf_talk_instruction::armor_short_reason}." = "可以{::dwarf_talk_instruction::armor_check}；{::dwarf_talk_instruction::armor_short_reason}。"
+"Next, you could {::dwarf_talk_instruction::armor_check}. {::dwarf_talk_instruction::armor_reason_cap}." = "接下来，可以{::dwarf_talk_instruction::armor_check}。{::dwarf_talk_instruction::armor_reason_cap}。"
+"What would you change if {::dwarf_talk_instruction::armor_obstacle}? You could {::dwarf_talk_instruction::armor_check}. {::dwarf_talk_instruction::armor_reason_cap}." = "要是{::dwarf_talk_instruction::armor_obstacle}，你会怎么改？可以{::dwarf_talk_instruction::armor_check}。{::dwarf_talk_instruction::armor_reason_cap}。"
+"If {::dwarf_talk_instruction::armor_obstacle}, {::dwarf_talk_instruction::armor_adjust}." = "要是{::dwarf_talk_instruction::armor_obstacle}，就{::dwarf_talk_instruction::armor_adjust}。"
+"If {::dwarf_talk_instruction::armor_obstacle}, I would {::dwarf_talk_instruction::armor_adjust}." = "要是{::dwarf_talk_instruction::armor_obstacle}，我会{::dwarf_talk_instruction::armor_adjust}。"
+"If {::dwarf_talk_instruction::armor_obstacle}, you could {::dwarf_talk_instruction::armor_adjust}." = "要是{::dwarf_talk_instruction::armor_obstacle}，可以{::dwarf_talk_instruction::armor_adjust}。"
+"If {::dwarf_talk_instruction::armor_obstacle}, {::dwarf_talk_instruction::armor_adjust}. {::dwarf_talk_instruction::armor_reason_cap}." = "要是{::dwarf_talk_instruction::armor_obstacle}，就{::dwarf_talk_instruction::armor_adjust}。{::dwarf_talk_instruction::armor_reason_cap}。"
+"{::dwarf_talk_instruction::armor_reason_cap}. With that in mind, {::dwarf_talk_instruction::armor_check}." = "{::dwarf_talk_instruction::armor_reason_cap}。所以不妨{::dwarf_talk_instruction::armor_check}。"
+"To check that, {::dwarf_talk_instruction::armor_check}." = "要检查这一点，可以{::dwarf_talk_instruction::armor_check}。"
+"For moving in armor, consider {::dwarf_talk_instruction::armor_label}. I would {::dwarf_talk_instruction::armor_check}." = "穿着护甲行动时，留意{::dwarf_talk_instruction::armor_label}。我会{::dwarf_talk_instruction::armor_check}。"
+"For moving in armor, consider {::dwarf_talk_instruction::armor_label}. I would {::dwarf_talk_instruction::armor_check}. {::dwarf_talk_instruction::armor_reason_cap}." = "穿着护甲行动时，留意{::dwarf_talk_instruction::armor_label}。我会{::dwarf_talk_instruction::armor_check}。{::dwarf_talk_instruction::armor_reason_cap}。"
+"For {::dwarf_talk_instruction::armor_label}, {::dwarf_talk_instruction::armor_reason}." = "关于{::dwarf_talk_instruction::armor_label}，{::dwarf_talk_instruction::armor_reason}。"
+"Another point is {::dwarf_talk_instruction::armor_label}. I would {::dwarf_talk_instruction::armor_check}." = "另一点是{::dwarf_talk_instruction::armor_label}。我会{::dwarf_talk_instruction::armor_check}。"
+"Another point is {::dwarf_talk_instruction::armor_label}. I would {::dwarf_talk_instruction::armor_check}. {::dwarf_talk_instruction::armor_reason_cap}." = "另一点是{::dwarf_talk_instruction::armor_label}。我会{::dwarf_talk_instruction::armor_check}。{::dwarf_talk_instruction::armor_reason_cap}。"
+
+[[rulesets]]
+name = "armor_check_cap"
+[rulesets.rules]
+"Try one slow bend and notice where movement is restricted" = "慢慢弯曲一次，留意动作在哪里受了限制"
+"Check the stance before linking two movements" = "把两个动作连起来之前，先检查站姿"
+
+[[rulesets]]
+name = "dodging_label"
+[rulesets.rules]
+"leaving room for the next step" = "给下一步留出余地"
+"recovering balance" = "恢复平衡"
+
+[[rulesets]]
+name = "dodging_check"
+[rulesets.rules]
+"look at the landing place before trying a slow step" = "先看好落脚处，再慢慢迈一步试试"
+"pause after a slow step and check the footing" = "慢慢迈一步以后先停住，检查脚下稳不稳"
+
+[[rulesets]]
+name = "dodging_reason"
+[rulesets.rules]
+"a first step should leave somewhere for the next one" = "第一步总得给下一步留个落脚的地方"
+"moving again before settling can carry the same imbalance into the next step" = "还没站稳就接着动，同样的不稳也会带进下一步"
+
+[[rulesets]]
+name = "dodging_reason_cap"
+[rulesets.rules]
+"A first step should leave somewhere for the next one" = "第一步总得给下一步留个落脚的地方"
+"Moving again before settling can carry the same imbalance into the next step" = "还没站稳就接着动，同样的不稳也会带进下一步"
+
+[[rulesets]]
+name = "dodging_obstacle"
+[rulesets.rules]
+"the landing place left no room" = "落脚以后没地方再迈步了"
+"the position still felt unsteady" = "站住以后还是不稳"
+
+[[rulesets]]
+name = "dodging_adjust"
+[rulesets.rules]
+"choose a clearer direction before another attempt" = "另选一个更开阔的方向，再试一次"
+"shorten the step before trying again" = "先把步子缩短，再试一次"
+
+[[rulesets]]
+name = "dodging_short_reason"
+[rulesets.rules]
+"leave room for another step" = "给下一步留点地方"
+"settle your balance first" = "先把重心稳住"
+
+[[rulesets]]
+name = "dodging_prior"
+[rulesets.rules]
+"look at the landing place before trying a slow step" = "先看好落脚处，再慢慢迈一步试试"
+"pause after a slow step and check the footing" = "慢慢迈一步以后先停住，检查脚下稳不稳"
+
+[[rulesets]]
+name = "dodging_text"
+[rulesets.rules]
+"{::dwarf_talk_instruction::dodging_check_cap}." = "{::dwarf_talk_instruction::dodging_check_cap}。"
+"I'd {::dwarf_talk_instruction::dodging_check}." = "我会{::dwarf_talk_instruction::dodging_check}。"
+"Last time, we considered how to {::dwarf_talk_instruction::dodging_prior}. {::dwarf_talk_instruction::dodging_check_cap}." = "上次聊过怎么{::dwarf_talk_instruction::dodging_prior}。这次先{::dwarf_talk_instruction::dodging_check_cap}。"
+"Last time, we considered how to {::dwarf_talk_instruction::dodging_prior}. I'd {::dwarf_talk_instruction::dodging_check}." = "上次聊过怎么{::dwarf_talk_instruction::dodging_prior}。这次我会{::dwarf_talk_instruction::dodging_check}。"
+"Right. Next time, I'll {::dwarf_talk_instruction::dodging_check}." = "懂了。下回我会{::dwarf_talk_instruction::dodging_check}。"
+"{::dwarf_talk_instruction::dodging_reason_cap}. That's why I'd {::dwarf_talk_instruction::dodging_check}." = "{::dwarf_talk_instruction::dodging_reason_cap}。所以我会{::dwarf_talk_instruction::dodging_check}。"
+"Try it this way: {::dwarf_talk_instruction::dodging_check}." = "这么试试：{::dwarf_talk_instruction::dodging_check}。"
+"In dodging practice, for {::dwarf_talk_instruction::dodging_label}, I would {::dwarf_talk_instruction::dodging_check}." = "练闪避时，说到{::dwarf_talk_instruction::dodging_label}，我会{::dwarf_talk_instruction::dodging_check}。"
+"For {::dwarf_talk_instruction::dodging_label}, I would {::dwarf_talk_instruction::dodging_check}." = "要{::dwarf_talk_instruction::dodging_label}，我会{::dwarf_talk_instruction::dodging_check}。"
+"Last time, we considered how to {::dwarf_talk_instruction::dodging_prior}. In dodging practice, for {::dwarf_talk_instruction::dodging_label}, I would {::dwarf_talk_instruction::dodging_check}." = "上次聊过{::dwarf_talk_instruction::dodging_prior}。这次练闪避时，说到{::dwarf_talk_instruction::dodging_label}，我会{::dwarf_talk_instruction::dodging_check}。"
+"Last time, we considered how to {::dwarf_talk_instruction::dodging_prior}. For {::dwarf_talk_instruction::dodging_label}, I would {::dwarf_talk_instruction::dodging_check}." = "上次聊过{::dwarf_talk_instruction::dodging_prior}。这次要{::dwarf_talk_instruction::dodging_label}，我会{::dwarf_talk_instruction::dodging_check}。"
+"{::dwarf_talk_instruction::dodging_reason_cap}." = "{::dwarf_talk_instruction::dodging_reason_cap}。"
+"It may help because {::dwarf_talk_instruction::dodging_reason}." = "这么做或许有用，因为{::dwarf_talk_instruction::dodging_reason}。"
+"What if {::dwarf_talk_instruction::dodging_obstacle}?" = "要是{::dwarf_talk_instruction::dodging_obstacle}呢？"
+"And if {::dwarf_talk_instruction::dodging_obstacle}?" = "那要是{::dwarf_talk_instruction::dodging_obstacle}呢？"
+"Then {::dwarf_talk_instruction::dodging_adjust}." = "那就{::dwarf_talk_instruction::dodging_adjust}。"
+"Then I would {::dwarf_talk_instruction::dodging_adjust}." = "那我会{::dwarf_talk_instruction::dodging_adjust}。"
+"Just {::dwarf_talk_instruction::dodging_check}, then" = "那就先{::dwarf_talk_instruction::dodging_check}"
+"Just {::dwarf_talk_instruction::dodging_check}, then." = "那就先{::dwarf_talk_instruction::dodging_check}。"
+"Just {::dwarf_talk_instruction::dodging_check}, then. The rest could wait." = "那就先{::dwarf_talk_instruction::dodging_check}。剩下的可以等等。"
+"{::dwarf_talk_instruction::dodging_check_cap}. {::dwarf_talk_instruction::dodging_reason_cap}." = "{::dwarf_talk_instruction::dodging_check_cap}。{::dwarf_talk_instruction::dodging_reason_cap}。"
+"{::dwarf_talk_instruction::dodging_check_cap}; {::dwarf_talk_instruction::dodging_short_reason}." = "{::dwarf_talk_instruction::dodging_check_cap}；{::dwarf_talk_instruction::dodging_short_reason}。"
+"What would you change if {::dwarf_talk_instruction::dodging_obstacle}? {::dwarf_talk_instruction::dodging_check_cap}. {::dwarf_talk_instruction::dodging_reason_cap}." = "要是{::dwarf_talk_instruction::dodging_obstacle}，你会怎么改？{::dwarf_talk_instruction::dodging_check_cap}。{::dwarf_talk_instruction::dodging_reason_cap}。"
+"I would {::dwarf_talk_instruction::dodging_check}. {::dwarf_talk_instruction::dodging_reason_cap}." = "我会{::dwarf_talk_instruction::dodging_check}。{::dwarf_talk_instruction::dodging_reason_cap}。"
+"I would {::dwarf_talk_instruction::dodging_check}; {::dwarf_talk_instruction::dodging_short_reason}." = "我会{::dwarf_talk_instruction::dodging_check}；{::dwarf_talk_instruction::dodging_short_reason}。"
+"Next, i would {::dwarf_talk_instruction::dodging_check}. {::dwarf_talk_instruction::dodging_reason_cap}." = "接下来，我会{::dwarf_talk_instruction::dodging_check}。{::dwarf_talk_instruction::dodging_reason_cap}。"
+"What would you change if {::dwarf_talk_instruction::dodging_obstacle}? I would {::dwarf_talk_instruction::dodging_check}. {::dwarf_talk_instruction::dodging_reason_cap}." = "要是{::dwarf_talk_instruction::dodging_obstacle}，你会怎么改？我会{::dwarf_talk_instruction::dodging_check}。{::dwarf_talk_instruction::dodging_reason_cap}。"
+"You could {::dwarf_talk_instruction::dodging_check}. {::dwarf_talk_instruction::dodging_reason_cap}." = "可以{::dwarf_talk_instruction::dodging_check}。{::dwarf_talk_instruction::dodging_reason_cap}。"
+"You could {::dwarf_talk_instruction::dodging_check}; {::dwarf_talk_instruction::dodging_short_reason}." = "可以{::dwarf_talk_instruction::dodging_check}；{::dwarf_talk_instruction::dodging_short_reason}。"
+"Next, you could {::dwarf_talk_instruction::dodging_check}. {::dwarf_talk_instruction::dodging_reason_cap}." = "接下来，可以{::dwarf_talk_instruction::dodging_check}。{::dwarf_talk_instruction::dodging_reason_cap}。"
+"What would you change if {::dwarf_talk_instruction::dodging_obstacle}? You could {::dwarf_talk_instruction::dodging_check}. {::dwarf_talk_instruction::dodging_reason_cap}." = "要是{::dwarf_talk_instruction::dodging_obstacle}，你会怎么改？可以{::dwarf_talk_instruction::dodging_check}。{::dwarf_talk_instruction::dodging_reason_cap}。"
+"If {::dwarf_talk_instruction::dodging_obstacle}, {::dwarf_talk_instruction::dodging_adjust}." = "要是{::dwarf_talk_instruction::dodging_obstacle}，就{::dwarf_talk_instruction::dodging_adjust}。"
+"If {::dwarf_talk_instruction::dodging_obstacle}, I would {::dwarf_talk_instruction::dodging_adjust}." = "要是{::dwarf_talk_instruction::dodging_obstacle}，我会{::dwarf_talk_instruction::dodging_adjust}。"
+"If {::dwarf_talk_instruction::dodging_obstacle}, you could {::dwarf_talk_instruction::dodging_adjust}." = "要是{::dwarf_talk_instruction::dodging_obstacle}，可以{::dwarf_talk_instruction::dodging_adjust}。"
+"If {::dwarf_talk_instruction::dodging_obstacle}, {::dwarf_talk_instruction::dodging_adjust}. {::dwarf_talk_instruction::dodging_reason_cap}." = "要是{::dwarf_talk_instruction::dodging_obstacle}，就{::dwarf_talk_instruction::dodging_adjust}。{::dwarf_talk_instruction::dodging_reason_cap}。"
+"{::dwarf_talk_instruction::dodging_reason_cap}. With that in mind, {::dwarf_talk_instruction::dodging_check}." = "{::dwarf_talk_instruction::dodging_reason_cap}。所以不妨{::dwarf_talk_instruction::dodging_check}。"
+"To check that, {::dwarf_talk_instruction::dodging_check}." = "要检查这一点，可以{::dwarf_talk_instruction::dodging_check}。"
+"For dodging practice, consider {::dwarf_talk_instruction::dodging_label}. I would {::dwarf_talk_instruction::dodging_check}." = "练闪避时，留意{::dwarf_talk_instruction::dodging_label}。我会{::dwarf_talk_instruction::dodging_check}。"
+"For dodging practice, consider {::dwarf_talk_instruction::dodging_label}. I would {::dwarf_talk_instruction::dodging_check}. {::dwarf_talk_instruction::dodging_reason_cap}." = "练闪避时，留意{::dwarf_talk_instruction::dodging_label}。我会{::dwarf_talk_instruction::dodging_check}。{::dwarf_talk_instruction::dodging_reason_cap}。"
+"For {::dwarf_talk_instruction::dodging_label}, {::dwarf_talk_instruction::dodging_reason}." = "关于{::dwarf_talk_instruction::dodging_label}，{::dwarf_talk_instruction::dodging_reason}。"
+"Another point is {::dwarf_talk_instruction::dodging_label}. I would {::dwarf_talk_instruction::dodging_check}." = "另一点是{::dwarf_talk_instruction::dodging_label}。我会{::dwarf_talk_instruction::dodging_check}。"
+"Another point is {::dwarf_talk_instruction::dodging_label}. I would {::dwarf_talk_instruction::dodging_check}. {::dwarf_talk_instruction::dodging_reason_cap}." = "另一点是{::dwarf_talk_instruction::dodging_label}。我会{::dwarf_talk_instruction::dodging_check}。{::dwarf_talk_instruction::dodging_reason_cap}。"
+
+[[rulesets]]
+name = "dodging_check_cap"
+[rulesets.rules]
+"Look at the landing place before trying a slow step" = "先看好落脚处，再慢慢迈一步试试"
+"Pause after a slow step and check the footing" = "慢慢迈一步以后先停住，检查脚下稳不稳"
+
+[[rulesets]]
+name = "shield_label"
+[rulesets.rules]
+"keeping a view past the shield" = "保持盾牌后的视野"
+"returning to a guard" = "回到防御架势"
+
+[[rulesets]]
+name = "shield_check"
+[rulesets.rules]
+"raise the shield slowly and check the view" = "慢慢举起盾牌，看看还能不能看清前方"
+"check where the shield finishes after a movement" = "做完一个动作，看看盾牌最后停在哪里"
+
+[[rulesets]]
+name = "shield_reason"
+[rulesets.rules]
+"a guard is little use if it hides the movement you need to watch" = "要盯住的动作都被挡住了，防得再严也没多大用处"
+"the next movement starts from that position" = "下一步动作就是从那个位置开始的"
+
+[[rulesets]]
+name = "shield_reason_cap"
+[rulesets.rules]
+"A guard is little use if it hides the movement you need to watch" = "要盯住的动作都被挡住了，防得再严也没多大用处"
+"The next movement starts from that position" = "下一步动作就是从那个位置开始的"
+
+[[rulesets]]
+name = "shield_obstacle"
+[rulesets.rules]
+"the shield blocked the view" = "盾牌挡住了视线"
+"the shield finished too far to one side" = "盾牌最后偏到一边去了"
+
+[[rulesets]]
+name = "shield_adjust"
+[rulesets.rules]
+"lower it enough to see before repeating the movement" = "先把盾牌放低到看得清，再重复动作"
+"reset the starting position before another slow repetition" = "先恢复起手的位置，再慢慢练一遍"
+
+[[rulesets]]
+name = "shield_short_reason"
+[rulesets.rules]
+"you still need to see" = "总得先看得见"
+"the next move starts there" = "下一步就从那里开始"
+
+[[rulesets]]
+name = "shield_prior"
+[rulesets.rules]
+"raise the shield slowly and check the view" = "慢慢举起盾牌，看看还能不能看清前方"
+"check where the shield finishes after a movement" = "做完一个动作，看看盾牌最后停在哪里"
+
+[[rulesets]]
+name = "shield_text"
+[rulesets.rules]
+"{::dwarf_talk_instruction::shield_check_cap}." = "{::dwarf_talk_instruction::shield_check_cap}。"
+"I'd {::dwarf_talk_instruction::shield_check}." = "我会{::dwarf_talk_instruction::shield_check}。"
+"Last time, we considered how to {::dwarf_talk_instruction::shield_prior}. {::dwarf_talk_instruction::shield_check_cap}." = "上次聊过怎么{::dwarf_talk_instruction::shield_prior}。这次先{::dwarf_talk_instruction::shield_check_cap}。"
+"Last time, we considered how to {::dwarf_talk_instruction::shield_prior}. I'd {::dwarf_talk_instruction::shield_check}." = "上次聊过怎么{::dwarf_talk_instruction::shield_prior}。这次我会{::dwarf_talk_instruction::shield_check}。"
+"Right. Next time, I'll {::dwarf_talk_instruction::shield_check}." = "懂了。下回我会{::dwarf_talk_instruction::shield_check}。"
+"{::dwarf_talk_instruction::shield_reason_cap}. That's why I'd {::dwarf_talk_instruction::shield_check}." = "{::dwarf_talk_instruction::shield_reason_cap}。所以我会{::dwarf_talk_instruction::shield_check}。"
+"Try it this way: {::dwarf_talk_instruction::shield_check}." = "这么试试：{::dwarf_talk_instruction::shield_check}。"
+"In shield practice, for {::dwarf_talk_instruction::shield_label}, I would {::dwarf_talk_instruction::shield_check}." = "练盾牌时，说到{::dwarf_talk_instruction::shield_label}，我会{::dwarf_talk_instruction::shield_check}。"
+"For {::dwarf_talk_instruction::shield_label}, I would {::dwarf_talk_instruction::shield_check}." = "要{::dwarf_talk_instruction::shield_label}，我会{::dwarf_talk_instruction::shield_check}。"
+"Last time, we considered how to {::dwarf_talk_instruction::shield_prior}. In shield practice, for {::dwarf_talk_instruction::shield_label}, I would {::dwarf_talk_instruction::shield_check}." = "上次聊过{::dwarf_talk_instruction::shield_prior}。这次练盾牌时，说到{::dwarf_talk_instruction::shield_label}，我会{::dwarf_talk_instruction::shield_check}。"
+"Last time, we considered how to {::dwarf_talk_instruction::shield_prior}. For {::dwarf_talk_instruction::shield_label}, I would {::dwarf_talk_instruction::shield_check}." = "上次聊过{::dwarf_talk_instruction::shield_prior}。这次要{::dwarf_talk_instruction::shield_label}，我会{::dwarf_talk_instruction::shield_check}。"
+"{::dwarf_talk_instruction::shield_reason_cap}." = "{::dwarf_talk_instruction::shield_reason_cap}。"
+"It may help because {::dwarf_talk_instruction::shield_reason}." = "这么做或许有用，因为{::dwarf_talk_instruction::shield_reason}。"
+"What if {::dwarf_talk_instruction::shield_obstacle}?" = "要是{::dwarf_talk_instruction::shield_obstacle}呢？"
+"And if {::dwarf_talk_instruction::shield_obstacle}?" = "那要是{::dwarf_talk_instruction::shield_obstacle}呢？"
+"Then {::dwarf_talk_instruction::shield_adjust}." = "那就{::dwarf_talk_instruction::shield_adjust}。"
+"Then I would {::dwarf_talk_instruction::shield_adjust}." = "那我会{::dwarf_talk_instruction::shield_adjust}。"
+"Just {::dwarf_talk_instruction::shield_check}, then" = "那就先{::dwarf_talk_instruction::shield_check}"
+"Just {::dwarf_talk_instruction::shield_check}, then." = "那就先{::dwarf_talk_instruction::shield_check}。"
+"Just {::dwarf_talk_instruction::shield_check}, then. The rest could wait." = "那就先{::dwarf_talk_instruction::shield_check}。剩下的可以等等。"
+"{::dwarf_talk_instruction::shield_check_cap}. {::dwarf_talk_instruction::shield_reason_cap}." = "{::dwarf_talk_instruction::shield_check_cap}。{::dwarf_talk_instruction::shield_reason_cap}。"
+"{::dwarf_talk_instruction::shield_check_cap}; {::dwarf_talk_instruction::shield_short_reason}." = "{::dwarf_talk_instruction::shield_check_cap}；{::dwarf_talk_instruction::shield_short_reason}。"
+"What would you change if {::dwarf_talk_instruction::shield_obstacle}? {::dwarf_talk_instruction::shield_check_cap}. {::dwarf_talk_instruction::shield_reason_cap}." = "要是{::dwarf_talk_instruction::shield_obstacle}，你会怎么改？{::dwarf_talk_instruction::shield_check_cap}。{::dwarf_talk_instruction::shield_reason_cap}。"
+"I would {::dwarf_talk_instruction::shield_check}. {::dwarf_talk_instruction::shield_reason_cap}." = "我会{::dwarf_talk_instruction::shield_check}。{::dwarf_talk_instruction::shield_reason_cap}。"
+"I would {::dwarf_talk_instruction::shield_check}; {::dwarf_talk_instruction::shield_short_reason}." = "我会{::dwarf_talk_instruction::shield_check}；{::dwarf_talk_instruction::shield_short_reason}。"
+"Next, i would {::dwarf_talk_instruction::shield_check}. {::dwarf_talk_instruction::shield_reason_cap}." = "接下来，我会{::dwarf_talk_instruction::shield_check}。{::dwarf_talk_instruction::shield_reason_cap}。"
+"What would you change if {::dwarf_talk_instruction::shield_obstacle}? I would {::dwarf_talk_instruction::shield_check}. {::dwarf_talk_instruction::shield_reason_cap}." = "要是{::dwarf_talk_instruction::shield_obstacle}，你会怎么改？我会{::dwarf_talk_instruction::shield_check}。{::dwarf_talk_instruction::shield_reason_cap}。"
+"You could {::dwarf_talk_instruction::shield_check}. {::dwarf_talk_instruction::shield_reason_cap}." = "可以{::dwarf_talk_instruction::shield_check}。{::dwarf_talk_instruction::shield_reason_cap}。"
+"You could {::dwarf_talk_instruction::shield_check}; {::dwarf_talk_instruction::shield_short_reason}." = "可以{::dwarf_talk_instruction::shield_check}；{::dwarf_talk_instruction::shield_short_reason}。"
+"Next, you could {::dwarf_talk_instruction::shield_check}. {::dwarf_talk_instruction::shield_reason_cap}." = "接下来，可以{::dwarf_talk_instruction::shield_check}。{::dwarf_talk_instruction::shield_reason_cap}。"
+"What would you change if {::dwarf_talk_instruction::shield_obstacle}? You could {::dwarf_talk_instruction::shield_check}. {::dwarf_talk_instruction::shield_reason_cap}." = "要是{::dwarf_talk_instruction::shield_obstacle}，你会怎么改？可以{::dwarf_talk_instruction::shield_check}。{::dwarf_talk_instruction::shield_reason_cap}。"
+"If {::dwarf_talk_instruction::shield_obstacle}, {::dwarf_talk_instruction::shield_adjust}." = "要是{::dwarf_talk_instruction::shield_obstacle}，就{::dwarf_talk_instruction::shield_adjust}。"
+"If {::dwarf_talk_instruction::shield_obstacle}, I would {::dwarf_talk_instruction::shield_adjust}." = "要是{::dwarf_talk_instruction::shield_obstacle}，我会{::dwarf_talk_instruction::shield_adjust}。"
+"If {::dwarf_talk_instruction::shield_obstacle}, you could {::dwarf_talk_instruction::shield_adjust}." = "要是{::dwarf_talk_instruction::shield_obstacle}，可以{::dwarf_talk_instruction::shield_adjust}。"
+"If {::dwarf_talk_instruction::shield_obstacle}, {::dwarf_talk_instruction::shield_adjust}. {::dwarf_talk_instruction::shield_reason_cap}." = "要是{::dwarf_talk_instruction::shield_obstacle}，就{::dwarf_talk_instruction::shield_adjust}。{::dwarf_talk_instruction::shield_reason_cap}。"
+"{::dwarf_talk_instruction::shield_reason_cap}. With that in mind, {::dwarf_talk_instruction::shield_check}." = "{::dwarf_talk_instruction::shield_reason_cap}。所以不妨{::dwarf_talk_instruction::shield_check}。"
+"To check that, {::dwarf_talk_instruction::shield_check}." = "要检查这一点，可以{::dwarf_talk_instruction::shield_check}。"
+"For shield practice, consider {::dwarf_talk_instruction::shield_label}. I would {::dwarf_talk_instruction::shield_check}." = "练盾牌时，留意{::dwarf_talk_instruction::shield_label}。我会{::dwarf_talk_instruction::shield_check}。"
+"For shield practice, consider {::dwarf_talk_instruction::shield_label}. I would {::dwarf_talk_instruction::shield_check}. {::dwarf_talk_instruction::shield_reason_cap}." = "练盾牌时，留意{::dwarf_talk_instruction::shield_label}。我会{::dwarf_talk_instruction::shield_check}。{::dwarf_talk_instruction::shield_reason_cap}。"
+"For {::dwarf_talk_instruction::shield_label}, {::dwarf_talk_instruction::shield_reason}." = "关于{::dwarf_talk_instruction::shield_label}，{::dwarf_talk_instruction::shield_reason}。"
+"Another point is {::dwarf_talk_instruction::shield_label}. I would {::dwarf_talk_instruction::shield_check}." = "另一点是{::dwarf_talk_instruction::shield_label}。我会{::dwarf_talk_instruction::shield_check}。"
+"Another point is {::dwarf_talk_instruction::shield_label}. I would {::dwarf_talk_instruction::shield_check}. {::dwarf_talk_instruction::shield_reason_cap}." = "另一点是{::dwarf_talk_instruction::shield_label}。我会{::dwarf_talk_instruction::shield_check}。{::dwarf_talk_instruction::shield_reason_cap}。"
+
+[[rulesets]]
+name = "shield_check_cap"
+[rulesets.rules]
+"Raise the shield slowly and check the view" = "慢慢举起盾牌，看看还能不能看清前方"
+"Check where the shield finishes after a movement" = "做完一个动作，看看盾牌最后停在哪里"
