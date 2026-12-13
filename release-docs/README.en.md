@@ -131,4 +131,4 @@ Windows version pairs are DF 53.17 with DFHack 53.17-r1 and DF 53.16 with DFHack
 
 An empty journal may mean a paused game, no supported new encounter, incomplete evidence or an active resident filter. Enabling establishes a silent baseline rather than replaying all existing thoughts. `dwarf-talk status` and `dwarf-talk diagnose` expose collection, generation, queue and history errors. See [Known issues](KNOWN-ISSUES.md) and [Feedback](FEEDBACK.md).
 
-Created by **夜葵**, with contributions from **wan1694**. The original DwarfTalk code and translation extension are available under the [MIT License](COPYRIGHT.txt). [Source on GitHub](https://github.com/CN-Xuan/DwarfTalk)
+Created by **夜葵**, with contributions from **wan1694**. The original DwarfTalk code and translation extension are available under the [MIT License](COPYRIGHT.txt). [Source on GitHub](https://github.com/byayoi-org/DwarfTalk)

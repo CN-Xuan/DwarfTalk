@@ -1,6 +1,6 @@
 # DwarfTalk：要塞闲谈 · 中文对白 0.22.0 测试版
 
-独立、可选的 DFCN 数据扩展。作者夜葵，采用 [MIT 许可](COPYRIGHT.txt)。[GitHub](https://github.com/CN-Xuan/DwarfTalk)
+独立、可选的 DFCN 数据扩展。作者夜葵，采用 [MIT 许可](COPYRIGHT.txt)。[GitHub](https://github.com/byayoi-org/DwarfTalk)
 
 需要 DwarfTalk 英文主模组、DFHack 和支持 DFHack 正文扩展的 DFCN。订阅本包及两项“必需物品”，安装配套 DFHack 后重启游戏并开启 DFCN。已有世界可用。手动安装时将整个 dwarf-talk-dialogue-zh 目录放入游戏 mods 后重启。
 
