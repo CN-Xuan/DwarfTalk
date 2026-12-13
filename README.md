@@ -1,5 +1,9 @@
 # DwarfTalk: Fortress Chatter / 要塞闲谈
 
+由月之神社同人社区开发维护。 [社团官网](https://byayoi.org/)
+
+<img src="release-assets/preview.png" alt="DwarfTalk" width="600">
+
 DwarfTalk is a DFHack mod for Dwarf Fortress. It observes fortress encounters and generates dialogue from the residents and the things happening around them. The journal, optional speech bubbles and player conversations work offline. Players may also enable their own compatible AI provider.
 
 DwarfTalk 根据实际发生的交往生成对白，可在要塞日志里阅读、显示头顶气泡，或主动和居民交谈。在强制模式下，可用适用的工作名称让居民接手现有任务。
@@ -8,7 +12,13 @@ DwarfTalk 根据实际发生的交往生成对白，可在要塞日志里阅读�
 - [Chinese Dialogue / 独立中文对白](https://steamcommunity.com/sharedfiles/filedetails/?id=3831889266)
 - [User guide](release-docs/README.en.md) · [Changelog](release-docs/CHANGELOG.md)
 
-## 0.70.0-alpha.1
+## 0.71.0-alpha.1
+
+Optional AnvilWeave 1.2 events help identify residents who need a closer look. Each encounter is checked against the game before anyone speaks. Existing journals, text bubbles and offline play remain available.
+
+[0.71 安装和联测记录](docs/ANVILWEAVE-0.71.md) · [0.70 接口与两行订阅示例](docs/ANVILWEAVE-0.70.md)
+
+## Shared controls
 
 DwarfTalk works independently. With [AnvilWeave](https://github.com/byayoi-org/AnvilWeave) 1.1 or later, run `anvilweave ui features dwarf_talk` to manage four settings. New dialogue notifications contain no dialogue text, names or AI settings. On DFHack 53.17-r1 this release uses text bubbles to avoid a dynamic texture crash.
 
@@ -25,7 +35,7 @@ With Zig and PowerShell available, run these commands from the repository root.
 ```powershell
 & ./native/Build-HistoryBudget.ps1
 & ./tools/Build-DFCNTranslations.ps1
-& ./tools/Build-Release.ps1 -PreviewPath assets/dwarf-talk-launcher-v2.png
+& ./tools/Build-Release.ps1
 ```
 
 The package is created under `dist`. The optional DFCN data extension is under [extensions/dwarf-talk-dialogue-zh](extensions/dwarf-talk-dialogue-zh).

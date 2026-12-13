@@ -262,6 +262,8 @@ local function members(e,units,hfs)
 end
 function S.capture(options)
     local year,tick=df.global.cur_year,df.global.cur_year_tick
+    local scan=options and options.active_moods and options.event_scan
+    local speakers={}
     local snap={world=dfhack.getSavePath(),year=year,year_tick=tick,tick=year*YEAR_TICKS+tick,
         present={},emotions={},scenes={},resident_count=0,
         diagnostics={conversation_events=0,monologues=0,group_teaching=0,unsupported_talk=0,targeted_talk=0}}
@@ -405,6 +407,11 @@ function S.capture(options)
                                 activity_id=a.id,event_id=e.event_id}}
                     end
                 elseif kind==df.activity_event_type.Conversation then
+                    -- A short new conversation can precede the next shared
+                    -- poll. Always verify its own speakers against live data.
+                    if scan then
+                        for _,person in ipairs(e.participants) do speakers[person.unit_id]=true end
+                    end
                     snap.diagnostics.conversation_events=snap.diagnostics.conversation_events+1
                     if e.spec_flag.monologue and #e.participants==1 then
                         snap.diagnostics.monologues=snap.diagnostics.monologues+1
@@ -421,8 +428,9 @@ function S.capture(options)
         end
     end
     local direct,direct_conflicts={},{}
-    for _,u in pairs(units) do for _,action in ipairs(u.actions) do
-        if action.type==df.unit_action_type.Talk then
+    local talk_type=df.unit_action_type.Talk
+    local function inspect_action(u,action)
+        if action.type==talk_type then
             local t=action.data.talk
             local entry=by_event[t.activity_id] and by_event[t.activity_id][t.activity_event_idx]
             local choice=df.talk_choice_type[t.choice]
@@ -457,21 +465,37 @@ function S.capture(options)
                 end
             end
         end
-    end end
+    end
+    for id,u in pairs(units) do
+        if not scan or scan.full or not scan.covered[id] or scan.dirty[id] or speakers[id] then
+            for _,action in ipairs(u.actions) do inspect_action(u,action) end
+        else
+            scan.action_skips=scan.action_skips+1
+        end
+    end
     for key,s in pairs(direct) do if not direct_conflicts[key] then snap.scenes[#snap.scenes+1]=s end end
     for _,s in pairs(mutter_by_key) do snap.scenes[#snap.scenes+1]=s end
     -- Only social emotions are baselined and tracked. The ordinary mood list
     -- cannot trigger dialogue or muttering by itself.
-    local social_thought_cache={}
-    for id,u in pairs(units) do
-        local out={};local soul=u.status.current_soul;local p=soul and soul.personality
-        if p then for _,e in ipairs(p.emotions) do
+    -- The game can replace a mood in place between notifications. Always
+    -- check the whole vector. Reuse only indices from this very capture for
+    -- the later daily experience lookup, never an earlier negative result.
+    local news_adapter=scan and not scan.full and options.news and rules('news') or nil
+    local index_daily=news_adapter and news_adapter.is_daily_thought
+    local social_thought_cache,daily_thoughts,experience_indices={},{},{}
+    local function collect_moods(emotions,out,indices)
+        for index,e in ipairs(emotions) do
             local thought=e.thought
             local relevant=thought~=nil and social_thought_cache[thought]
             if relevant==nil then
-                relevant=mood_types[df.unit_thought_type[thought]] or false
-                if thought~=nil and thought==thought then social_thought_cache[thought]=relevant end
+                local token=df.unit_thought_type[thought]
+                relevant=mood_types[token] or false
+                if thought~=nil and thought==thought then
+                    social_thought_cache[thought]=relevant
+                    if index_daily and index_daily(token) then daily_thoughts[thought]=true end
+                end
             end
+            if indices and daily_thoughts[thought] then indices[#indices+1]=index end
             if relevant then
                 if options and options.active_moods then
                     local ey,et=e.year,e.year_tick
@@ -483,7 +507,19 @@ function S.capture(options)
                     end
                 elseif e.type>=0 then out[#out+1]=mood(e)end
             end
-        end end
+        end
+    end
+    for id,u in pairs(units) do
+        local out={};local soul=u.status.current_soul;local p=soul and soul.personality
+        if p then
+            local emotions=p.emotions
+            local indices
+            if index_daily and scan.covered[id] and #emotions>0 and #emotions<=news_adapter.MAX_NATIVE then
+                indices={}
+                experience_indices[id]=indices
+            end
+            collect_moods(emotions,out,indices)
+        end
         snap.emotions[id]=out
     end
     -- Ordinary relationship chats need not create a Conversation activity.
@@ -565,7 +601,7 @@ function S.capture(options)
         end
     end end
     local preference_cache={}
-    local news_cache,experience_cache,news_adapter={},{},nil
+    local news_cache,experience_cache={},{}
     local news_stats=options and options.news and {reads=0,entries=0,cache_hits=0,errors=0,resolutions=0} or nil
     local resolved_news_names={}
     local function news_name(kind,id)
@@ -599,7 +635,9 @@ function S.capture(options)
         if not news_stats then return end
         news_adapter=news_adapter or rules('news')
         if news_adapter.collect_experiences and experience_cache[p.id]==nil then
-            local ok,value=pcall(news_adapter.collect_experiences,units[p.id],df.unit_thought_type,df.emotion_type,year*YEAR_TICKS+tick,news_stats)
+            local indices=experience_indices[p.id]
+            local ok,value=pcall(news_adapter.collect_experiences,units[p.id],df.unit_thought_type,df.emotion_type,year*YEAR_TICKS+tick,news_stats,indices)
+            if indices and ok and value then scan.experience_skips=scan.experience_skips+1 end
             if not ok then news_stats.errors=news_stats.errors+1 end
             experience_cache[p.id]=ok and value or false
         end

@@ -1,6 +1,8 @@
 # DwarfTalk: Fortress Chatter
 
-**0.70.0-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1**
+由月之神社同人社区开发维护。 [社团官网 / Website](https://byayoi.org/)
+
+**0.71.0-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1**
 
 DwarfTalk observes supported real social encounters and solo utterances, then plans short English exchanges from owned preferences, current professions, recorded emotions, supported personality traits and needs. Shared language rules realize the plan entirely offline.
 
@@ -100,6 +102,10 @@ Live dialogue can appear above a visible speaker. On DFHack 53.17-r1, map bubble
 Closing the window keeps collection running. `dwarf-talk disable` stops it and disables automatic startup; opening it again enables collection. Preview cannot become live history or conversation memory. Unsupported current evidence can produce an empty preview.
 
 ## Optional AnvilWeave integration
+
+With AnvilWeave 1.2 and `SOCIAL_API == 1`, DwarfTalk uses speech, social membership, emotion and stress category changes to decide which residents to check again. It still verifies the original activity, participants and personal evidence before generating dialogue. It keeps its own delivery clock and journal. The game does not send dialogue text through these events.
+
+Run `dwarf-talk status` and check `anvilweave.social`. The value `active` means the shared feed is in use. `idle` means collection is off. `standalone` and `unavailable` use the regular scan. `action_skips` counts action lists skipped. `experience_skips` counts second passes over emotion lists avoided when looking up daily experiences. Every collection still checks current emotions, including replacements that keep the same list length. Full checks run on first collection, after 120 game ticks and for previews.
 
 DwarfTalk can run on its own. If AnvilWeave 1.1 with cooperation API 1 is installed, load a fortress and open `anvilweave ui features dwarf_talk`. A missing or older library leaves the normal collector, journal and settings available.
 

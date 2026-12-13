@@ -1,5 +1,11 @@
 # DwarfTalk: Fortress Chatter — Changelog
 
+## 0.71.0-alpha.1 — Shared social observations
+
+- Use optional AnvilWeave 1.2 events to avoid repeating work on unchanged citizens. Standalone play and AnvilWeave 1.1 controls remain available.
+- Expose local collection counters in `dwarf-talk status`. Existing journal notifications and the public status service keep their previous fields.
+- Keep text bubbles on DFHack 53.17-r1. Dialogue text, translations and journal formats are unchanged.
+
 ## 0.70.0-alpha.1 — Optional AnvilWeave integration
 
 - Added four controls to AnvilWeave 1.1, a read-only status service and one notification for each new automatic journal entry.

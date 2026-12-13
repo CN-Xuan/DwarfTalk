@@ -2,6 +2,10 @@
 -- Optional cooperation with AnvilWeave. The journal, collector and settings
 -- continue to belong to DwarfTalk even when the other mod is installed.
 local ID = 'dwarf_talk'
+local events = {'unit.talk.start','unit.talk.stop','unit.social.start','unit.social.change',
+    'unit.social.stop','unit.emotion.new','unit.stress.category'}
+local listener = 'collector'
+local refresh_ticks = 120
 local options = {
     {'auto_start', 'Start on fortress load', 'set_auto_start'},
     {'speech_bubbles', 'Show speech bubbles', 'set_speech_bubbles'},
@@ -45,7 +49,35 @@ end
 function new(host, version)
     local bridge, client, library = {}, nil, nil
     local reason = 'not_connected'
+    local stream,mode=nil,'standalone'
+    local function stop_events(next_mode)
+        local old=stream
+        stream,mode=nil,next_mode
+        if not old then return end
+        for _,event in ipairs(events) do pcall(old.client.off, old.client, event, listener) end
+    end
+    local function start_events(m)
+        local s={client=m,dirty={},events=0,scans=0,resyncs=0,action_skips=0,experience_skips=0}
+        stream=s
+        local function changed(e)
+            if stream~=s then return end
+            -- Only IDs survive the callback. No scene or line can be created
+            -- from an event alone, even when the speaker has a known target.
+            s.events=s.events+1
+            s.dirty[e.unit_id]=true
+            if e.target_id then s.dirty[e.target_id]=true end
+        end
+        for _,event in ipairs(events) do m:on(event,listener,changed) end
+        mode='active'
+    end
+    function bridge.sync()
+        if not client or library.SOCIAL_API~=1 then stop_events('standalone');return end
+        if not host.isEnabled() then stop_events('idle');return end
+        if stream then return end
+        if not pcall(start_events,client) then stop_events('unavailable') end
+    end
     local function detach()
+        stop_events('standalone')
         local m = client
         client = nil
         if not m then return end
@@ -75,6 +107,7 @@ function new(host, version)
             function(_, value) host.set_session_enabled(value) end)
         for _, spec in ipairs(options) do option(m, host, table.unpack(spec)) end
         m:provide('status', function() return summary(host, version) end)
+        bridge.sync()
         return 'connected'
     end
     function bridge.connect(in_fortress)
@@ -100,8 +133,42 @@ function new(host, version)
         end
         return client~=nil
     end
+    local function prepare(world,tick,force)
+        local s=stream
+        for _,event in ipairs(events) do
+            if not client:isListening(event,listener) then error('collector listener removed') end
+        end
+        local full=force or not s.last or s.world~=world or tick<s.last or tick-s.baseline>=refresh_ticks
+        local covered=s.covered
+        if full then
+            covered={}
+            for _,row in ipairs(client:unitsWithState()) do covered[row.id]=true end
+        end
+        local plan={full=full,covered=covered,dirty=s.dirty,action_skips=0,experience_skips=0}
+        s.dirty={}
+        function plan.commit()
+            if stream~=s then return end
+            s.covered,s.last,s.world=covered,tick,world
+            s.scans=s.scans+1
+            if full then s.baseline=tick;s.resyncs=s.resyncs+1 end
+            s.action_skips=s.action_skips+plan.action_skips
+            s.experience_skips=s.experience_skips+plan.experience_skips
+        end
+        return plan
+    end
+    function bridge.prepare(world,tick,force)
+        if not stream or not connected() then return end
+        local ok,plan=pcall(prepare,world,tick,force)
+        if ok then return plan end
+        -- Losing the optional feed must never stop the journal or its timer.
+        stop_events('unavailable')
+    end
     function bridge.status()
-        return {connected=connected(), state=reason}
+        local live=connected()
+        local s=stream
+        return {connected=live,state=reason,social=mode,events=s and s.events or 0,
+            scans=s and s.scans or 0,resyncs=s and s.resyncs or 0,
+            action_skips=s and s.action_skips or 0,experience_skips=s and s.experience_skips or 0}
     end
     function bridge.delivered(message)
         if not message.preview and connected() and not pcall(notify, client, message) then

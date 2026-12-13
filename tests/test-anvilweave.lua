@@ -20,7 +20,7 @@ end
 local registered
 local aw={VERSION='1.1.0',API=1,COOP_API=1}
 function aw.register(id,spec)
-    assert(id==m.id and spec.version=='0.70.0' and spec.optional.anvilweave=='^1.1.0')
+    assert(id==m.id and spec.version=='0.71.0' and spec.optional.anvilweave=='^1.1.0')
     registered=true
 end
 function aw.unregister(id) assert(id==m.id);registered=false end
@@ -57,7 +57,7 @@ for key,fn in pairs{auto_start='set_auto_start',speech_bubbles='set_speech_bubbl
         return mode~='save_error'
     end
 end
-local b=env.new(host,'0.70.0-alpha.1')
+local b=env.new(host,'0.71.0-alpha.1')
 local function connect(which, expected, loaded)
     mode=which
     b.connect(loaded~=false)

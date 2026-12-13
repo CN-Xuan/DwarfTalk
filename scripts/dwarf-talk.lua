@@ -1,7 +1,7 @@
 -- Offline dialogue and observed self-talk from real social/speech activity.
 --@ module = true
 --@ enable = true
-local VERSION='0.70.0-alpha.1'
+local VERSION='0.71.0-alpha.1'
 local UI_VERSION=30
 local compatibility=reqscript('internal/dwarf-talk/compatibility').compatibility
 local support=compatibility.check(dfhack)
@@ -468,9 +468,9 @@ local function selected_id()
     local u=dfhack.gui.getSelectedUnit(true)
     return u and u.id or nil
 end
-function read_snapshot()
+function read_snapshot(plan)
     if not ready() then qerror('Load a fortress first.') end
-    return social.capture{needs=config.generation_mode=='procedural' and procedural~=nil,news=config.generation_mode=='procedural' and procedural~=nil,active_moods=true,contact_candidates=true,everyday=true}
+    return social.capture{needs=config.generation_mode=='procedural' and procedural~=nil,news=config.generation_mode=='procedural' and procedural~=nil,active_moods=true,contact_candidates=true,everyday=true,event_scan=plan}
 end
 function scan_once(force)
     if not state.enabled or not ready() then return end
@@ -499,7 +499,9 @@ function scan_once(force)
         -- Wall time passing alone never makes a queued line eligible to appear.
         return
     end
-    local snap=read_snapshot()
+    local plan=_anvilweave and _anvilweave.prepare and _anvilweave.prepare(native_world,tick,force)
+    local snap=read_snapshot(plan)
+    if plan then plan.commit() end
     local reset=state.model.world and (state.model.world~=snap.world or snap.tick<state.model.last_tick)
     if reset then
         state.speech_turn=nil
@@ -554,10 +556,12 @@ end
 local function stop_timer()
     state.generation=state.generation+1
     if state.timer then dfhack.timeout_active(state.timer,nil);state.timer=nil end
+    if not state.enabled and _anvilweave and _anvilweave.sync then _anvilweave.sync() end
 end
 local function start_timer()
     stop_timer()
     if not state.enabled or not ready() then return end
+    if _anvilweave and _anvilweave.sync then _anvilweave.sync() end
     local generation=state.generation
     local function step()
         state.timer=nil
@@ -568,6 +572,7 @@ local function start_timer()
             dfhack.printerr('DwarfTalk collector stopped: '..state.error);return
         end
         save_history(false)
+        if not state.enabled then stop_timer();return end
         if state.enabled and generation==state.generation then state.timer=dfhack.timeout(30,'frames',step) end
     end
     step()

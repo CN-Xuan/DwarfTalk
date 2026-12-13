@@ -1,6 +1,6 @@
 # Known issues and limits
 
-**0.70.0-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1**
+**0.71.0-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1**
 
 ## Speech bubbles
 

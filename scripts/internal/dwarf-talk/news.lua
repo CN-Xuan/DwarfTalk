@@ -181,7 +181,8 @@ local function experience(e,now)
   (v.positive and positive[e.emotion] or v.negative and negative[e.emotion])
 end
 local function experience_id(e)return table.concat({e.token,e.emotion,e.year,e.year_tick,e.subthought,e.severity},':')end
-function W.collect_experiences(u,thoughts,emotions,now,stats)
+function W.is_daily_thought(token) return daily[token]~=nil end
+function W.collect_experiences(u,thoughts,emotions,now,stats,indices)
  local status=u and u.status;local soul=status and status.current_soul
  local p=soul and soul.personality
  if not u or not int(u.id,0) or not int(u.hist_figure_id,0) or not int(now,0,9007199254740991) or not p then return end
@@ -190,7 +191,12 @@ function W.collect_experiences(u,thoughts,emotions,now,stats)
  stats=stats or {};stats.experience_reads=(stats.experience_reads or 0)+1
  if #native>W.MAX_NATIVE then stats.experience_oversized=(stats.experience_oversized or 0)+1;return end
  local rows={};local tokens={}
- for i=0,#native-1 do local e=native[i];stats.experience_entries=(stats.experience_entries or 0)+1
+ -- Count every screened entry as before. In an indexed capture social.lua
+ -- has already checked each thought and kept the original vector positions.
+ if #native>0 then stats.experience_entries=(stats.experience_entries or 0)+#native end
+ for n=1,indices and #indices or #native do
+  local i=indices and indices[n] or n-1
+  local e=native[i]
   local thought=e.thought;local token=tokens[thought]
   if token==nil then
    token=thoughts[thought] or false
