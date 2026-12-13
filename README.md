@@ -2,7 +2,7 @@
 
 由月之神社同人社区开发维护。 [社团官网](https://byayoi.org/)
 
-<img src="release-assets/preview.png" alt="DwarfTalk" width="600">
+<img src="release-assets/cover-fortress-chatter-03.jpg" alt="DwarfTalk: Fortress Chatter · 要塞闲谈" width="600">
 
 DwarfTalk is a DFHack mod for Dwarf Fortress. It observes fortress encounters and generates dialogue from the residents and the things happening around them. The journal, optional speech bubbles and player conversations work offline. Players may also enable their own compatible AI provider.
 
