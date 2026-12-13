@@ -1,5 +1,14 @@
 # DwarfTalk: Fortress Chatter — Changelog
 
+## 0.70.0-alpha.1 — Optional AnvilWeave integration
+
+- Added four controls to AnvilWeave 1.1, a read-only status service and one notification for each new automatic journal entry.
+- On DFHack 53.17-r1, speech bubbles use the text panel to avoid a crash when releasing dynamic textures.
+- 在 DFHack 53.17-r1 上暂用文字气泡，规避释放动态贴图时的崩溃。
+- Kept the existing settings and history files. A session stop survives a status check or reconnect without changing the next load.
+- 可选接入 AnvilWeave 1.1，新增四个开关、只读状态查询和新对白通知。关闭本次采集后，查看状态或重连均不会重新启动采集。
+- 沿用 DwarfTalk 原有设置与日志，未安装前置也可正常使用。
+
 ## 0.69.0-alpha.1 — Chinese job requests and open source
 
 - Chinese priority requests use the DFCN job names and common verb and classifier forms. Exact DFCN reaction names can select the corresponding queued workshop job.

@@ -1,6 +1,6 @@
 # DwarfTalk: Fortress Chatter
 
-**0.65.0-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1**
+**0.70.0-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1**
 
 DwarfTalk observes supported real social encounters and solo utterances, then plans short English exchanges from owned preferences, current professions, recorded emotions, supported personality traits and needs. Shared language rules realize the plan entirely offline.
 
@@ -82,7 +82,7 @@ Install the matching DFHack version and this trial package, then load an existin
 
 The compact journal uses a narrow left column where possible. Move or resize it using the title and window edges. Ctrl+G switches its width. Opening or reading it does not create an encounter. Live collection and delivery pause with the game.
 
-Live dialogue can also appear in a small speech bubble when the speaker is visible on the map. In graphics mode, the light bubble has rounded corners and wraps to fit its text. Turn it off in DFHack's Overlays settings under DwarfTalk. Chinese Dialogue 0.15 and DFCN enable covered Chinese lines in the bubbles.
+Live dialogue can appear above a visible speaker. On DFHack 53.17-r1, map bubbles use a wrapped text panel to avoid a crash while releasing dynamic textures. Turn them off in DwarfTalk settings. Chinese display in this fallback needs further testing.
 
 | Control | Action |
 | --- | --- |
@@ -98,6 +98,21 @@ Live dialogue can also appear in a small speech bubble when the speaker is visib
 | Ctrl+G | Compact / expanded width |
 
 Closing the window keeps collection running. `dwarf-talk disable` stops it and disables automatic startup; opening it again enables collection. Preview cannot become live history or conversation memory. Unsupported current evidence can produce an empty preview.
+
+## Optional AnvilWeave integration
+
+DwarfTalk can run on its own. If AnvilWeave 1.1 with cooperation API 1 is installed, load a fortress and open `anvilweave ui features dwarf_talk`. A missing or older library leaves the normal collector, journal and settings available.
+
+| Feature | Effect |
+| --- | --- |
+| Collect conversations this session | Start or stop collection for the loaded fortress. Stopping saves the current history and clears pending messages. The startup preference stays unchanged. |
+| Start on fortress load | Set the preference for the next load. The current session continues unchanged. |
+| Show speech bubbles | Control the map bubbles. |
+| Show self-talk in journal | Change the journal filter for solo utterances. |
+
+The last three switches use the existing DwarfTalk settings file. `dwarf-talk status` and `dwarf-talk diagnose` report the connection under `anvilweave`. Use `dwarf-talk anvilweave` to reconnect after clearing the integration or resolving a conflict.
+
+Other mods may subscribe to `dwarf_talk` / `dialogue.delivered` for new automatic journal entries or query the read-only `status` service. Events contain numeric IDs, a serial number, a scene type, a date and a turn count. Previews, private player conversations and restored entries do not produce events. Neither interface shares text, names, paths or AI settings.
 
 ## Settings and history
 

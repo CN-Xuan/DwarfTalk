@@ -1,7 +1,7 @@
 -- Offline dialogue and observed self-talk from real social/speech activity.
 --@ module = true
 --@ enable = true
-local VERSION='0.69.0-alpha.1'
+local VERSION='0.70.0-alpha.1'
 local UI_VERSION=30
 local compatibility=reqscript('internal/dwarf-talk/compatibility').compatibility
 local support=compatibility.check(dfhack)
@@ -10,6 +10,7 @@ function compatibility_status() return compatibility.check(dfhack) end
 if not support.supported then
     -- Stop old closures before returning from an unsupported hot reload.
     -- Nothing below this branch may inspect game structures or start a timer.
+    if _anvilweave then _anvilweave.retire();_anvilweave=nil end
     if state then
         state.enabled=false;state.generation=(state.generation or 0)+1
         if state.timer and dfhack.timeout_active then dfhack.timeout_active(state.timer,nil) end
@@ -119,6 +120,10 @@ config.generation_mode='procedural'
 config.ai=type(config.ai)=='table' and config.ai or {}
 local function ai_module() return reqscript('internal/dwarf-talk/player-ai').player_ai end
 local function ready() return dfhack.isMapLoaded() and dfhack.world.isFortressMode() end
+local function cooperation_status()
+    if _anvilweave then return _anvilweave.status() end
+    return {connected=false,state='unavailable'}
+end
 local function game_paused() return df and df.global and df.global.pause_state or false end
 function ai_chinese()
     if config.ai.language=='zh' then return true end
@@ -529,6 +534,9 @@ function scan_once(force)
     state.max_scan_ms=math.max(state.max_scan_ms,state.last_scan_ms)
     state.last_scan_cpu_ms=(os.clock()-started_cpu)*1000
     state.max_scan_cpu_ms=math.max(state.max_scan_cpu_ms or 0,state.last_scan_cpu_ms)
+    -- Publish only committed live deliveries, after updating the journal,
+    -- unread counts and snapshot. Previews and restored history never enter here.
+    if emitted and _anvilweave then _anvilweave.delivered(emitted) end
 end
 function speech_bubble()
     if not config.speech_bubbles or not state.speech_turn or not state.enabled or game_paused() then return end
@@ -588,7 +596,7 @@ function set_mutters(visible)
         local body=view.subviews.messages
         body.offset=0;body.selected_key=nil;body.last_total=nil
     end
-    save_config()
+    return save_config()
 end
 local function notice(text)
     state.notice={text=text,until_ms=dfhack.getTickCount()+6000}
@@ -2002,19 +2010,28 @@ function enable(for_session)
     start_timer()
 end
 function isEnabled() return state.enabled end
-function disable()
-    if config.auto_start then set_auto_start(false) end
+local function stop_collecting()
     save_history(true)
     state.enabled=false;stop_timer();state.preview=nil;state.preview_snapshot=nil;state.speech_turn=nil
     cancel_fortress_ai()
     if state.model then state.model.queue={} end
     if view then view:dismiss() end
 end
+function set_session_enabled(value)
+    if type(value)~='boolean' then qerror('Session state must be true or false.') end
+    if value==state.enabled then return end
+    if value then enable(true) else stop_collecting() end
+end
+function disable()
+    if config.auto_start then set_auto_start(false) end
+    stop_collecting()
+end
 function status()
     local collector=core.diagnostic_snapshot(state.model)
     collector.samples=nil
     return {version=VERSION,mode='social_dialogue_and_observed_mutter',language='en',encoding='native_cp437',enabled=state.enabled,
         supported=true,compatibility=support,workshop=workshop_install(),auto_start=config.auto_start,
+        anvilweave=cooperation_status(),
         generation_mode=config.generation_mode,procedural_available=procedural~=nil,
         procedural_only=true,procedural_generated=state.procedural_generated or 0,procedural_skipped=state.procedural_skipped or 0,
         procedural_failures=state.procedural_failures or 0,procedural_error=state.procedural_error,
@@ -2043,6 +2060,7 @@ function status()
 end
 function diagnostic_report()
     return {version=VERSION,world=state.model.world,paused=game_paused(),
+        anvilweave=cooperation_status(),
         year=state.snapshot and state.snapshot.year,year_tick=state.snapshot and state.snapshot.year_tick,
         capture=core.copy(state.snapshot and state.snapshot.diagnostics or {}),
         collector=core.diagnostic_snapshot(state.model),
@@ -2067,6 +2085,8 @@ dfhack.onStateChange.dwarf_talk=function(code)
         state.speech_turn=nil
         delivery_time(dfhack.getTickCount(),false)
     elseif code==SC_MAP_UNLOADED or code==SC_WORLD_UNLOADED then
+        state.autostart_checked=nil
+        if _anvilweave then _anvilweave.unload() end
         if state.fortress_context and dfhack.getSavePath then
             local ok,path=pcall(dfhack.getSavePath)
             if ok then adopt_save_slot(path,core.tick(df.global.cur_year,df.global.cur_year_tick),true)end
@@ -2077,8 +2097,10 @@ dfhack.onStateChange.dwarf_talk=function(code)
         if clear_history_view then clear_history_view:dismiss() end
         stop_timer();clear_session();if view then view:dismiss() end
     elseif code==SC_MAP_LOADED then
+        state.autostart_checked=true
         if not clear_session()then stop_timer();return end
         if workshop_install() then state.enabled=config.auto_start end
+        if _anvilweave then _anvilweave.connect(ready()) end
         start_timer()
     end
 end
@@ -2097,9 +2119,24 @@ end
 if state.snapshot and ready() and state.snapshot.world==dfhack.getSavePath() then
     attach_history(state.snapshot.world,state.snapshot.tick)
 end
+-- Older standalone installs can lack the bridge as well as the library.
+-- Never schedule a second collector, even on reload or manual reconnect.
+if dfhack_flags.module or not _anvilweave then
+    if _anvilweave then _anvilweave.unload();_anvilweave=nil end
+    local found, bridge=pcall(reqscript,'internal/dwarf-talk/anvilweave')
+    if found and type(bridge)=='table' and type(bridge.new)=='function' then
+        _anvilweave=bridge.new(_ENV,VERSION)
+        _anvilweave.connect(ready())
+    end
+end
 -- Overlay/script discovery imports installed Workshop modules. An existing
 -- world needs no raws changes; late discovery also starts a silent baseline.
-if workshop_install() and config.auto_start and ready() and not state.enabled then enable() end
+-- A command also runs this file. Checking auto-start on every invocation
+-- would restart a collector stopped for this session by the player.
+if workshop_install() and ready() and not state.autostart_checked then
+    state.autostart_checked=true
+    if config.auto_start and not state.enabled then enable() end
+end
 if dfhack_flags.module then return end
 local args={...};local cmd=args[1] or 'show'
 if dfhack_flags.enable then cmd=dfhack_flags.enable_state and 'enable' or 'disable' end
@@ -2111,6 +2148,9 @@ elseif cmd=='hide' then if view then view:dismiss() end
 elseif cmd=='preview' then enable(true);preview_records();show_window()
 elseif cmd=='live' then enable(true);live_mode();show_window()
 elseif cmd=='status' then print(json.encode(status()))
+elseif cmd=='anvilweave' then
+    if _anvilweave then _anvilweave.connect(ready()) end
+    print(json.encode(cooperation_status()))
 elseif cmd=='recover' then print(json.encode(retry_history()))
 elseif cmd=='diagnose' then
     local report=diagnostic_report()
@@ -2121,4 +2161,4 @@ elseif cmd=='mutters' then
     if args[2]~='show' and args[2]~='hide' then qerror('Usage: dwarf-talk mutters show|hide') end
     set_mutters(args[2]=='show')
 elseif cmd=='audit' then export_audit(args[2] or dfhack.getConfigPath()..'/dwarf-talk-audit.json')
-else qerror('Usage: dwarf-talk [show|settings|hide|enable|disable|preview|live|status|recover|diagnose [path]|pace quiet|balanced|lively|generation procedural|mutters show|hide|audit [path]]') end
+else qerror('Usage: dwarf-talk [show|settings|hide|enable|disable|preview|live|status|anvilweave|recover|diagnose [path]|pace quiet|balanced|lively|generation procedural|mutters show|hide|audit [path]]') end

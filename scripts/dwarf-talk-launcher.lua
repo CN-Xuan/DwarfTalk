@@ -232,6 +232,13 @@ local function speaker_position(id)
     return x,y,y+1
 end
 
+-- On 53.17-r1, releasing a dynamic speech atlas during overlay rendering
+-- has crashed inside deleteHandle. Use the existing text panel throughout
+-- the session so there are no transient speech textures to retire.
+local function use_speech_atlas()
+    return dfhack.getDFHackVersion()~='53.17-r1'
+end
+
 local function speech_size(label,width)
     -- Two border columns plus the native WrappedLabel's three-column gutter.
     local lines=label:getWrappedText(width-5)
@@ -317,7 +324,7 @@ function SpeechBubble:render(dc)
     end
     local room_above,room_below=head-map_top,map_bottom-feet
     local space=math.max(room_above,room_below)
-    if dfhack.screen.inGraphicsMode() and dfhack.textures.createTileset and dfhack.textures.deleteHandle then
+    if use_speech_atlas() and dfhack.screen.inGraphicsMode() and dfhack.textures.createTileset and dfhack.textures.deleteHandle then
         if df.global.gps.top_in_use then return end
         local columns=math.min(46,dc.width-2)
         local chinese=turn.ai_zh and talk_module.ai_chinese()

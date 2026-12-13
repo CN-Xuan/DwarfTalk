@@ -8,6 +8,12 @@ DwarfTalk 根据实际发生的交往生成对白，可在要塞日志里阅读�
 - [Chinese Dialogue / 独立中文对白](https://steamcommunity.com/sharedfiles/filedetails/?id=3831889266)
 - [User guide](release-docs/README.en.md) · [Changelog](release-docs/CHANGELOG.md)
 
+## 0.70.0-alpha.1
+
+DwarfTalk works independently. With [AnvilWeave](https://github.com/byayoi-org/AnvilWeave) 1.1 or later, run `anvilweave ui features dwarf_talk` to manage four settings. New dialogue notifications contain no dialogue text, names or AI settings. On DFHack 53.17-r1 this release uses text bubbles to avoid a dynamic texture crash.
+
+支持可选接入 AnvilWeave。进入要塞后可在管理中心调整采集、读档自启、气泡和自言自语显示。DFHack 53.17-r1 暂用文字气泡规避贴图崩溃。[接入指南与 Lua 示例](docs/ANVILWEAVE-0.70.md)
+
 ## Requirements
 
 Windows with Dwarf Fortress 53.17 and DFHack 53.17-r1, or Dwarf Fortress 53.16 and DFHack 53.16-r3. For Chinese dialogue and command phrases, install DFCN and the optional Chinese Dialogue extension.

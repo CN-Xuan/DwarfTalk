@@ -1,6 +1,10 @@
 # Known issues and limits
 
-**0.52.0-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1 · Local candidate**
+**0.70.0-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1**
+
+## Speech bubbles
+
+DFHack 53.17-r1 uses a text panel for speech bubbles. The dynamic texture crash is still under investigation.
 
 ## Generation scope
 

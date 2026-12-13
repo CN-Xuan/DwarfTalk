@@ -88,6 +88,7 @@ if(Test-Path -LiteralPath $packagePath) {
 $payload=@(
     @{source='scripts/dwarf-talk.lua';target='scripts_modinstalled/dwarf-talk.lua'},
     @{source='scripts/dwarf-talk-launcher.lua';target='scripts_modinstalled/dwarf-talk-launcher.lua'},
+    @{source='scripts/internal/dwarf-talk/anvilweave.lua';target='scripts_modinstalled/internal/dwarf-talk/anvilweave.lua'},
     @{source='scripts/internal/dwarf-talk/bubble-translation.lua';target='scripts_modinstalled/internal/dwarf-talk/bubble-translation.lua'},
     @{source='scripts/internal/dwarf-talk/core.lua';target='scripts_modinstalled/internal/dwarf-talk/core.lua'},
     @{source='scripts/internal/dwarf-talk/social.lua';target='scripts_modinstalled/internal/dwarf-talk/social.lua'},

@@ -1,7 +1,7 @@
 {
   "id": "dwarf_talk",
-  "version": "0.69.0-alpha.1",
-  "numeric_version": 9078,
+  "version": "0.70.0-alpha.1",
+  "numeric_version": 9079,
   "author": "夜葵",
   "year": 2026,
   "name": "DwarfTalk: Fortress Chatter",
@@ -14,7 +14,7 @@
     "interface",
     "beta"
   ],
-  "steam_changelog": "Chinese priority commands now recognize more native job names and common spoken forms, including matching queued workshop reactions. DwarfTalk is now available under the MIT License.",
+  "steam_changelog": "DwarfTalk can now share events and expose controls through AnvilWeave 1.1. The library is optional and DwarfTalk still works on its own.",
   "copyright": "Copyright (c) 2026 夜葵 and contributors",
   "license": "MIT",
   "target": {
