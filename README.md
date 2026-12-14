@@ -12,6 +12,18 @@ DwarfTalk 根据实际发生的交往生成对白，可在要塞日志里阅读�
 - [Chinese Dialogue / 独立中文对白](https://steamcommunity.com/sharedfiles/filedetails/?id=3831889266)
 - [User guide](release-docs/README.en.md) · [Changelog](release-docs/CHANGELOG.md)
 
+## 0.79.0-alpha.1 · [Downloads / 下载](https://github.com/byayoi-org/DwarfTalk/releases/tag/v0.79.0-alpha.1)
+
+Residents can pick up a conversation from a previous meeting, talk about the room they share, or trade tips on cooking, poetry and dance. Install [AnvilWeave 1.12](https://github.com/byayoi-org/AnvilWeave/releases/tag/v1.12.0) to enable all the new offline topics and let busy speakers wait for other mods to finish their interactions. DwarfTalk can run on its own.
+
+居民可以聊起上回碰面的事、眼下所在的酒馆、自己的近况和擅长的手艺。选装 AnvilWeave 1.12 可启用这些话题与互动协调。正忙的居民会暂缓发言，其他人仍可继续交谈。按 Ctrl-O 查看选题依据。
+
+**Manual installation / 手动安装**  Back up your journal, extract the main ZIP into `mods/` and restart with DFHack. For Chinese dialogue, install DFCN and extract the separate Chinese Dialogue 0.28 ZIP into the same directory. Keep only one copy of each mod.
+
+中文用户请同步更新独立中文对白至 0.28，包含从 0.22 以来新增的 224 条译文。工坊用户请沿用上方两个订阅链接。升级前备份日志，下载完成后重启游戏。DFHack 53.17-r1 继续使用文字气泡。
+
+[互动协调](docs/ANVILWEAVE-0.79.md) · [队列](docs/ANVILWEAVE-0.78.md) · [手艺](docs/ANVILWEAVE-0.77.md) · [兴趣](docs/ANVILWEAVE-0.76.md) · [需求](docs/ANVILWEAVE-0.75.md) · [场所](docs/ANVILWEAVE-0.74.md) · [记忆](docs/ANVILWEAVE-0.73.md) · [关系](docs/ANVILWEAVE-0.72.md)
+
 ## 0.71.0-alpha.1
 
 Optional AnvilWeave 1.2 events help identify residents who need a closer look. Each encounter is checked against the game before anyone speaks. Existing journals, text bubbles and offline play remain available.

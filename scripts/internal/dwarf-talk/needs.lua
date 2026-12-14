@@ -48,14 +48,31 @@ local function entry(e)
  return plain(e) and catalog[e.token] and int(e.id,0) and int(e.index,0,N.MAX_NATIVE-1) and
   int(e.focus_level,-2147483648) and int(e.need_level,0,1000)
 end
-function N.collect(u,enums,now,stats)
+function N.collect(u,enums,now,stats,lookup)
  stats=stats or {};stats.reads=(stats.reads or 0)+1
- local soul=u and u.status and u.status.current_soul
- local list=soul and soul.personality and soul.personality.needs
- if not list or not enums or not int(now,0,9007199254740991) or not int(u.id,0) or not int(u.hist_figure_id,0) then return nil end
+ if not u or not enums or not int(now,0,9007199254740991) or not int(u.id,0) or not int(u.hist_figure_id,0) then return nil end
+ local list,offset=nil,0
+ if type(lookup)=='function' then
+  local ok,s=pcall(lookup,u.id)
+  if ok and plain(s) and s.unit_id==u.id and s.histfig_id==u.hist_figure_id and
+      plain(s.entries) and #s.entries<=N.MAX_NATIVE then
+   local valid=true
+   for i=1,#s.entries do
+    local e=s.entries[i]
+    if not plain(e) or e.index~=i-1 or not int(e.id,0) or enums[e.id]~=e.token or
+       not int(e.focus_level,-2147483648) or not int(e.need_level,0,1000) then valid=false;break end
+   end
+   if valid then list,offset=s.entries,1;stats.shared=(stats.shared or 0)+1 end
+  end
+ end
+ if not list then
+  local soul=u.status and u.status.current_soul
+  list=soul and soul.personality and soul.personality.needs
+ end
+ if not list then return nil end
  if #list>N.MAX_NATIVE then stats.oversized=(stats.oversized or 0)+1;return nil end
  local collected,counts={},{}
- for i=0,#list-1 do local n=list[i]
+ for i=0,#list-1 do local n=list[i+offset]
   stats.entries=(stats.entries or 0)+1
   local token=int(n.id,0) and enums[n.id] or nil
   if catalog[token] and enums[token]==n.id then

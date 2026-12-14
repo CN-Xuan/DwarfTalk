@@ -1,7 +1,7 @@
 {
   "id": "dwarf_talk",
-  "version": "0.71.0-alpha.1",
-  "numeric_version": 9080,
+  "version": "0.79.0-alpha.1",
+  "numeric_version": 9088,
   "author": "夜葵",
   "year": 2026,
   "name": "DwarfTalk: Fortress Chatter",
@@ -14,7 +14,7 @@
     "interface",
     "beta"
   ],
-  "steam_changelog": "DwarfTalk can use optional AnvilWeave social events to narrow repeated checks. Standalone play and text bubbles on DFHack 53.17-r1 remain available.",
+  "steam_changelog": "Optional AnvilWeave 1.12 integration coordinates nearby speakers across mods. Busy participants wait in the normal queue. Chinese Dialogue 0.28 remains compatible.",
   "copyright": "Copyright (c) 2026 夜葵 and contributors",
   "license": "MIT",
   "target": {

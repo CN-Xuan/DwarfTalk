@@ -1097,6 +1097,210 @@ function S.everyday_wants_space(person)
         voice and voice.style=='reserved'
 end
 
+-- These are proposals, not reports of past events, jobs or possessions.
+local bond_topics={
+    cook_tip={
+        {open="How do you tell when a thick stew is ready?",brief="Try a piece from the middle.",
+            reply="I press the biggest root against the side of the pot.",close="Ah, so the little pieces can fool you."},
+        {open="How do you get a whole pie out in one piece?",brief="Give it time to cool.",
+            reply="Let it rest until the filling stops bubbling.",close="Waiting may be the hardest part of cooking."},
+    },
+    cook_pair={
+        {open="Do you brown the onions before the mushrooms go in?",brief="I give the onions a head start.",
+            reply="I cook them apart. Otherwise the mushrooms give up too much water.",close="That would leave more room for the onions to brown."},
+        {open="When you bake a pie, how thick do you leave the crust?",brief="Thin on top, thick underneath.",
+            reply="Thick enough to carry a slice in one hand. You?",close="About the same. I like an edge I can dip in gravy."},
+    },
+    cook_gain={
+        {open="I'm getting better at cooking. I want to try a feast next.",brief="A feast sounds grand.",
+            reply="What would you serve first?",close="A little soup. I'd like them to save room for the pie."},
+        {open="I can feel my cooking improving. I'm itching to try a new filling.",brief="I'd happily taste it.",
+            reply="Sweet or savory this time?",close="Savory, with a little fruit to keep people guessing."},
+    },
+    verse_tip={
+        {open="When I write a verse I run out of breath. Where would you cut it?",brief="Try reading it aloud slowly.",
+            reply="Say it as if you were telling me a secret. Listen for the pause.",close="Then I'll put the line break where I lean closer."},
+        {open="How do you find a good last word for a poem?",brief="I start with the ending.",
+            reply="Which word would you like to hear echo in a big hall?",close="Home. I think I could end a poem on that."},
+    },
+    verse_pair={
+        {open="Would you repeat the first line at the end of a poem?",brief="Only for a short poem.",
+            reply="I might change a single word. People listen for it.",close="A door at the start and a window at the end, perhaps."},
+        {open="Do you count the beats of a verse on your fingers?",brief="Sometimes I tap my foot.",
+            reply="On my knuckles. What do you use?",close="My footsteps. Stairs play havoc with the meter."},
+    },
+    verse_gain={
+        {open="My verses are coming along. I think I'm ready for a longer poem.",brief="I'd like to hear the first few lines.",
+            reply="How long a poem are you thinking of?",close="Long enough for a journey down and a journey back."},
+        {open="I'm getting the hang of verse. Even the pauses feel right.",brief="Those silences take practice.",
+            reply="How long would you hold the very last pause?",close="Until someone leans forward to catch the next word."},
+    },
+    dance_tip={
+        {open="I lose the beat when I turn. What should I listen for?",brief="Keep an ear on the drum.",
+            reply="Hum the beat before the turn and keep humming through it.",close="I can try that even without a musician."},
+        {open="How do you keep your place in a circle dance?",brief="Watch the dancers beside you.",
+            reply="Keep the same space on each side. Let the circle move around you.",close="So I can stop staring at my feet."},
+    },
+    dance_pair={
+        {open="Do you take a long step or two short ones before a turn?",brief="Two little steps for me.",
+            reply="One long step. I like the sweep of it. You?",close="Two short ones. I like to save a beat for the landing."},
+        {open="Would you rather lead a line dance from the front or the middle?",brief="The front, if there's room.",
+            reply="The middle. I can feel both ends pulling. And you?",close="The front. I like choosing which way we turn."},
+    },
+    dance_gain={
+        {open="My dancing feels steadier. I'm ready to try a faster tune.",brief="A quick tune would suit you.",
+            reply="Would you start fast or build up to it?",close="A little faster each time the tune comes round."},
+        {open="I'm getting better at dancing. I want to add a turn to the last step.",brief="That could be quite a finish.",
+            reply="Which way would you turn?",close="Toward the musicians. I owe them a bow."},
+    },
+    poetry={
+        {open="I like a poem that saves a surprise for the last line. How about you?",brief="A good ending helps.",
+            reply="I'd sooner have a first line that stops me in my tracks.",close="Then let's find one that does both."},
+        {open="I like hearing a poem twice. Once for the sound, once for the words.",brief="That makes sense to me.",
+            reply="And if you want to hear it a third time?",close="Then I know it's one I want to learn by heart."},
+    },
+    music={
+        {open="I love a tune I can whistle. What makes a tune stick with you?",brief="A steady beat, usually.",
+            reply="One note where I expected a different one.",close="That's the bit I'd keep whistling until I got it right."},
+        {open="I like listening for the quietest part of a song.",brief="Easy to miss, that part.",
+            reply="Even when everyone else is joining in?",close="Especially then. It takes a good ear."},
+    },
+    dance={
+        {open="I like watching a dance from above. You can see the patterns.",brief="I can see why.",
+            reply="I'd rather be close enough to see the footwork.",close="We could swap places halfway through."},
+        {open="My favorite part of a dance is the turn. Everyone has to get it just right.",brief="The timing must be tricky.",
+            reply="What if someone turns the wrong way?",close="If the rest follow, they've got a new dance."},
+    },
+    fatigue={
+        {open="My eyes keep closing. I could sleep on a bench.",brief="I'll let you get some rest.",
+            reply="Wouldn't you rather have a bed?",close="A bed would be grand. The bench was my second choice."},
+        {open="I've lost the end of my sentence. I need some sleep.",brief="It can wait until you wake up.",
+            reply="Shall I remind you where you stopped?",close="Tomorrow. I've got just enough sense left to find my bed."},
+    },
+    thirst={
+        {open="My throat's dry. I could use a drink.",brief="Go wet your throat.",
+            reply="Would you like some company on the way?",close="Yes, if you'll do the talking until I get a drink."},
+        {open="I'm thirsty enough to hear a mug being filled two rooms away.",brief="Time to find a drink, then.",
+            reply="Could you tell what was going into it?",close="No, but I could hear when to stop pouring."},
+    },
+    hunger={
+        {open="My stomach's growling. I ought to get something to eat.",brief="Let's talk after you've eaten.",
+            reply="What would you pick if you had the choice?",close="Something hot, with enough left for a second helping."},
+        {open="I'm hungry. Even the heel of a loaf sounds good.",brief="Best get a bite, then.",
+            reply="The heel's the best bit. You get more crust.",close="Then you take one end and I'll take the other."},
+    },
+    entertainment={
+        {open="I miss having a good laugh. Know any short jokes?",brief="I'll think of one.",
+            reply="How short?",close="Short enough that I can remember it on the way home."},
+        {open="I'd like a little merriment. How about a guessing game?",brief="Perhaps a little later.",
+            reply="Do I get a hint?",close="Two hints, if you promise to make the next riddle."},
+    },
+    tavern={
+        {open="What makes a better tavern song, a fine tune or a loud chorus?",brief="A tune I can hum on the way home.",
+            reply="A chorus even I can manage. Can you carry a tune?",close="Only if everyone else carries it with me."},
+        {open="Where would you sit to hear a story in here?",brief="Close enough to hear the quiet bits.",
+            reply="Right by the teller. Where would you sit?",close="Across the room. I like watching the faces."},
+    },
+    temple={
+        {open="Do you prefer a quiet temple or one full of singing?",brief="A little quiet would be welcome.",
+            reply="Singing, then a long silence. How about you?",close="I like the moment the last note fades."},
+        {open="If you could carve one thing for a temple, what would it be?",brief="A simple bowl for offerings.",
+            reply="A pattern of stars. What would you carve?",close="A spring flowing out of the stone."},
+    },
+    guildhall={
+        {open="What would you ask a master to show you in a guildhall?",brief="How to spot a mistake early.",
+            reply="How to start again after a mistake. What about you?",close="How to tell when a piece is worth saving."},
+        {open="Where would you stand for a demonstration here?",brief="Somewhere I can see their hands.",
+            reply="Off to one side. You?",close="Right in front. I always have questions."},
+    },
+    dining={
+        {open="Long tables or little ones for a dining hall?",brief="Little ones. Less shouting.",
+            reply="A long table. How else do you meet anyone?",close="Ask someone to pass the bread. That usually works."},
+        {open="What smell would bring you running to the dining hall?",brief="Fresh bread, without a doubt.",
+            reply="Onions browning in a pan. Can you beat that?",close="Throw in a few mushrooms and I'm there."},
+    },
+    chat={
+        {open="Good to see you again. Got time for another chat?",brief="A few words, if we walk.",
+            reply="That depends. Who gets to pick the subject?",close="You do. Surprise me."},
+        {open="I enjoyed our last talk. Mind if I join you?",brief="Sure. Just for a bit.",
+            reply="Pull up a stool. What have you been up to?",close="Looking for a chance to sit down, mostly."},
+    },
+    support={
+        {open="I wanted to thank you for hearing me out last time.",brief="I'm glad you came to me.",
+            reply="Any time. Do you want to talk about it again?",close="Maybe later. How are you doing?"},
+        {open="You listened when I needed it. If you ever want a turn, I'm here.",brief="I'll keep that in mind. Thank you.",
+            reply="What if all I want is a little company?",close="I can do that too. We can sit quietly."},
+    },
+    friends={
+        {open="Fancy a game? I'll even let you go first.",brief="Only if we keep it short.",
+            reply="And give you time to think? Nice try.",close="All right, you caught me."},
+        {open="Which would you rather hear, a good story or a terrible joke?",brief="Save the story for supper.",
+            reply="How terrible are we talking?",close="You'll wish you'd picked the story."},
+    },
+    parent={
+        {open="Have you had a chance to sit down and eat?",brief="I'll make time. Don't worry.",
+            reply="Will you sit with me if I do?",close="Of course. Save me a spot."},
+        {open="How about a walk together when you're free?",brief="A little later, if that's all right.",
+            reply="Can I pick the way this time?",close="Go on then. I'll follow you."},
+    },
+    siblings={
+        {open="If there's one biscuit left, how do we split it?",brief="Right down the middle.",
+            reply="You break it. I pick my half.",close="I'd better find a ruler."},
+        {open="Race you to the dining hall?",brief="You go ahead. I'm walking.",
+            reply="Only if we start side by side.",close="There goes my head start."},
+    },
+    spouses={
+        {open="Shall we have supper together today?",brief="Yes. Somewhere quiet, please.",
+            reply="Can we leave work out of the conversation?",close="Gladly. Tell me what made you smile instead."},
+        {open="If we could fix up a room together, what would you put in it?",brief="Somewhere to sit together.",
+            reply="A little table. What would you put on it?",close="Two cups, close together."},
+    },
+    lovers={
+        {open="Could I steal a little of your evening?",brief="A little. Just the two of us.",
+            reply="What did you have in mind?",close="A quiet corner and your company."},
+        {open="If they play a slow tune, will you dance with me?",brief="One dance, then.",
+            reply="Even if I step on your toes?",close="I'll wear my thickest boots."},
+    },
+    enemies={
+        {open="Say what you need to say. Keep it short.",brief="Fine. I'll be brief.",
+            reply="You could let me finish for once.",close="Go on. I'm listening."},
+        {open="Let's keep out of each other's way.",brief="That suits me just fine.",
+            reply="And if we need the same bench?",close="Take turns. That's all."},
+    },
+}
+
+-- The direction is relative to the first speaker. Only a confirmed parent
+-- initiates the parent-child exchange. Mutual hostility overrides familiarity.
+function S.bond_route(people,r)
+    local function hostile(score,grudge) return grudge or score and score<=-75 or false end
+    local left,right=hostile(r.score,r.grudge),hostile(r.reverse_score,r.reverse_grudge)
+    local friends=not r.grudge and not r.reverse_grudge and (r.score or -101)>=50 and (r.reverse_score or -101)>=50
+    if r.friend~=friends or r.enemy~=(left and right) then return end
+    local kin=(r.mother and 1 or 0)+(r.father and 1 or 0)+(r.child and 1 or 0)+(r.sibling and 1 or 0)
+    if kin>1 or r.family~=(kin==1) or r.partner~=(r.lover or r.spouse) or r.family and r.partner then return end
+    if r.enemy then return 'enemies',1 end
+    if left or right or S.everyday_wants_space(people[1]) or S.everyday_wants_space(people[2]) then return end
+    -- Even acquaintances may meet again if their last chat was recorded.
+    if r.mother or r.father then return 'parent',2,true end
+    if r.child then return 'parent',1,true end
+    if r.sibling then return 'siblings',1,true end
+    if r.spouse then return 'spouses',1,true end
+    if r.lover then return 'lovers',1,true end
+    if r.friend then return 'friends',1,true end
+    return nil,nil,true
+end
+
+function S.bond_turns(people,owner,variant,route)
+    local topic=bond_topics[route][variant]
+    local peer=3-owner
+    local tone=tones[people[peer].emotion]
+    local brief=S.everyday_wants_space(people[peer]) or tone=='neutral'
+    local turns={{who=owner,act='bond_open',text=topic.open},
+        {who=peer,act='bond_reply',text=brief and topic.brief or topic.reply}}
+    if not brief then turns[3]={who=owner,act='bond_close',text=topic.close} end
+    return turns
+end
+
 -- An opening states the current assignment. The listener chooses what to
 -- do with that information, and only some responses need another turn.
 local everyday_activity_routes={

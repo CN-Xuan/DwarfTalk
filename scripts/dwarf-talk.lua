@@ -1,7 +1,7 @@
 -- Offline dialogue and observed self-talk from real social/speech activity.
 --@ module = true
 --@ enable = true
-local VERSION='0.71.0-alpha.1'
+local VERSION='0.79.0-alpha.1'
 local UI_VERSION=30
 local compatibility=reqscript('internal/dwarf-talk/compatibility').compatibility
 local support=compatibility.check(dfhack)
@@ -219,12 +219,31 @@ function set_generation(name)
     end
 end
 local writer={}
+local function once(lookup)
+    if not lookup then return end
+    local queried,row=false,nil
+    return function(a,b)
+        if not queried then queried=true;row=lookup(a,b) end
+        return row
+    end
+end
 local function generated(method,scene,options)
         local ok,result,reason
         if method=='generate_mutter' then ok,result,reason=pcall(procedural.generate_mutter,scene,state.model.world)
         else
             options=options or {};options.world=options.world or state.model.world
             options.now=options.now or core.tick(df.global.cur_year,df.global.cur_year_tick)
+            -- core.queue reuses this scene's options for up to two wording
+            -- retries. Cache a miss too, and release the row with the options.
+            if scene.kind=='chat' and _anvilweave and _anvilweave.relationship and
+                    not fortress_uses_api() and not options.relationship then
+                options.relationship=once(_anvilweave.relationship)
+                options.prior=once(_anvilweave.prior)
+                options.shared_room=once(_anvilweave.shared_room)
+                options.pair_needs=once(_anvilweave.pair_needs)
+                options.pair_interests=once(_anvilweave.pair_interests)
+                options.pair_skills=once(_anvilweave.pair_skills)
+            end
             ok,result,reason=pcall(procedural.generate,scene,options)
         end
         if ok and result then state.procedural_generated=(state.procedural_generated or 0)+1;return result end
@@ -431,6 +450,7 @@ local function clear_session()
     if not save_history(true) and not retain_failed_history()then
         state.recovery_blocked=true;state.enabled=false;return false
     end
+    if state.model then core.clear_queue(state.model,'session_reset') end
     state.model=core.new{pacing=config.pacing};state.snapshot=nil;state.preview=nil;state.preview_snapshot=nil;state.notice=nil;state.revision=state.revision+1
     state.unread={};state.store_key=nil;state.store_path=nil;state.store_tick=nil;state.history_dirty=false
     state.delivery_clock=nil
@@ -445,7 +465,7 @@ local function adopt_save_slot(world,tick,unloading)
     if tick<(state.model.last_tick or 0)then return false end
     -- Drain the original transaction before rebasing any borrowed state.
     if not save_history(true)then return false end
-    local migrated=identity.copy_slot(state.model,old,world,tick)
+    local migrated=identity.copy_slot(state.model,old,world,tick,core.discard_slot_entry)
     if not migrated then return false end
     if state.snapshot then state.snapshot.world=world end
     state.preview=nil;state.preview_snapshot=nil
@@ -470,7 +490,11 @@ local function selected_id()
 end
 function read_snapshot(plan)
     if not ready() then qerror('Load a fortress first.') end
-    return social.capture{needs=config.generation_mode=='procedural' and procedural~=nil,news=config.generation_mode=='procedural' and procedural~=nil,active_moods=true,contact_candidates=true,everyday=true,event_scan=plan}
+    return social.capture{needs=config.generation_mode=='procedural' and procedural~=nil,
+        shared_personality=_anvilweave and _anvilweave.personality,
+        shared_preferences=_anvilweave and _anvilweave.preferences,
+        shared_needs=_anvilweave and _anvilweave.needs,news=config.generation_mode=='procedural' and procedural~=nil,
+        active_moods=true,contact_candidates=true,everyday=true,event_scan=plan}
 end
 function scan_once(force)
     if not state.enabled or not ready() then return end
@@ -510,6 +534,7 @@ function scan_once(force)
         state.failed_history=nil;state.recovery_id=nil;state.preview=nil
     end
     check_world(snap.world)
+    core.set_dispatch(state.model,_anvilweave and _anvilweave.dispatch_policy and _anvilweave.dispatch_policy())
     core.step(state.model,snap,writer,active_time)
     attach_history(snap.world,snap.tick,reset)
     local emitted
@@ -786,7 +811,7 @@ local function clear_journal_history(key)
     if not ok then history_error(err);return false end
 
     cancel_fortress_ai()
-    state.model.history={};state.model.queue={}
+    state.model.history={};core.clear_queue(state.model,'journal_clear')
     for _,scene in pairs(state.model.scenes) do
         scene.buckets={}
         scene.lower=math.max(scene.lower,tick+1)
@@ -2017,9 +2042,10 @@ end
 function isEnabled() return state.enabled end
 local function stop_collecting()
     save_history(true)
+    -- stop_timer detaches the adapter as soon as the session is disabled.
+    if state.model then core.clear_queue(state.model,'disabled') end
     state.enabled=false;stop_timer();state.preview=nil;state.preview_snapshot=nil;state.speech_turn=nil
     cancel_fortress_ai()
-    if state.model then state.model.queue={} end
     if view then view:dismiss() end
 end
 function set_session_enabled(value)

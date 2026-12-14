@@ -43,7 +43,27 @@ local function remembered(e)
     return flags.remembered_shortterm or flags.remembered_longterm or flags.remembered_reflected_on
 end
 local personality_tokens={'GREGARIOUSNESS','CURIOUS','POLITENESS','ANGER_PROPENSITY','ASSERTIVENESS','THOUGHTLESSNESS','CHEER_PROPENSITY'}
-function S.personality(u)
+local function shared_voice(u,lookup)
+    local ok,s=pcall(lookup,u.id,personality_tokens)
+    if not ok or type(s)~='table' or s.unit_id~=u.id or s.histfig_id~=u.hist_figure_id or
+        type(s.base)~='table' or type(s.modifiers)~='table' or type(s.traits)~='table' then return end
+    local out={source='unit_personality.traits',traits={},base={},modifiers={}}
+    for _,token in ipairs(personality_tokens) do
+        local v,base,change=s.traits[token],s.base[token],s.modifiers[token]
+        if type(base)~='number' or type(change)~='number' then return end
+        local value=base+change
+        if value>=0 and value<=100 and value%1==0 then
+            if v~=value then return end
+            out.traits[token],out.base[token],out.modifiers[token]=v,base,change
+        elseif v~=nil then return end
+    end
+    if next(out.traits) then return out end
+end
+function S.personality(u,lookup)
+    if u and type(lookup)=='function' then
+        local shared=shared_voice(u,lookup)
+        if shared then return shared end
+    end
     local status=u and u.status;local soul=status and status.current_soul
     local p=soul and soul.personality
     local traits=p and p.traits
@@ -90,11 +110,11 @@ function S.occupation(u)
     return {source='unit.profession',profession=profession,profession2=profession2,
         profession_id=profession and first or nil,profession2_id=profession2 and second or nil}
 end
-local function participant(u,role)
+local function participant(u,role,lookup)
     return {id=u.id,name=S.name(u),role=role,histfig_id=u.hist_figure_id,
-        personality=S.personality(u),occupation=S.occupation(u)}
+        personality=S.personality(u,lookup),occupation=S.occupation(u)}
 end
-function S.preferences(u,context)
+function S.preferences(u,context,lookup)
     local status=u and u.status;local soul=status and status.current_soul
     if not soul or soul.preferences==nil then return nil end
     local adapter=context and context.preference_adapter
@@ -102,7 +122,7 @@ function S.preferences(u,context)
         adapter=rules('preferences')
         if context then context.preference_adapter=adapter end
     end
-    return adapter.collect(u,nil,context)
+    return adapter.collect(u,nil,context,lookup)
 end
 local function current_activity(u,job_tokens)
     local job=u.job and u.job.current_job
@@ -272,7 +292,7 @@ function S.capture(options)
     local participant_cache={}
     local function captured_participant(u,role)
         local base=participant_cache[u.id]
-        if not base then base=participant(u);participant_cache[u.id]=base end
+        if not base then base=participant(u,nil,options and options.shared_personality);participant_cache[u.id]=base end
         local out=detached(base);out.role=role
         return out
     end
@@ -627,7 +647,7 @@ function S.capture(options)
         if not need_stats then return end
         need_adapter=need_adapter or rules('needs')
         if need_cache[p.id]==nil then
-            need_cache[p.id]=need_adapter.collect(units[p.id],df.need_type,year*YEAR_TICKS+tick,need_stats) or false
+            need_cache[p.id]=need_adapter.collect(units[p.id],df.need_type,year*YEAR_TICKS+tick,need_stats,options.shared_needs) or false
         else need_stats.cache_hits=need_stats.cache_hits+1 end
         if need_cache[p.id] then p.needs=detached(need_cache[p.id]) end
     end
@@ -657,7 +677,7 @@ function S.capture(options)
                     p.current_activity=jobs[p.id] or nil
                 end
                 if preference_cache[p.id]==nil then
-                    preference_cache[p.id]=S.preferences(units[p.id],preference_context) or false
+                    preference_cache[p.id]=S.preferences(units[p.id],preference_context,options and options.shared_preferences) or false
                 end
                 local collected=preference_cache[p.id]
                 if collected then
@@ -690,18 +710,10 @@ function S.capture(options)
     if need_stats then
         -- Reuse this capture's cache. For a group class, sample its instructor
         -- only; learners are source membership, never invented speakers.
-        local function detached(v)
-            if type(v)~='table'then return v end
-            local out={};for k,x in pairs(v)do out[k]=detached(x)end;return out
-        end
         for _,scene in ipairs(snap.scenes)do if scene.kind=='teaching' or scene.kind=='lecture'then
             local lesson_adapter=instruction_rules()
             if lesson_adapter.supported(scene.skill_token)then for _,p in ipairs(scene.participants)do
-                need_adapter=need_adapter or rules('needs')
-                if need_cache[p.id]==nil then
-                    need_cache[p.id]=need_adapter.collect(units[p.id],df.need_type,year*YEAR_TICKS+tick,need_stats) or false
-                else need_stats.cache_hits=need_stats.cache_hits+1 end
-                if need_cache[p.id]then p.needs=detached(need_cache[p.id])end
+                capture_needs(p)
             end end
         end end
         snap.diagnostics.needs=need_stats

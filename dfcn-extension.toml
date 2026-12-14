@@ -1,6 +1,6 @@
 schema = 1
 id = "dwarf-talk-zh-hans"
-version = 9080
+version = 9088
 language = "zh-Hans"
 name = "DwarfTalk: Fortress Chatter 中文显示"
 translations = "dfcn/translations.tsv"

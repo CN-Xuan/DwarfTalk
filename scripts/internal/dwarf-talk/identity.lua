@@ -16,15 +16,16 @@ local function rebase(m,from,to,now)
  for _,f in ipairs(m.procedural.facts or {})do if f.sampled_tick and f.sampled_tick>now then return nil end end
  local out=copy(m);out.procedural.world=to;return out
 end
-function I.copy_slot(model,from,to,now)
+function I.copy_slot(model,from,to,now,on_drop)
  if type(model)~='table' or model.world~=from or not path(from) or not path(to) or from==to or
   type(now)~='number' or now~=now or now<(model.last_tick or 0)then return nil,'incompatible_slot_transition'end
- local history,queue={},{}
+ local history,queue,dropped={},{},{}
  for _,m in ipairs(model.history or {})do local r=rebase(m,from,to,now);if r then history[#history+1]=r end end
  for _,p in ipairs(model.queue or {})do local r=rebase(p.message,from,to,now);if r then
   local next=copy(p);next.message=r;queue[#queue+1]=next
- end end
+ elseif on_drop then dropped[#dropped+1]=p end end
  model.history=history;model.queue=queue;model.world=to
+ for _,p in ipairs(dropped)do on_drop(model,p)end
  return {from=from,to=to,history=#history,queue=#queue}
 end
 return I

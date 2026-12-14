@@ -52,6 +52,43 @@ end
 local function diagnostic(model,reason,detail)
     if Q then Q.record(C.init_diagnostics(model),reason,detail) end
 end
+-- Keep the optional live adapter out of journal records and copied models.
+local policies=setmetatable({},{__mode='k'})
+function C.set_dispatch(model,policy) policies[model]=policy end
+local function queue_topic(p)
+    local m=p.message or {}
+    local plan=m.procedural and m.procedural.everyday
+    local kind=m.template_id or ''
+    if kind=='procedural-everyday-practice' then return 'practice.'..(plan and plan.route or 'other'),3 end
+    if kind=='procedural-everyday-interest' then return 'interest.'..(plan and plan.route or 'other'),2 end
+    if kind=='procedural-everyday-condition' then return 'condition.'..(plan and plan.route or 'other'),2 end
+    if Q and Q.is_report and Q.is_report(m) then return 'report',1 end
+    return p.scene.kind,1
+end
+local function report(model,p,wall,outcome,reason)
+    local policy=policies[model]
+    if not policy or not policy.record then return end
+    local topic,priority=queue_topic(p)
+    local people=p.scene.participants or {}
+    local key='q'..(p.dispatch_id or 0)
+    for i=1,math.min(2,#people) do key=key..'.'..tostring(people[i].id) end
+    local age=math.floor(math.max(0,(wall or model.diagnostic_wall or 0)-(p.wall or 0)))
+    local depth=0
+    for _,v in ipairs(model.queue) do
+        if (v~=p or outcome=='queued') and queue_topic(v)==topic then depth=depth+1 end
+    end
+    -- No text, save path, names or game objects leave the owner.
+    pcall(policy.record,topic,outcome,{age_ms=age,key=key,priority=priority,pending=depth,
+        reason=reason,blocked=p.last_blocked})
+end
+function C.clear_queue(model,why)
+    local queue=model.queue
+    model.queue={}
+    for _,p in ipairs(queue) do report(model,p,nil,'cancelled',why) end
+end
+function C.discard_slot_entry(model,p)
+    report(model,p,nil,'dropped','save_slot')
+end
 C.profiles={
     quiet={mutter_interval=90000,mutter_cooldown=300000,repeat_window=600000,context_window=900000,max_mutters=2},
     balanced={mutter_interval=45000,mutter_cooldown=180000,repeat_window=300000,context_window=600000,max_mutters=4},
@@ -87,6 +124,7 @@ function C.apply_profile(model,name,wall)
     for i=#model.queue,1,-1 do if model.queue[i].scene.kind=='mutter' then
         kept=kept+1
         if kept>profile.max_mutters then
+            report(model,model.queue[i],wall,'dropped','profile_limit')
             table.remove(model.queue,i);model.stats.suppressed=model.stats.suppressed+1
             model.stats.mutter_budget_suppressed=model.stats.mutter_budget_suppressed+1
             diagnostic(model,'mutter_budget',{phase='profile_change'})
@@ -356,10 +394,14 @@ local function prune_queue(model,wall,present,check_repeats)
             if not present[p.id] then reason='participant_left';break end
         end end
         if reason then
+            if reason=='participant_left' then report(model,pending,wall,'dropped',reason)
+            elseif wall-pending.wall>60000 then report(model,pending,wall,'expired','deadline')
+            else report(model,pending,wall,'dropped','lesson_ended') end
             table.remove(model.queue,i);model.stats.suppressed=model.stats.suppressed+1
             if Q and Q.report_event then Q.report_event(model.diagnostics,pending.message,'dropped_'..reason)end
             diagnostic(model,reason,{scene_key=pending.scene.key,kind=pending.scene.kind,age_ms=wall-pending.wall})
         elseif check_repeats and pending.scene.kind=='mutter' and duplicate_mutter(model,pending.message,wall) then
+            report(model,pending,wall,'dropped','repeat_suppressed')
             table.remove(model.queue,i);suppress(model,'repeat_suppressed')
         end
     end
@@ -379,13 +421,20 @@ local function unit_delay(model,pending)
     if pending.scene.kind=='lecture'then return model.pacing=='quiet' and 45000 or 20000 end
     return pending.scene.kind=='mutter' and model.mutter_cooldown or model.unit_cooldown
 end
+local function interaction_busy(model,pending)
+    local policy=policies[model]
+    if not policy or not policy.busy then return false end
+    local ok,busy=pcall(policy.busy,pending.scene.participants)
+    return ok and busy==true
+end
 local function personally_ready(model,pending,wall)
     if wall-(model.pair_cooldown[pending.pair] or -math.huge)<pair_delay(model,pending) then return false end
     local delay=unit_delay(model,pending)
     for _,p in ipairs(pending.scene.participants)do
         if wall-(model.cooldown[p.id] or -math.huge)<delay then return false end
     end
-    return pending.scene.kind~='mutter' or wall-model.last_mutter>=model.mutter_interval
+    return (pending.scene.kind~='mutter' or wall-model.last_mutter>=model.mutter_interval)
+        and not interaction_busy(model,pending)
 end
 function C.delivery_interval(model,wall)
     local base=model.global_cooldown
@@ -410,6 +459,9 @@ local function pending_reasons(model,pending,wall,interval)
         if wall-(model.cooldown[p.id] or -math.huge)<delay then reasons[#reasons+1]='cooldown_unit';break end
     end
     if pending.scene.kind=='mutter' and wall-model.last_mutter<model.mutter_interval then reasons[#reasons+1]='cooldown_mutter' end
+    if (#reasons==0 or #reasons==1 and reasons[1]=='cooldown_global') and interaction_busy(model,pending) then
+        reasons[#reasons+1]='interaction_busy'
+    end
     return reasons
 end
 local function waited_mutter(model,pending,wall)
@@ -488,6 +540,36 @@ local function duplicate_dialogue(model,message,key,wall)
     end
     return false
 end
+-- One contested admission per priority class. Do not displace old chat,
+-- continuations, reports, teaching, comfort or a reserved solo opportunity.
+local function admission(model,scene,message,wall,evict)
+    local policy=policies[model]
+    if not policy or not policy.pick or model.pacing=='quiet' or #model.queue<2 then return evict end
+    local incoming={scene=scene,message=message,pair=pair_key(scene)}
+    local _,rank=queue_topic(incoming)
+    if evict then
+        local _,victim=queue_topic(model.queue[evict])
+        if victim<2 then return evict end
+    elseif rank<2 or scene.kind~='chat' or not personally_ready(model,incoming,wall) then return end
+    local candidate
+    for i=#model.queue,1,-1 do
+        local p=model.queue[i]
+        local topic,other=queue_topic(p)
+        if not evict and rank==other then return end
+        if not candidate and topic=='chat' and not continued(p) and
+            wall-p.wall<2*model.global_cooldown then candidate=i end
+    end
+    if evict then return candidate or evict end
+    if not candidate then return end
+    local bids={{priority=1,age=math.floor(wall-model.queue[candidate].wall),ttl=60000},
+        {priority=rank,age=0,ttl=60000}}
+    local turn=(model.admission_turn or 0)+1
+    local ok,i=pcall(policy.pick,bids,turn,0)
+    if ok and (i==1 or i==2) then
+        model.admission_turn=turn
+        if i==2 then return candidate,'priority_admission' end
+    end
+end
 local function queue(model,scene,dialogue,wall)
     if scene.kind=='teaching' and model.teaching_active and not model.teaching_active[teaching_key(scene)]then
         model.stats.suppressed=model.stats.suppressed+1
@@ -549,6 +631,7 @@ local function queue(model,scene,dialogue,wall)
     if report_opportunity and Q and Q.report_selection then Q.report_selection(model.diagnostics,options and options.report_selection,message)end
     if Q and Q.observe_generated then Q.observe_generated(model.diagnostics,options,message)end
     if duplicate then
+        report(model,{scene=scene,message=message,wall=wall},wall,'duplicate','repeat_suppressed')
         suppress(model,'repeat_suppressed',{scene_key=scene.key,kind=scene.kind})
         return
     end
@@ -583,6 +666,7 @@ local function queue(model,scene,dialogue,wall)
     end
     for i=#replace,1,-1 do
         local removed=table.remove(model.queue,replace[i]);model.stats.suppressed=model.stats.suppressed+1
+        report(model,removed,wall,'dropped','participant_replaced')
         diagnostic(model,'pending_participant',{scene_key=removed.scene.key,kind=removed.scene.kind,replaced_by=scene.key})
     end
     if #model.queue>=model.max_queue then
@@ -623,14 +707,18 @@ local function queue(model,scene,dialogue,wall)
                 if model.queue[i].scene.kind~='mutter' then evict=i;break end
             end
         end
+        local reason
+        evict,reason=admission(model,scene,message,wall,evict)
         if evict then
             local removed=table.remove(model.queue,evict);model.stats.suppressed=model.stats.suppressed+1
+            report(model,removed,wall,'dropped',reason or 'evicted_full')
             if Q and Q.report_event then Q.report_event(model.diagnostics,removed.message,'dropped_full_queue')end
             diagnostic(model,'full_queue',{scene_key=removed.scene.key,kind=removed.scene.kind,replaced_by=scene.key})
         end
     end
     if #model.queue>=model.max_queue then
         model.stats.suppressed=model.stats.suppressed+1
+        report(model,{scene=scene,message=message,wall=wall},wall,'rejected','queue_full')
         if Q and Q.report_event then Q.report_event(model.diagnostics,message,'rejected_full_queue')end
         diagnostic(model,'full_queue',{scene_key=scene.key,kind=scene.kind});return
     end
@@ -645,7 +733,10 @@ local function queue(model,scene,dialogue,wall)
             end
         end
     end
-    table.insert(model.queue,index,{scene=C.copy(scene),message=message,wall=wall,pair=pair_key(scene)})
+    model.dispatch_id=(model.dispatch_id or 0)+1
+    local entry={scene=C.copy(scene),message=message,wall=wall,pair=pair_key(scene),dispatch_id=model.dispatch_id}
+    table.insert(model.queue,index,entry)
+    report(model,entry,wall,'queued','admitted')
     model.stats.queued=model.stats.queued+1
     if Q and Q.report_event then Q.report_event(model.diagnostics,message,'queued')end
     diagnostic(model,'queued',{scene_key=scene.key,kind=scene.kind})
@@ -735,6 +826,7 @@ function C.step(model,snapshot,dialogue,wall)
     wall=wall or 0
     local advanced=model.world~=snapshot.world or model.last_tick~=snapshot.tick
     if model.world and (model.world~=snapshot.world or snapshot.tick<model.last_tick) then
+        C.clear_queue(model,'timeline_reset')
         local fresh=C.new(model)
         for k in pairs(model) do model[k]=nil end
         for k,v in pairs(fresh) do model[k]=v end
@@ -853,6 +945,62 @@ function C.step(model,snapshot,dialogue,wall)
     for id in pairs(model.units) do if snapshot.present and not snapshot.present[id] then model.units[id]=nil;model.cooldown[id]=nil end end
     model.initialized=true;model.stats.scenes=pair_count+mutters+lectures;model.stats.pairs=pair_count;model.stats.mutters=mutters;model.stats.lectures=lectures
 end
+local function personal_topic(m)
+    return m and (m.template_id=='procedural-everyday-interest' or m.template_id=='procedural-everyday-condition'
+        or m.template_id=='procedural-everyday-practice')
+end
+local function recently_personal(history)
+    for i=#history,math.max(1,#history-2),-1 do
+        if personal_topic(history[i]) then return true end
+    end
+    return false
+end
+local function recently_practiced(history)
+    for i=#history,math.max(1,#history-2),-1 do
+        if history[i].template_id=='procedural-everyday-practice' then return true end
+    end
+    return false
+end
+-- The shared arbiter only sees numeric bids for *one* ordinary slot. Retain
+-- the local result if the library is absent, stale or rejects a request.
+local function arbitrate(model,wall,interval,base,fallback)
+    local policy=policies[model]
+    if not policy or not policy.pick or model.pacing=='quiet' or not base then return fallback end
+    local front=model.queue[base]
+    if front.scene.kind~='chat' or continued(front) or Q and Q.is_report and Q.is_report(front.message) then
+        return fallback
+    end
+    local rows,indices={},{}
+    local function add(i,priority)
+        local age=math.floor(wall-model.queue[i].wall)
+        rows[#rows+1]={age=age,ttl=60000,priority=priority}
+        indices[#indices+1]=i
+    end
+    local _,priority=queue_topic(front)
+    add(base,priority)
+    local ahead=1
+    for i=base+1,#model.queue do
+        local p=model.queue[i]
+        if #p.block_reasons==0 then
+            local age=wall-p.wall
+            if personal_topic(p.message) and age>=2*model.global_cooldown then
+                local _,rank=queue_topic(p)
+                -- Two intervening reserved turns can otherwise push rare skill
+                -- conversations past their minute. Keep promotions per family
+                -- bounded even if many different pairs qualify at once.
+                local risk=age+(ahead+(rank==3 and 2 or 0))*interval>60000
+                if risk and ((rank==3 and not recently_practiced(model.history)) or
+                    (rank==2 and not recently_personal(model.history))) then add(i,rank) end
+            end
+            ahead=ahead+1
+        end
+    end
+    if #rows<2 then return fallback end
+    local turn=(model.dispatch_turn or 0)+1
+    local ok,i,why=pcall(policy.pick,rows,turn,interval)
+    if ok and indices[i] then return indices[i],why,turn end
+    return fallback
+end
 function C.flush(model,wall,present,prepare_message)
     wall=wall or 0
     C.init_diagnostics(model)
@@ -866,9 +1014,11 @@ function C.flush(model,wall,present,prepare_message)
     -- Block reasons belong to each bounded pending item, rather than a log of
     -- frames. Each reason is counted once even when delivery is checked often.
     local interval=C.delivery_interval(model,wall)
+    local ahead,at_risk=0,nil
     local first_ready,waiting_mutter,continuation,classroom_first,ordinary_ready,waiting_report,ordinary_nonreport
     for i,pending in ipairs(model.queue) do
         local reasons=pending_reasons(model,pending,wall,interval)
+        if #reasons>0 then pending.last_blocked=reasons[#reasons] end
         pending.block_reason=reasons[1];pending.block_reasons=reasons
         pending.blocked_once=pending.blocked_once or {}
         for _,reason in ipairs(reasons) do if not pending.blocked_once[reason] then
@@ -877,6 +1027,13 @@ function C.flush(model,wall,present,prepare_message)
             diagnostic(model,reason,{scene_key=pending.scene.key,kind=pending.scene.kind})
         end end
         if #reasons==0 then
+            -- Only change the FIFO tie-breaker. Estimate expiry using slots
+            -- already ready ahead of this one. Never create a new slot.
+            if not at_risk and model.pacing~='quiet' and ahead>0 and personal_topic(pending.message)
+                and not personal_topic(model.queue[first_ready].message)
+                and wall-pending.wall>=2*model.global_cooldown and wall-pending.wall+ahead*interval>60000
+                and not recently_personal(model.history) then at_risk=i end
+            ahead=ahead+1
             first_ready=first_ready or i
             if not continuation and continued(pending) then continuation=i end
             if not waiting_mutter and waited_mutter(model,pending,wall) then waiting_mutter=i end
@@ -908,15 +1065,26 @@ function C.flush(model,wall,present,prepare_message)
     -- After a report, yield to another ready ordinary exchange if one exists.
     local after_report=last and Q and Q.is_report and Q.is_report(last) and ordinary_nonreport
     local after_classroom=last and last.kind=='lecture' and ordinary_ready
-    local index=waiting_mutter or after_report or (after_classroom and (waiting_report or ordinary_ready)) or classroom_first or
-        waiting_report or ((not aged or urgent and not previous_continuation) and continuation) or first_ready
+    local index,choice,turn
+    local ordinary
+    if waiting_mutter then index=waiting_mutter
+    elseif after_report then ordinary=after_report
+    elseif after_classroom then index,ordinary=waiting_report,ordinary_ready
+    else
+        index=classroom_first or waiting_report or ((not aged or urgent and not previous_continuation) and continuation)
+        ordinary=first_ready
+    end
+    if not index then
+        index,choice,turn=arbitrate(model,wall,interval,ordinary,at_risk or ordinary)
+    end
     if not index then return end
     if prepare_message then
         local ready=prepare_message(model.queue[index])
         if ready==nil then return end
-        if not ready then table.remove(model.queue,index);return end
+        if not ready then report(model,table.remove(model.queue,index),wall,'failed','preparation');return end
     end
     local pending=table.remove(model.queue,index)
+    if turn then model.dispatch_turn=turn end
     if index==waiting_report and index~=first_ready and Q and Q.report_event then Q.report_event(model.diagnostics,pending.message,'fair_turns')end
     model.serial=model.serial+1;local msg=pending.message;msg.serial=model.serial;msg.emitted_wall=wall
     if pending.scene.kind=='mutter' then
@@ -928,6 +1096,7 @@ function C.flush(model,wall,present,prepare_message)
     if #model.history>model.max_history then table.remove(model.history,1) end
     for _,p in ipairs(pending.scene.participants) do model.cooldown[p.id]=wall end
     model.pair_cooldown[pending.pair]=wall;model.last_emit=wall;model.stats.emitted=model.stats.emitted+1
+    report(model,pending,wall,'delivered',choice or (index==at_risk and 'local_priority' or 'local_order'))
     diagnostic(model,'emitted',{scene_key=pending.scene.key,kind=pending.scene.kind,serial=msg.serial})
     if interval<model.global_cooldown then diagnostic(model,'backlog_delivery',{interval_ms=interval,age_ms=wall-pending.wall})end
     if Q and Q.observe_emitted then Q.observe_emitted(model.diagnostics,msg,wall-pending.wall)end

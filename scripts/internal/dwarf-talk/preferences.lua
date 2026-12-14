@@ -109,7 +109,27 @@ local function sample(pref,index,defs,api,context)
     end
     return entry
 end
-function P.collect(unit,api,context)
+-- Keep the native material/food eligibility checks and authored vocabulary.
+-- A shared row supplies the original scalar inputs, never a spoken label.
+local function shared_rows(unit,lookup,defs)
+    if type(lookup)~='function' then return end
+    local ok,rows=pcall(lookup,unit.id)
+    if not ok or not plain(rows) or #rows>P.MAX_ENTRIES then return end
+    local previous=-1
+    for _,e in ipairs(rows) do
+        if not plain(e) or e.unit_id~=unit.id or e.histfig_id~=unit.hist_figure_id
+            or e.visible~=true or not integer(e.index,previous+1,P.MAX_ENTRIES-1)
+            or type(e.type)~='string' or enum_name(defs.unitpref_type,e.type_id)~=e.type then return end
+        if e.type=='LikeMaterial' or e.type=='LikeFood' then
+            if e.opinion~='like' or not integer(e.mattype,0,MAX_ID) or not integer(e.matindex,-1,MAX_ID)
+                or not integer(e.item_type_id,-1,MAX_ID) or not integer(e.item_subtype,-1,MAX_ID)
+                or not integer(e.mat_state,0,5) then return end
+        end
+        previous=e.index
+    end
+    return rows
+end
+function P.collect(unit,api,context,lookup)
     local defs=api and api.df or df
     local hack=api and api.dfhack or dfhack
     if not defs or not hack or not hack.matinfo or type(hack.matinfo.decode)~='function' or
@@ -129,13 +149,25 @@ function P.collect(unit,api,context)
         local soul=unit.status and unit.status.current_soul
         local native=soul and soul.preferences
         if not native then return nil end
-        local count=#native
+        local shared=shared_rows(unit,lookup,defs)
+        local count=shared and #shared or #native
         if not integer(count,1,P.MAX_ENTRIES) then return nil end
         local out={source=P.SOURCE,unit_id=unit.id,entries={}}
         if integer(unit.hist_figure_id,0,MAX_ID) then out.histfig_id=unit.hist_figure_id end
         for i=0,count-1 do
-            local good,entry=pcall(sample,native[i],i,defs,hack,context)
-            if good and entry then out.entries[#out.entries+1]=entry end
+            local pref,index
+            if shared then
+                local e=shared[i+1]
+                if e.type=='LikeFood' or e.type=='LikeMaterial' then
+                    pref={flags={visible=true},type=e.type_id,mattype=e.mattype,matindex=e.matindex,
+                        item_type=e.item_type_id,item_subtype=e.item_subtype,mat_state=e.mat_state}
+                    index=e.index
+                end
+            else pref,index=native[i],i end
+            if pref then
+                local good,entry=pcall(sample,pref,index,defs,hack,context)
+                if good and entry then out.entries[#out.entries+1]=entry end
+            end
         end
         if #out.entries==0 then return nil end
         return out

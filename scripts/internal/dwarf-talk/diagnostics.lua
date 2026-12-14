@@ -7,7 +7,7 @@ local REASONS={
     'emotion_missing_partner','emotion_conflicting_partner','unsupported_template',
     'duplicate','repeat_suppressed','pending_participant','full_queue','expired',
     'participant_left','cooldown_global','cooldown_unit','cooldown_pair',
-    'cooldown_mutter','mutter_budget','queued','emitted','backlog_delivery',
+    'cooldown_mutter','mutter_budget','queued','emitted','backlog_delivery','interaction_busy',
 }
 local known={}
 Q.reasons={}
@@ -94,9 +94,11 @@ end
 local report_keys={'opportunities','selection_attempts','available_candidates','eligible_encounters','eligible_candidates',
     'selected','generated','queued','displayed','preblocked_pending_participant','unusable','mood_filtered','recent_filtered',
     'other_topic','continuation_priority','generation_failed','rejected_full_queue','dropped_expired','dropped_participant_left',
-    'dropped_full_queue','blocked_cooldown_global','blocked_cooldown_unit','blocked_cooldown_pair','fair_turns'}
+    'dropped_full_queue','blocked_cooldown_global','blocked_cooldown_unit','blocked_cooldown_pair','fair_turns',
+    'blocked_interaction_busy'}
 local report_events={queued=true,displayed=true,rejected_full_queue=true,dropped_expired=true,dropped_participant_left=true,
-    dropped_full_queue=true,blocked_cooldown_global=true,blocked_cooldown_unit=true,blocked_cooldown_pair=true,fair_turns=true}
+    dropped_full_queue=true,blocked_cooldown_global=true,blocked_cooldown_unit=true,blocked_cooldown_pair=true,
+    blocked_interaction_busy=true,fair_turns=true}
 local function report_flow(log)
     if type(log)~='table' or log._diagnostics~=true then return end
     if not log.report_flow then local c={};for _,k in ipairs(report_keys)do c[k]=0 end;log.report_flow={counts=c}end

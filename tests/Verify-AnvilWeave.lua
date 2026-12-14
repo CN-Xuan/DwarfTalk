@@ -46,7 +46,7 @@ assert(not t._aw_test_probe and s.anvilweave.state==phase,'Check the phase and r
 local p = {count=0, mode=phase, pacing=s.pacing}
 if phase=='connected' then
     local aw = reqscript('anvilweave')
-    assert(aw.check(id,'^0.71.0') and s.anvilweave.connected)
+    assert(aw.check(id,'^0.79.0') and s.anvilweave.connected)
     local m, client = aw.mod(id), aw.mod(probe)
     check_listeners(aw,m,true)
     local view = aw.show('features',id)

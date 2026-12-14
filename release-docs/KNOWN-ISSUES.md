@@ -1,12 +1,26 @@
 # Known issues and limits
 
-**0.71.0-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1**
+**0.79.0-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1**
 
 ## Speech bubbles
 
 DFHack 53.17-r1 uses a text panel for speech bubbles. The dynamic texture crash is still under investigation.
 
 ## Generation scope
+
+An interaction can delay a queued exchange until it expires. Speakers can move apart before delivery. A journal entry may therefore have no associated live interaction.
+
+Scheduling cannot guarantee that a conversation will be heard. A participant can leave, the minute can run out, and a blocked pair cannot use a reserved slot. Queue diagnostics live in memory only.
+
+Skill conversations describe a question or a suggestion. They never establish a formal apprenticeship or change training. Short-lived changes between observations can go unseen. Replaying skill conversations requires DwarfTalk 0.77 or later. Back up your journal before a downgrade.
+
+Art topics refer to the category of a visible preference. They do not establish that a performance happened or that the speaker has a skill. Replaying these records requires DwarfTalk 0.76 or later.
+
+Citizen needs are sampled during a verified encounter. The writing thresholds belong to DwarfTalk and may differ from in-game warnings. A speaker may have eaten or rested by the time a queued message appears. Replaying condition dialogue requires DwarfTalk 0.75 or later.
+
+Room topics support taverns, temples and guildhalls attached to meeting areas, plus unassigned dining halls. Proximity alone never starts a conversation. The sampled room may differ from the location when the exchange appears. Replaying the new records requires DwarfTalk 0.74.
+
+Relationship dialogue requires two current citizens with a supported relationship, a verified chat and matching emotion records. A recent contact or a one-sided dislike alone is insufficient. A conversation can still use an ordinary subject. Removing AnvilWeave keeps saved dialogue readable in DwarfTalk 0.72. Reunion records require DwarfTalk 0.73 for replay. Back up the journal before downgrading.
 
 Only procedural English generation is available. Current scope includes supported ordinary chat, matched problem discussions and complaints, and seven actual solo-utterance circumstances. Explicit one-student shield, dodging and armor demonstrations can generate lesson dialogue. Supported group demonstrations can produce instructor-only classroom fragments. Unsupported skills and arguments remain outside this trial. An ordinary thought, unmet need or mood alone cannot make a dwarf speak.
 

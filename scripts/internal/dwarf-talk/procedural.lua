@@ -678,7 +678,7 @@ if smalltalk_semantics then for key in pairs(smalltalk_semantics.lived_keys())do
 if N then for key in pairs(N.desire_keys())do realization_keys[key]=true end end
 for _,act in ipairs{'greet','return_greeting','check_in','answer_check_in','return_check_in',
  'ask_activity','name_activity','make_room','offer_help','decline_help','ask_time','defer_chat','give_space',
- 'activity_reply','activity_decision'}do
+ 'activity_reply','activity_decision','bond_open','bond_reply','bond_close'}do
  realization_keys['everyday.'..act]=true
 end
 for _,act in ipairs{'confide','listen','thank','answer','leave_open','vent','acknowledge'}do realization_keys['support.'..act]=true end
@@ -687,12 +687,160 @@ if smalltalk_semantics then
 end
 function G.realization_catalog()return copy(realization_keys)end
 
+-- Keep a small, detached witness. Never persist callbacks, names from another
+-- mod or the full relationship graph. Recheck it on replay without a live API.
+local bond_flags={'mother','father','child','sibling','family','spouse','lover','partner',
+ 'friend','enemy','grudge','reverse_grudge'}
+local function bond_pair(scene,when,tick,sampled)
+ local a,b=scene.participants[1],scene.participants[2]
+ return scene.verified==true and integer(a.histfig_id,0) and integer(b.histfig_id,0) and
+  a.histfig_id~=b.histfig_id and integer(tick,when,when+1200) and sampled<=tick and tick-sampled<=1200
+end
+local function bond_evidence(people,row,tick)
+ local a,b=people[1],people[2]
+ if not plain(row) or row.source_id~=a.id or row.unit_id~=b.id or
+  row.score~=nil and not integer(row.score,-100,100) or
+  row.reverse_score~=nil and not integer(row.reverse_score,-100,100) then return end
+ local e={source_id=a.id,unit_id=b.id,source_hf=a.histfig_id,target_hf=b.histfig_id,
+  sampled_tick=tick,score=row.score,reverse_score=row.reverse_score}
+ for _,key in ipairs(bond_flags) do
+  if type(row[key])~='boolean' then return end
+  e[key]=row[key]
+ end
+ return e
+end
+
+-- Use the previous event time, never the time it reached the delivery queue.
+-- The recipient can thank the listener even if participant order reversed.
+local function reunion(people,r,when)
+ if not plain(r) or r.source~='dwarf_talk' or not integer(r.tick,when-8400,when-1200) or r.tick<0 or
+    not ((r.kind=='chat' and r.tag=='conversation') or (r.kind=='support' and r.tag=='listener')) then return end
+ local actor=r.actor_id==people[1].id and 1 or 2
+ local a,b=people[actor],people[3-actor]
+ if a.id~=r.actor_id or a.histfig_id~=r.actor_hf or b.id~=r.target_id or b.histfig_id~=r.target_hf then return end
+ return {kind=r.kind,tag=r.tag,source=r.source,tick=r.tick,actor_id=a.id,actor_hf=a.histfig_id,
+  target_id=b.id,target_hf=b.histfig_id},3-actor
+end
+
+-- A location is only a prompt for an already verified encounter. Do not
+-- retrofit a room observed later onto an old contact or a queued exchange.
+local place_routes={INN_TAVERN='tavern',TEMPLE='temple',GUILDHALL='guildhall'}
+local function place_evidence(people,r,when,sampled,observed)
+ local a,b=people[1],people[2]
+ if sampled~=observed or observed-when>30 or not plain(r) or r.active~=true or r.room~=true or
+    not integer(r.id,0) or not integer(r.distance,0,5) or not integer(r.z,0,32767) or
+    r.first_id~=a.id or r.second_id~=b.id or r.first_hf~=a.histfig_id or r.second_hf~=b.histfig_id then return end
+ local route
+ if r.type=='MeetingHall' and integer(r.location_id,0) then route=place_routes[r.location]
+ elseif r.type=='DiningHall' and r.location_id==nil and r.location==nil then route='dining' end
+ if not route then return end
+ return {id=r.id,active=true,room=true,type=r.type,location=r.location,location_id=r.location_id,
+  distance=r.distance,z=r.z,first_id=a.id,first_hf=a.histfig_id,second_id=b.id,second_hf=b.histfig_id},route
+end
+
+-- Dialogue cutoffs are local writing choices. Preserve revision 7 cutoffs
+-- for replays, and only keep the one value used by the actual speaker.
+local cutoffs={fatigue=50000,thirst=20000,hunger=40000,entertainment=1000}
+local function condition_evidence(people,r,when,sampled,observed)
+ if sampled~=observed or observed-when>30 or not plain(r) or not cutoffs[r.kind]
+    or not integer(r.value,cutoffs[r.kind]) then return end
+ for i,p in ipairs(people) do
+  if r.unit_id==p.id and r.histfig_id==p.histfig_id then
+   return {kind=r.kind,unit_id=p.id,histfig_id=p.histfig_id,value=r.value},r.kind,i
+  end
+ end
+end
+local function choose_condition(people,rows,when,sampled,now)
+ if not plain(rows) then return end
+ for _,key in ipairs{'fatigue','thirst','hunger','entertainment'} do
+  for i,p in ipairs(people) do
+   local r=rows[i]
+   if plain(r) and p.id==r.unit_id and p.histfig_id==r.histfig_id and integer(r[key],cutoffs[key]) then
+    return condition_evidence(people,{kind=key,unit_id=p.id,histfig_id=p.histfig_id,value=r[key]},when,sampled,now)
+   end
+  end
+ end
+end
+local art_types={poetry='LikePoeticForm',music='LikeMusicalForm',dance='LikeDanceForm'}
+local function interest_evidence(people,r,when,sampled,observed)
+ if sampled~=observed or observed-when>30 or not plain(r) or not art_types[r.kind]
+    or r.type~=art_types[r.kind] or r.visible~=true or r.opinion~='like'
+    or not integer(r.form_id,0) or not integer(r.index,0,127) then return end
+ for i,p in ipairs(people) do
+  if r.unit_id==p.id and r.histfig_id==p.histfig_id then
+   return {unit_id=p.id,histfig_id=p.histfig_id,index=r.index,type=r.type,kind=r.kind,
+     form_id=r.form_id,visible=true,opinion='like'},r.kind,i
+  end
+ end
+end
+local function choose_interest(people,rows,when,sampled,now,seed)
+ if not plain(rows) then return end
+ local choices={}
+ for i,p in ipairs(people) do
+  local list=rows[i]
+  if plain(list) and #list<=128 then
+   for _,r in ipairs(list) do
+    local proof,_,owner=interest_evidence(people,r,when,sampled,now)
+    if proof and owner==i then choices[#choices+1]={proof=proof,owner=i} end
+   end
+  end
+ end
+ if #choices==0 then return end
+ local c=choices[1+seed%#choices]
+ return c.proof,c.proof.kind,c.owner
+end
+-- Rank comparisons can support a question, but never prove a past lesson.
+local trades={POETRY='verse',DANCE='dance',COOK='cook'}
+local function practice_evidence(people,r,when,sampled,observed)
+ if sampled~=observed or observed-when>30 or not plain(r) or not trades[r.skill] then return end
+ local proof={skill=r.skill}
+ for i,side in ipairs{'first_','second_'} do
+  local id,hf,level,effective=r[side..'id'],r[side..'hf'],r[side..'level'],r[side..'effective']
+  if id~=people[i].id or hf~=people[i].histfig_id or not integer(level,0) or not integer(effective,0) then return end
+  local xp=r[side..'xp']
+  if not integer(xp,0) or (level==0 and xp==0) then return end
+  proof[side..'xp']=xp
+  proof[side..'id'],proof[side..'hf']=id,hf
+  proof[side..'level'],proof[side..'effective']=level,effective
+ end
+ local a,b=r.first_level,r.second_level
+ if r.gain~=nil then
+  if not integer(r.gain,1,2) or not integer(r.before,0,(r.gain==1 and a or b)-1)
+      or not integer(r.age,observed-when,1200) then return end
+  proof.gain,proof.before,proof.age=r.gain,r.before,r.age
+  return proof,trades[r.skill]..'_gain',r.gain,3
+ end
+ if r.age~=nil or r.before~=nil then return end
+ if math.min(a,b)<=2 and math.max(a,b)>=12 and
+    (a>b and r.first_effective or r.second_effective)>=8 then
+  return proof,trades[r.skill]..'_tip',a>b and 2 or 1,2
+ end
+ if math.min(a,b)>=2 and math.abs(a-b)<=2 then
+  return proof,trades[r.skill]..'_pair',a>=b and 1 or 2,1
+ end
+end
+local function choose_practice(people,rows,when,sampled,now,seed)
+ if not plain(rows) or #rows==0 or #rows>3 then return end
+ local best,route,owner,priority=nil,nil,nil,0
+ for i=1,#rows do
+  local proof,topic,who,score=practice_evidence(people,rows[1+(seed+i-1)%#rows],when,sampled,now)
+  if proof and score>priority then best,route,owner,priority=proof,topic,who,score end
+ end
+ return best,route,owner
+end
+local shared_modes={[4]='bond',[5]='reunion',[6]='place',[7]='condition',[8]='interest',[9]='practice'}
 local function everyday_valid(m,D,people,now)
  local meta=m.procedural
  local plan=meta.everyday
  if not plain(plan) or meta.generator~=G.VERSION or meta.stage~=1 or not meta.closed or
     meta.casual or meta.exchange or meta.lived or meta.learning or meta.attempt or meta.desire or #meta.facts~=1 or
-    (plan.revision~=nil and plan.revision~=2 and plan.revision~=3) then return false end
+    (plan.revision~=nil and not integer(plan.revision,2,9)) or
+    (plan.revision~=9 and plan.practice~=nil) or
+    (plan.revision~=8 and plan.interest~=nil) or
+    (plan.revision~=7 and plan.condition~=nil) or
+    (not shared_modes[plan.revision] and plan.evidence~=nil) or
+    (plan.revision~=6 and plan.place~=nil) or
+    (plan.revision~=5 and plan.memory~=nil) then return false end
  local f=meta.facts[1]
  local owner=plain(f) and people[f.owner]
  if not owner or f.kind~='encounter' or type(plan.mode)~='string' or f.token~=plan.mode or not integer(plan.variant,1,2) or
@@ -708,7 +856,44 @@ local function everyday_valid(m,D,people,now)
   local sampled=D.everyday_sample(m,when,now)
   if not sampled then return false end
   local job=D.everyday_activity(owner,sampled,when)
-  if plan.revision then
+  if shared_modes[plan.revision] then
+   local r=plan.evidence
+   if plan.mode~=shared_modes[plan.revision] or f.activity~=nil or not plain(r) or
+      not bond_pair(m,when,r.sampled_tick,sampled) or r.sampled_tick>now then return false end
+   local clean=bond_evidence(m.participants,r,r.sampled_tick)
+   if not clean then return false end
+   for k,v in pairs(clean)do if r[k]~=v then return false end end
+   for k in pairs(r)do if clean[k]==nil then return false end end
+   local route,who,open=D.bond_route(m.participants,clean)
+   if plan.revision==5 then
+    local prior,owner=reunion(m.participants,plan.memory,when)
+    if not open or not prior then return false end
+    for k in pairs(plan.memory) do if prior[k]==nil then return false end end
+    route,who=prior.kind,owner
+   elseif plan.revision==9 then
+    local proof,topic,speaker=practice_evidence(m.participants,plan.practice,when,sampled,r.sampled_tick)
+    if not open or route or not proof then return false end
+    for k in pairs(plan.practice) do if proof[k]==nil then return false end end
+    route,who=topic,speaker
+   elseif plan.revision==8 then
+    local proof,kind,speaker=interest_evidence(m.participants,plan.interest,when,sampled,r.sampled_tick)
+    if not open or route or not proof then return false end
+    for k in pairs(plan.interest) do if proof[k]==nil then return false end end
+    route,who=kind,speaker
+   elseif plan.revision==7 then
+    local proof,kind,speaker=condition_evidence(m.participants,plan.condition,when,sampled,r.sampled_tick)
+    if not open or route or not proof then return false end
+    for k in pairs(plan.condition) do if proof[k]==nil then return false end end
+    route,who=kind,speaker
+   elseif plan.revision==6 then
+    local room,topic=place_evidence(m.participants,plan.place,when,sampled,r.sampled_tick)
+    if not open or route or not room then return false end
+    for k in pairs(plan.place) do if room[k]==nil then return false end end
+    route,who=topic,1
+   end
+   if not route or route~=plan.route or who~=index then return false end
+   turns=D.bond_turns(m.participants,index,plan.variant,route)
+  elseif plan.revision then
    if plan.mode~='activity' or not job or job~=f.activity then return false end
    if plan.revision==3 then
     local peer_job=D.everyday_activity(m.participants[3-index],sampled,when)
@@ -949,10 +1134,81 @@ local function everyday_message(scene,world,D,seed,fact,plan,turns)
  return result
 end
 
+local function generate_bond(scene,options,D,seed,has_subject,sampled,when)
+ local now=options.now or when
+ if type(options.relationship)~='function' or not bond_pair(scene,when,now,sampled) then return end
+ local people=scene.participants
+ local ok,row=pcall(options.relationship,people[1].id,people[2].id)
+ if not ok then return end
+ local evidence=bond_evidence(people,row,now)
+ if not evidence then return end
+ local route,owner,open=D.bond_route(people,evidence)
+ local prior
+ if open and type(options.prior)=='function' then
+  local found,record=pcall(options.prior,people[1].id,people[2].id)
+  if found then
+   local memory,speaker=reunion(people,record,when)
+   if memory then prior,route,owner=memory,memory.kind,speaker end
+  end
+ end
+ local place
+ if open and not route and sampled==now and now-when<=30 and type(options.shared_room)=='function' then
+  local found,record=pcall(options.shared_room,people[1].id,people[2].id)
+  if found then
+   place,route=place_evidence(people,record,when,sampled,now)
+   if place then owner=1 end
+  end
+ end
+ local condition
+ if open and not route and sampled==now and now-when<=30 and type(options.pair_needs)=='function' then
+  local found,rows=pcall(options.pair_needs,people[1].id,people[2].id)
+  if found then condition,route,owner=choose_condition(people,rows,when,sampled,now) end
+ end
+ local practice,topic,who
+ if open and not route and sampled==now and now-when<=30 and type(options.pair_skills)=='function' then
+  local found,rows=pcall(options.pair_skills,people[1].id,people[2].id)
+  if found then practice,topic,who=choose_practice(people,rows,when,sampled,now,seed) end
+  if practice and (practice.gain or seed%2==0) then route,owner=topic,who end
+ end
+ local interest
+ if open and not route and sampled==now and now-when<=30 and type(options.pair_interests)=='function' then
+  local found,rows=pcall(options.pair_interests,people[1].id,people[2].id)
+  if found then interest,route,owner=choose_interest(people,rows,when,sampled,now,seed) end
+ end
+ if interest then practice=nil elseif practice then route,owner=topic,who end
+ if not route then return end
+ local revision=prior and 5 or place and 6 or condition and 7 or interest and 8 or practice and 9 or 4
+ local mode=shared_modes[revision]
+ -- Eligible pairs are rare. Give the first encounter room to surface, then
+ -- rotate back to ordinary subjects while a recent bond chat is in memory.
+ if not prior and has_subject and route~='enemies' then
+  for _,old in ipairs(options.recent_exchanges or {}) do
+   if old.template_id=='procedural-everyday-'..mode and (old.same_pair or seed%3~=0) then return end
+  end
+ end
+ for offset=0,1 do
+  local variant=1+(math.floor(seed/3)+offset)%2
+  local turns=D.bond_turns(people,owner,variant,route)
+  local repeated=false
+  for _,old in ipairs(options.recent_exchanges or {}) do
+   if old.first_text==turns[1].text then repeated=true;break end
+  end
+  if not repeated then
+   local plan={mode=mode,revision=revision,route=route,variant=variant,evidence=evidence,
+     memory=prior,place=place,condition=condition,interest=interest,practice=practice}
+   local fact={kind='encounter',token=plan.mode,owner=people[owner].id}
+   return everyday_message(scene,options.world,D,seed,fact,plan,turns)
+  end
+ end
+end
+
 local function generate_everyday(scene,options,D,seed,has_subject)
  local when=stamp(scene)
  local sampled=D.everyday_sample(scene,when,options.now or when)
- if not sampled or (has_subject and seed%4~=0) then return nil end
+ if not sampled then return nil end
+ local bond=generate_bond(scene,options,D,seed,has_subject,sampled,when)
+ if bond then return bond end
+ if has_subject and seed%4~=0 then return nil end
  local people=scene.participants
  local owner=1+math.floor(seed/4)%2
  local jobs={D.everyday_activity(people[1],sampled,when),D.everyday_activity(people[2],sampled,when)}

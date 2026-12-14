@@ -258,6 +258,11 @@ function P.hit_speaker(row,x,translated_names)
         if segment.speaker_id and x>=segment.x and x<segment.x+width then return segment.speaker_id end
     end
 end
+local bond_labels={friends='friends',parent='parent and child',siblings='siblings',
+    spouses='spouses',lovers='lovers',enemies='mutual enemies'}
+local place_labels={tavern='a tavern',temple='a temple',guildhall='a guildhall',dining='a dining hall'}
+local condition_labels={fatigue='sleepiness',hunger='hunger',thirst='thirst',entertainment='a need for merriment'}
+local interest_labels={poetry='poetry',music='music',dance='dance'}
 function P.details(m,emotion_labels,width,complete)
     if not m then return {'Select a conversation to inspect its source.'} end
     local source=m.source or {}
@@ -304,6 +309,31 @@ function P.details(m,emotion_labels,width,complete)
     end
     local plan=m.procedural
     if type(plan)=='table' then
+        local everyday=plan.everyday
+        if everyday and everyday.mode=='practice' and everyday.revision==9 and type(everyday.route)=='string' then
+            local kind=everyday.route:match('_(%a+)$')
+            lines[#lines+1]=kind=='gain' and 'AnvilWeave observed a recent skill increase in the opening speaker.'
+                or kind=='tip' and 'AnvilWeave found a beginner and a highly skilled partner in the same craft.'
+                or 'AnvilWeave found similar skill levels in the same craft.'
+        end
+        if everyday and everyday.mode=='interest' and everyday.revision==8 and interest_labels[everyday.route] then
+            lines[#lines+1]='AnvilWeave found a visible preference for '..interest_labels[everyday.route]..' in the opening speaker.'
+        end
+        if everyday and everyday.mode=='condition' and everyday.revision==7 and condition_labels[everyday.route] then
+            lines[#lines+1]='AnvilWeave recorded '..condition_labels[everyday.route]..' for the opening speaker.'
+        end
+        if everyday and everyday.mode=='place' and everyday.revision==6 and place_labels[everyday.route] then
+            lines[#lines+1]='AnvilWeave observed both speakers in '..place_labels[everyday.route]..'.'
+        end
+        if everyday and everyday.mode=='reunion' and everyday.revision==5 then
+            lines[#lines+1]=everyday.route=='support' and
+                'AnvilWeave recalled who listened to this speaker.' or
+                'AnvilWeave recalled a previous chat between these residents.'
+        end
+        if everyday and everyday.mode=='bond' and everyday.revision==4 and bond_labels[everyday.route] then
+            lines[#lines+1]='AnvilWeave identified '..bond_labels[everyday.route]..'.'
+            lines[#lines+1]='DwarfTalk used this relationship to choose the topic and tone.'
+        end
         if plan.lesson then
             lines[#lines+1]='Lesson dialogue is hypothetical; no skill gain or completed exercise is inferred.'
         end

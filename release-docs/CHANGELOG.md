@@ -1,5 +1,51 @@
 # DwarfTalk: Fortress Chatter — Changelog
 
+## 0.79.0-alpha.1 — Shared interactions
+
+- Respect participant reservations when choosing the next exchange with optional AnvilWeave 1.12.
+- Reserve eligible nearby groups during delivery and release them when collection stops. Keep the existing dialogue and Chinese Dialogue 0.28.
+
+## 0.78.0-alpha.1 — Conversation queue
+
+- Report admissions, deliveries, expiry and removal reasons to the optional AnvilWeave 1.9 Events tab. Keep the dialogue and its supporting evidence local.
+- Compare eligible skill, interest and need conversations in ordinary chat slots. Retain cooldowns, Quiet order and protected turns. Keep local scheduling available without the library.
+- No dialogue changes. Chinese Dialogue 0.28 remains compatible.
+
+## 0.77.0-alpha.1 — Talking about skills
+
+- Compare cooking, poetry and dance ranks in an existing offline conversation with optional AnvilWeave 1.8. Use observed rank changes for recent progress.
+- Explain the selection in the journal and keep the recorded levels for replay. Include these chats in the existing queue deadline rule.
+- Pair with Chinese Dialogue 0.28 for the 72 new lines.
+
+## 0.76.0-alpha.1 — Personality and interests
+
+- Read seven voice traits and visible preferences through optional AnvilWeave 1.7. Retain standalone collection and the material checks for spoken preferences.
+- Use visible preferences for poetic, musical and dance forms in verified offline chats. Show the source in the journal.
+- Pair with Chinese Dialogue 0.27 for the 24 new lines.
+- Allow a waiting interest or need conversation to move up if it would miss the queue deadline. All cooldowns still apply. Quiet pacing keeps the old ordering.
+
+## 0.75.0-alpha.1 — Citizen needs
+
+- Read available citizen needs through the optional AnvilWeave 1.6 API. Keep the native collection path for other residents and independent installations.
+- Let a speaker mention their own hunger, thirst, sleepiness or wish for merriment in an existing offline chat. Show the source in the journal.
+- Pair with Chinese Dialogue 0.26 for the 32 new lines.
+
+## 0.74.0-alpha.1 — Conversations in shared rooms
+
+- Use optional AnvilWeave 1.5 spatial queries for verified offline chats. Show the sampled room in the source details.
+- Include Chinese Dialogue 0.25 for the 32 new lines. DwarfTalk can still run on its own.
+
+## 0.73.0-alpha.1 — Meeting again
+
+- Remember delivered offline chats, support and complaints with optional AnvilWeave 1.4. A later verified meeting can recall the chat or thank a listener.
+- Keep the journal readable after disconnecting the library. Include Chinese Dialogue 0.24 for the 16 new lines.
+
+## 0.72.0-alpha.1 — Relationships in offline chats
+
+- Add two topics each for friends, parents and children, siblings, spouses, lovers and mutual enemies with optional AnvilWeave 1.3. The listener's mood can shorten the exchange. Recent openings are skipped.
+- Show the relationship in the source details. Saved records remain readable without the optional library.
+- Pair with Chinese Dialogue 0.23 for the new translations. Standalone collection, text bubbles and the public delivery event remain available.
+
 ## 0.71.0-alpha.1 — Shared social observations
 
 - Use optional AnvilWeave 1.2 events to avoid repeating work on unchanged citizens. Standalone play and AnvilWeave 1.1 controls remain available.

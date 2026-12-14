@@ -2,7 +2,7 @@
 
 由月之神社同人社区开发维护。 [社团官网 / Website](https://byayoi.org/)
 
-**0.71.0-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1**
+**0.79.0-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1**
 
 DwarfTalk observes supported real social encounters and solo utterances, then plans short English exchanges from owned preferences, current professions, recorded emotions, supported personality traits and needs. Shared language rules realize the plan entirely offline.
 
@@ -102,6 +102,30 @@ Live dialogue can appear above a visible speaker. On DFHack 53.17-r1, map bubble
 Closing the window keeps collection running. `dwarf-talk disable` stops it and disables automatic startup; opening it again enables collection. Preview cannot become live history or conversation memory. Unsupported current evidence can produce an empty preview.
 
 ## Optional AnvilWeave integration
+
+With AnvilWeave 1.12, pending lines wait while another interaction has a participant reserved. Other eligible speakers can continue. Verified, delivered exchanges can reserve nearby speakers for 30 game ticks. Open `anvilweave ui interactions dwarf_talk` for current sessions. No dialogue text or AI settings are sent. Without this optional library, normal local delivery still works.
+
+With AnvilWeave 1.9, run `anvilweave ui events dwarf_talk` and use Ctrl-F to search for `practice`, `interest` or `condition`. Each topic shows the latest outcome, its wait time and the last recorded loss. When the queue is crowded, eligible skill conversations can advance in an ordinary chat slot. Quiet pacing and all cooldowns stay in effect. Chinese Dialogue 0.28 remains compatible.
+
+With AnvilWeave 1.8, residents in a verified offline chat can compare cooking, poetry and dance techniques. Both need a native skill record with some experience. Beginners can ask experienced partners for advice, peers can compare notes, and a recent observed rank increase allows a speaker to share progress. Ctrl-O shows the reason. Check `skills`, `skill_queries`, `levelups`, `skill_dialogues` and `skill_errors` in `dwarf-talk status`. Chinese Dialogue 0.28 translates all 72 new lines.
+
+With AnvilWeave 1.7, DwarfTalk can use shared personality facets and visible preferences. In a verified offline conversation, speakers may bring up their own interest in poetry, music or dance. Ctrl-O identifies the category. Check `personality`, `trait_reads`, `preference_reads`, `interest_reads`, `interest_dialogues` and `personality_errors` in `dwarf-talk status`. Chinese Dialogue 0.27 translates the 24 new lines. Native trait and material sampling remains available without the library.
+
+For 0.75, the optional offline writer considers sleepiness from 50,000, thirst from 20,000, hunger from 40,000 and a MakeMerry focus deficit from 1,000. These are dialogue choices. The game and other mods keep their own thresholds.
+
+With AnvilWeave 1.6, DwarfTalk can reuse citizen needs and let a speaker mention hunger, thirst, sleepiness or a wish for some fun during an existing offline conversation. Ctrl-O displays the source. Check `needs`, `need_queries`, `need_errors` and `need_dialogues` in the status. Chinese Dialogue 0.26 translates all 32 new lines. The journal works without AnvilWeave.
+
+With AnvilWeave 1.5, two citizens in a verified offline conversation may talk about their shared surroundings. In a tavern they might compare songs. In a guildhall they might discuss how to watch a demonstration. The speakers must be within five tiles on the same floor in one unambiguous active room, sampled within 30 ticks of the encounter. Relationships and earlier exchanges take priority. Ctrl-O shows the source. Check `spatial`, `room_queries`, `room_errors` and `place_dialogues` in the local status. Chinese Dialogue 0.25 includes the new lines.
+
+AnvilWeave 1.4 can store offline chats, support and complaints in the current fortress save. DwarfTalk records the participants, time and event type after delivery. It shares no dialogue text or names. The library retains up to 128 events from DwarfTalk. Press Ctrl-M on a citizen in the AnvilWeave Behavior tab to inspect memories.
+
+A new verified conversation can refer to the latest exchange with that same person one to seven game days ago. A resident who shared a problem can thank the listener. Ordinary complaints, hostility, reserved moods and recent reunions do not produce these callbacks. Existing follow-ups take priority. The status counters are `memory_reads`, `memory_writes`, `memory_errors` and `reunions`. Chinese Dialogue 0.24 includes the new wording.
+
+With AnvilWeave 1.3 and its relationship API enabled, offline chats can draw on friendship, parenthood, sibling ties, marriage, courtship or mutual hostility. A parent might invite a child for a walk. Siblings might debate how to split a biscuit. The writer checks only the two participants in a verified encounter. Recent contact alone cannot trigger dialogue. Existing conversations and personal recollections take priority.
+
+Open the source details with Ctrl-O to see which relationship shaped the exchange. The journal retains the original words and evidence if the library is later removed. Use Chinese Dialogue 0.23 for the new lines. The optional API dialogue mode keeps its existing behavior.
+
+Under `anvilweave` in `dwarf-talk status`, `relationships` shows whether the lookup is available. `relationship_queries` counts requests, `relationship_errors` counts failed calls and `bond_dialogues` counts delivered relationship exchanges since the current connection started.
 
 With AnvilWeave 1.2 and `SOCIAL_API == 1`, DwarfTalk uses speech, social membership, emotion and stress category changes to decide which residents to check again. It still verifies the original activity, participants and personal evidence before generating dialogue. It keeps its own delivery clock and journal. The game does not send dialogue text through these events.
 
