@@ -77,7 +77,28 @@ local function option(m, host, key, label, setter)
     end)
 end
 
-function new(host, version)
+-- Register from the same source on either side of the compatibility gate.
+-- This lets AW replace an old record on reload instead of seeing duplicate IDs.
+local function declare(aw,version,rule,report_only)
+    local spec={version=version:match('^(%d+%.%d+%.%d+)'),optional={anvilweave='^1.1.0'}}
+    local allowed=true
+    if rule and aw.COMPAT_API==1 and type(aw.probe)=='function' then
+        allowed=aw.probe(rule).ok==true
+        spec.compatibility=rule
+    end
+    -- Older libraries cannot represent this failure. Nor can a version-only
+    -- rule represent a local platform veto on otherwise matching releases.
+    if report_only and allowed then return false end
+    aw.register(ID,spec)
+    return allowed
+end
+
+function report_blocked(version,rule)
+    local aw=reqscript('anvilweave')
+    if aw.API==1 then declare(aw,version,rule,true) end
+end
+
+function new(host, version, rule)
     local bridge, client, library = {}, nil, nil
     local reason = 'not_connected'
     local stream,mode=nil,'standalone'
@@ -199,8 +220,7 @@ function new(host, version)
         -- The registry takes only numeric triples. Keep the full release
         -- version (including the alpha suffix) in our public status service.
         if library~=aw then
-            aw.register(ID, {version=version:match('^(%d+%.%d+%.%d+)'),
-                optional={anvilweave='^1.1.0'}})
+            if not declare(aw,version,rule) then return 'blocked' end
             library = aw
         end
         if not in_fortress then return 'waiting_for_fortress' end

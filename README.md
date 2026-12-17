@@ -12,6 +12,12 @@ DwarfTalk 根据实际发生的交往生成对白，可在要塞日志里阅读�
 - [Chinese Dialogue / 独立中文对白](https://steamcommunity.com/sharedfiles/filedetails/?id=3831889266)
 - [User guide](release-docs/README.en.md) · [Changelog](release-docs/CHANGELOG.md)
 
+## 0.79.1-alpha.1 · [Downloads / 下载](https://github.com/byayoi-org/DwarfTalk/releases/tag/v0.79.1-alpha.1)
+
+This compatibility update adds support for DFHack 53.17-r2 on Windows with Dwarf Fortress 53.17. Both 53.17 builds use text speech bubbles. Chinese Dialogue 0.28 is compatible.
+
+本次兼容补丁修复了 Windows 下 DFHack 53.17-r2 启动时拒绝加载的问题。两个已支持的 53.17 版本均使用文字气泡。可继续搭配独立中文对白 0.28。
+
 ## 0.79.0-alpha.1 · [Downloads / 下载](https://github.com/byayoi-org/DwarfTalk/releases/tag/v0.79.0-alpha.1)
 
 Residents can pick up a conversation from a previous meeting, talk about the room they share, or trade tips on cooking, poetry and dance. Install [AnvilWeave 1.12](https://github.com/byayoi-org/AnvilWeave/releases/tag/v1.12.0) to enable all the new offline topics and let busy speakers wait for other mods to finish their interactions. DwarfTalk can run on its own.
@@ -32,13 +38,13 @@ Optional AnvilWeave 1.2 events help identify residents who need a closer look. E
 
 ## Shared controls
 
-DwarfTalk works independently. With [AnvilWeave](https://github.com/byayoi-org/AnvilWeave) 1.1 or later, run `anvilweave ui features dwarf_talk` to manage four settings. New dialogue notifications contain no dialogue text, names or AI settings. On DFHack 53.17-r1 this release uses text bubbles to avoid a dynamic texture crash.
+DwarfTalk works independently. With [AnvilWeave](https://github.com/byayoi-org/AnvilWeave) 1.1 or later, run `anvilweave ui features dwarf_talk` to manage four settings. New dialogue notifications contain no dialogue text, names or AI settings. With DFHack 53.17-r1 or 53.17-r2, DwarfTalk uses text speech bubbles.
 
-支持可选接入 AnvilWeave。进入要塞后可在管理中心调整采集、读档自启、气泡和自言自语显示。DFHack 53.17-r1 暂用文字气泡规避贴图崩溃。[接入指南与 Lua 示例](docs/ANVILWEAVE-0.70.md)
+支持可选接入 AnvilWeave。进入要塞后可在管理中心调整采集、读档自启、气泡和自言自语显示。DFHack 53.17-r1 和 53.17-r2 均使用文字气泡。[接入指南与 Lua 示例](docs/ANVILWEAVE-0.70.md)
 
 ## Requirements
 
-Windows with Dwarf Fortress 53.17 and DFHack 53.17-r1, or Dwarf Fortress 53.16 and DFHack 53.16-r3. For Chinese dialogue and command phrases, install DFCN and the optional Chinese Dialogue extension.
+On Windows, pair Dwarf Fortress 53.17 with DFHack 53.17-r1 or 53.17-r2, or Dwarf Fortress 53.16 with DFHack 53.16-r3. For Chinese dialogue and command phrases, install DFCN and the optional Chinese Dialogue extension.
 
 ## Build
 

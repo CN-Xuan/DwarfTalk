@@ -1,16 +1,24 @@
 -- Offline dialogue and observed self-talk from real social/speech activity.
 --@ module = true
 --@ enable = true
-local VERSION='0.79.0-alpha.1'
+local VERSION='0.79.1-alpha.1'
 local UI_VERSION=30
 local compatibility=reqscript('internal/dwarf-talk/compatibility').compatibility
-local support=compatibility.check(dfhack)
+local support,ready=compatibility.resolve(dfhack)
 function is_supported() return support.supported end
-function compatibility_status() return compatibility.check(dfhack) end
+function compatibility_status() return (compatibility.resolve(dfhack)) end
 if not support.supported then
     -- Stop old closures before returning from an unsupported hot reload.
     -- Nothing below this branch may inspect game structures or start a timer.
     if _anvilweave then _anvilweave.retire();_anvilweave=nil end
+    -- Report a rejected host without opening a fortress client or loading GUI.
+    if type(dfhack)=='table' and rawget(dfhack,'findScript') then
+        pcall(function()
+            if dfhack.findScript('anvilweave') then
+                reqscript('internal/dwarf-talk/anvilweave').report_blocked(VERSION,compatibility.aw_rule(support))
+            end
+        end)
+    end
     if state then
         state.enabled=false;state.generation=(state.generation or 0)+1
         if state.timer and dfhack.timeout_active then dfhack.timeout_active(state.timer,nil) end
@@ -119,7 +127,6 @@ config.speech_bubble_seconds=bubble_seconds(config.speech_bubble_seconds)
 config.generation_mode='procedural'
 config.ai=type(config.ai)=='table' and config.ai or {}
 local function ai_module() return reqscript('internal/dwarf-talk/player-ai').player_ai end
-local function ready() return dfhack.isMapLoaded() and dfhack.world.isFortressMode() end
 local function cooperation_status()
     if _anvilweave then return _anvilweave.status() end
     return {connected=false,state='unavailable'}
@@ -2156,7 +2163,7 @@ if dfhack_flags.module or not _anvilweave then
     if _anvilweave then _anvilweave.unload();_anvilweave=nil end
     local found, bridge=pcall(reqscript,'internal/dwarf-talk/anvilweave')
     if found and type(bridge)=='table' and type(bridge.new)=='function' then
-        _anvilweave=bridge.new(_ENV,VERSION)
+        _anvilweave=bridge.new(_ENV,VERSION,compatibility.aw_rule(support))
         _anvilweave.connect(ready())
     end
 end

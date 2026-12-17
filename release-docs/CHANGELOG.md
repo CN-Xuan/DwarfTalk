@@ -1,5 +1,10 @@
 # DwarfTalk: Fortress Chatter — Changelog
 
+## 0.79.1-alpha.1 — DFHack 53.17-r2
+
+- Enable DwarfTalk on Windows with Dwarf Fortress 53.17 and DFHack 53.17-r2. Both supported 53.17 builds use text panels for speech bubbles.
+- Windows 版《矮人要塞》53.17 可搭配 DFHack 53.17-r2 使用。两个已支持的 53.17 版本均使用文字气泡。独立中文对白 0.28 可继续使用。
+
 ## 0.79.0-alpha.1 — Shared interactions
 
 - Respect participant reservations when choosing the next exchange with optional AnvilWeave 1.12.

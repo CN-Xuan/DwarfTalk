@@ -1,10 +1,10 @@
 # Known issues and limits
 
-**0.79.0-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1**
+**0.79.1-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1 or r2**
 
 ## Speech bubbles
 
-DFHack 53.17-r1 uses a text panel for speech bubbles. The dynamic texture crash is still under investigation.
+On DFHack 53.17-r1 and 53.17-r2, DwarfTalk uses a text panel for speech bubbles.
 
 ## Generation scope
 

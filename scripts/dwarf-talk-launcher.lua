@@ -1,5 +1,9 @@
 --@ module = true
 -- Native fortress toolbar shortcut. The overlay framework owns its lifecycle.
+local compatibility=reqscript('internal/dwarf-talk/compatibility').compatibility
+local support,ready=compatibility.resolve(dfhack)
+if not support.supported then OVERLAY_WIDGETS={};return end
+local speech_atlas_enabled=compatibility.use_speech_atlas(support)
 local overlay=require('plugins.overlay')
 local widgets=require('gui.widgets')
 local package_paths=reqscript('internal/dwarf-talk/package').package_paths
@@ -8,7 +12,7 @@ local textures=dfhack.textures.loadTileset(assert(package_paths.launcher_asset()
 local talk_module
 
 function activate()
-    if not dfhack.isMapLoaded() or not dfhack.world.isFortressMode() then return false end
+    if not ready() then return false end
     local talk=reqscript('dwarf-talk')
     if talk.is_supported and not talk.is_supported() then
         talk.enable()
@@ -42,7 +46,7 @@ function TalkLauncher:init()
         text=self.normal_text,
         on_click=activate,
         on_rclick=function()
-            if dfhack.isMapLoaded() and dfhack.world.isFortressMode() then reqscript('dwarf-talk').show_settings() end
+            if ready() then reqscript('dwarf-talk').show_settings() end
         end,
     }}
 end
@@ -63,7 +67,7 @@ function TalkLauncher:onRenderFrame(dc,rect)
     dc:seek(x,y):string(text,{fg=COLOR_WHITE,bg=COLOR_BLACK})
 end
 local function sheet_unit()
-    if not dfhack.isMapLoaded() or not dfhack.world.isFortressMode() or not df then return nil end
+    if not ready() or not df then return nil end
     local native=dfhack.gui and dfhack.gui.getCurViewscreen and dfhack.gui.getCurViewscreen()
     if not native or not df.viewscreen_dwarfmodest:is_instance(native) then return nil end
     local sheets=df.global.game.main_interface.view_sheets
@@ -232,13 +236,6 @@ local function speaker_position(id)
     return x,y,y+1
 end
 
--- On 53.17-r1, releasing a dynamic speech atlas during overlay rendering
--- has crashed inside deleteHandle. Use the existing text panel throughout
--- the session so there are no transient speech textures to retire.
-local function use_speech_atlas()
-    return dfhack.getDFHackVersion()~='53.17-r1'
-end
-
 local function speech_size(label,width)
     -- Two border columns plus the native WrappedLabel's three-column gutter.
     local lines=label:getWrappedText(width-5)
@@ -324,7 +321,8 @@ function SpeechBubble:render(dc)
     end
     local room_above,room_below=head-map_top,map_bottom-feet
     local space=math.max(room_above,room_below)
-    if use_speech_atlas() and dfhack.screen.inGraphicsMode() and dfhack.textures.createTileset and dfhack.textures.deleteHandle then
+    -- Avoid deleteHandle during overlay rendering on both 53.17 builds.
+    if speech_atlas_enabled and dfhack.screen.inGraphicsMode() and dfhack.textures.createTileset and dfhack.textures.deleteHandle then
         if df.global.gps.top_in_use then return end
         local columns=math.min(46,dc.width-2)
         local chinese=turn.ai_zh and talk_module.ai_chinese()
