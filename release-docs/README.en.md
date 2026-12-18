@@ -2,7 +2,7 @@
 
 由月之神社同人社区开发维护。 [社团官网 / Website](https://byayoi.org/)
 
-**0.79.1-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1 or r2**
+**0.79.2-alpha.1 · Windows · test target DF 53.18 / DFHack 53.18-r1**
 
 DwarfTalk observes supported real social encounters and solo utterances, then plans short English exchanges from owned preferences, current professions, recorded emotions, supported personality traits and needs. Shared language rules realize the plan entirely offline.
 
@@ -84,7 +84,7 @@ Install the matching DFHack version and this trial package, then load an existin
 
 The compact journal uses a narrow left column where possible. Move or resize it using the title and window edges. Ctrl+G switches its width. Opening or reading it does not create an encounter. Live collection and delivery pause with the game.
 
-Live dialogue can appear above a visible speaker. On DFHack 53.17-r1 and 53.17-r2, map bubbles use a wrapped text panel. You can toggle bubbles in DwarfTalk settings.
+Live dialogue can appear above a visible speaker. Map bubbles use a wrapped text panel. You can toggle bubbles in DwarfTalk settings.
 
 | Control | Action |
 | --- | --- |
@@ -157,7 +157,7 @@ If a native save changes the folder of the same live fortress, current ancestry 
 
 ## Compatibility and feedback
 
-Windows version pairs are DF 53.17 with DFHack 53.17-r1 or 53.17-r2, and DF 53.16 with DFHack 53.16-r3. The separate optional Chinese Dialogue pack uses DFCN to translate supported speech while preserving English records. Restart after installing or changing resources. Loose development scripts in `hack/scripts` take precedence over installed mod scripts. Remove an earlier tracked development install before switching installation methods.
+Use matching stable releases of DF and DFHack on Windows. When AnvilWeave provides host profiles, it must approve fortress-lua. Otherwise DwarfTalk checks for the local Lua functions needed by its collector. Run `dwarf-talk status` for the detected versions, startup result and any missing capability. Local checks cannot guarantee the layout of native game data. The separate optional Chinese Dialogue pack uses DFCN to translate supported speech while preserving English records. Restart after installing or changing resources. Loose development scripts in `hack/scripts` take precedence over installed mod scripts. Remove an earlier tracked development install before switching installation methods.
 
 An empty journal may mean a paused game, no supported new encounter, incomplete evidence or an active resident filter. Enabling establishes a silent baseline rather than replaying all existing thoughts. `dwarf-talk status` and `dwarf-talk diagnose` expose collection, generation, queue and history errors. See [Known issues](KNOWN-ISSUES.md) and [Feedback](FEEDBACK.md).
 

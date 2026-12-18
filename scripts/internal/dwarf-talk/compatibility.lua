@@ -3,34 +3,14 @@
 local C={}
 compatibility=C
 
-local DF_VERSION,DFHACK_VERSION,PLATFORM='53.16','53.16-r3','windows'
-local supported_pairs={
-    ['53.16']={'53.16-r3'},
-    ['53.17']={'53.17-r1','53.17-r2'},
-}
-local REQUIREMENT='Use DF 53.17 with DFHack 53.17-r1 or 53.17-r2, or DF 53.16 with DFHack 53.16-r3 on Windows.'
-local function supported_pair(df,hack)
-    for _,release in ipairs(supported_pairs[df]) do
-        if release==hack then return true end
-    end
-    return false
-end
-
--- AW's range is scoped to one game release. The local allowlist still checks
--- the exact strings and OS, including on installations without the library.
+local PLATFORM='windows'
+local REQUIREMENT='Use matching stable Windows releases of Dwarf Fortress and DFHack.'
+-- A profile-aware library owns the release list. A legacy one has no such
+-- contract, so it gets no version constraints manufactured by DwarfTalk.
 function C.aw_rule(support)
-    if support.profile then return {df='53.17',profile=support.profile} end
-    local df=support.detected_versions.df_version
-    if not supported_pairs[df] then df='53.17' end
-    local releases=supported_pairs[df]
-    local range=#releases==1 and releases[1] or '>='..releases[1]..' <='..releases[#releases]
-    return {df=df,dfhack=range}
+    if support.profile then return {profile=support.profile} end
 end
 
--- Keep the dynamic speech texture path opt-in for tested hosts only.
-function C.use_speech_atlas(support)
-    return support.supported and support.detected_versions.dfhack_version=='53.16-r3'
-end
 local windows={windows=true,win32=true,win64=true,windows_nt=true,['windows-nt']=true}
 local function trimmed(value)
     if type(value)~='string' or #value>128 then return nil end
@@ -57,17 +37,16 @@ local function platform(value)
     return windows[value] and PLATFORM or value
 end
 local function failure(result,reason,detail)
+    result.supported=false
     result.reason=reason
     result.message='DwarfTalk Beta is disabled: '..detail..' '..REQUIREMENT
     return result
 end
 
--- Only explicitly tested version pairs are admitted. Development,
--- prerelease, revision, or future-version suffixes are not assumed compatible.
--- Cosmetic surrounding whitespace and explicit Windows OS aliases are safe.
+-- Only validate the identity and stable pair here. Capability checks and
+-- the optional AW veto are shared by both entry points in resolve().
 function C.evaluate(info)
-    local result={supported=false,tested_versions={df_version=DF_VERSION,
-        dfhack_version=DFHACK_VERSION,platform=PLATFORM},detected_versions={}}
+    local result={supported=false,tested_versions={},detected_versions={}}
     if type(info)~='table' then
         return failure(result,'invalid_input','version information is unavailable.')
     end
@@ -86,19 +65,17 @@ function C.evaluate(info)
         return failure(result,'missing_df_version','the Dwarf Fortress version could not be read.')
     elseif not detected.df_version then
         return failure(result,'invalid_df_version','the Dwarf Fortress version could not be read.')
-    elseif not supported_pairs[detected.df_version] then
+    elseif not detected.df_version:match('^[1-9]%d*%.%d%d$') then
         return failure(result,'unsupported_df_version','this Dwarf Fortress version is not supported.')
     elseif raw_dfhack==nil then
         return failure(result,'missing_dfhack_version','the DFHack version could not be read.')
     elseif not detected.dfhack_version then
         return failure(result,'invalid_dfhack_version','the DFHack version could not be read.')
-    elseif not supported_pair(detected.df_version,detected.dfhack_version) then
+    elseif detected.dfhack_version:match('^(%d+%.%d+)%-r[1-9]%d*$')~=detected.df_version then
         return failure(result,'unsupported_dfhack_version','this DFHack version is not supported.')
     end
-    result.tested_versions.df_version=detected.df_version
-    result.tested_versions.dfhack_version=detected.dfhack_version
     result.supported=true;result.reason='supported'
-    result.message='DwarfTalk Beta: supported Windows versions detected.'
+    result.message='DwarfTalk Beta: matching stable Windows versions detected.'
     return result
 end
 
@@ -115,41 +92,74 @@ function C.check(api)
     return C.evaluate{df_version=read('getDFVersion'),dfhack_version=read('getDFHackVersion'),
         platform=read('getOSType')}
 end
--- Return the same host decision for the command and the overlay. The old
--- texture path is tied to a different DF build and never uses this policy.
+-- Inspect function references only, including at the title screen. Do not
+-- call the collector, load a GUI or borrow native objects during discovery.
+local required={'getDFPath','getSavePath','getTickCount','timeout','timeout_active',
+    'isMapLoaded','world.isFortressMode','translation.translateName','gui.getSelectedUnit',
+    'units.getCitizens','units.isCitizen','units.isResident','units.isActive','units.isDead',
+    'units.isHidden','units.getVisibleName','units.getReadableName','units.getStressCategory'}
+local function missing(api)
+    if type(api)~='table' then return 'onStateChange' end
+    local events=rawget(api,'onStateChange')
+    -- DFHack exposes its event dispatcher as userdata. Probe reading a key
+    -- without installing or replacing a callback during script discovery.
+    if type(events)~='table' and type(events)~='userdata' then return 'onStateChange' end
+    if not pcall(function() return events.dwarf_talk end) then return 'onStateChange' end
+    for _,path in ipairs(required) do
+        local value=api
+        for key in path:gmatch('[^.]+') do
+            value=type(value)=='table' and rawget(value,key)
+        end
+        if type(value)~='function' then return path end
+    end
+end
+
+local function unavailable() return false end
+local function resolve_library(api)
+    if type(api)~='table' or not rawget(api,'findScript') then return nil end
+    local found,path=pcall(api.findScript,'anvilweave')
+    if not found then return false end
+    if not path then return nil end
+    local loaded,aw=pcall(reqscript,'anvilweave')
+    if not loaded or type(aw)~='table' then return false end
+    if aw.API==1 and aw.HOST_API==nil then return nil end
+    return aw
+end
+
 function C.resolve(api)
-    local support=C.check(api)
-    local function ready() return api.isMapLoaded() and api.world.isFortressMode() end
-    local detected=support.detected_versions
-    if detected.df_version=='53.16' or type(api)~='table' or not rawget(api,'findScript') then
-        return support,ready
+    local aw=resolve_library(api)
+    local support,ready
+    if aw==nil then
+        support=C.check(api)
+        if not support.supported then return support,unavailable end
+        support.mode='standalone'
+        support.message='DwarfTalk Beta: local DFHack capabilities available.'
+        ready=function() return api.isMapLoaded() and api.world.isFortressMode() end
+    else
+        -- AW alone identifies and validates the host. Do not parse or even
+        -- request version strings on this path. They are diagnostic data.
+        support={mode='anvilweave',profile='fortress-lua',tested_versions={},detected_versions={}}
+        local function blocked()
+            return failure(support,'aw_host_blocked',
+                'AnvilWeave could not confirm fortress-lua. Check the AnvilWeave host report.'),unavailable
+        end
+        if not aw or aw.API~=1 or aw.HOST_API~=1 or aw.COMPAT_API~=1 or
+                type(aw.isFortressLoaded)~='function' then return blocked() end
+        local ok,check=pcall(aw.probe,C.aw_rule(support))
+        local host=ok and type(check)=='table' and check.host
+        if type(host)~='table' then return blocked() end
+        support.detected_versions={platform=host.platform,df_version=host.df,dfhack_version=host.dfhack}
+        if check.ok~=true then return blocked() end
+        support.tested_versions={platform=host.platform,df_version=host.df,dfhack_version=host.dfhack}
+        support.supported=true
+        support.reason='supported'
+        support.message='DwarfTalk Beta: AnvilWeave confirmed the fortress-lua profile.'
+        ready=aw.isFortressLoaded
     end
-    local found,aw=pcall(function()
-        if api.findScript('anvilweave') then return reqscript('anvilweave') end
-    end)
-    if not found or type(aw)~='table' or aw.API~=1 or aw.HOST_API~=1 or aw.COMPAT_API~=1 then
-        return support,ready
+    local absent=missing(api)
+    if absent then
+        return failure(support,'missing_capability','missing dfhack.'..absent..'.'),unavailable
     end
-    support.profile='fortress-lua'
-    local ok,check=pcall(aw.probe,C.aw_rule(support))
-    -- Only delegate DFHack release selection within our existing DF / OS
-    -- boundary. A broken probe must never turn an untested build on.
-    if not ok or type(check)~='table' or check.ok~=true or type(check.host)~='table' or
-            type(aw.isFortressLoaded)~='function' or check.host.platform~=PLATFORM or
-            check.host.df~='53.17' or not detected.dfhack_version or
-            detected.platform~=PLATFORM or detected.df_version~='53.17' or
-            detected.dfhack_version~=check.host.dfhack then
-        support.supported=false
-        support.reason='aw_host_blocked'
-        support.message='DwarfTalk Beta is disabled: '..(ok and type(check)=='table' and check.reason or
-            'could not confirm the AnvilWeave host profile.')
-        return support,ready
-    end
-    support.tested_versions.df_version=detected.df_version
-    support.tested_versions.dfhack_version=detected.dfhack_version
-    support.supported=true
-    support.reason='supported'
-    support.message='DwarfTalk Beta: AnvilWeave confirmed the fortress-lua profile.'
-    return support,aw.isFortressLoaded
+    return support,ready
 end
 return C

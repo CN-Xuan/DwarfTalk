@@ -1,7 +1,7 @@
 {
   "id": "dwarf_talk",
-  "version": "0.79.1-alpha.1",
-  "numeric_version": 9089,
+  "version": "0.79.2-alpha.1",
+  "numeric_version": 9090,
   "author": "夜葵",
   "year": 2026,
   "name": "DwarfTalk: Fortress Chatter",
@@ -14,12 +14,12 @@
     "interface",
     "beta"
   ],
-  "steam_changelog": "Add Windows support for Dwarf Fortress 53.17 with DFHack 53.17-r2. Speech bubbles use the text panel on both 53.17 releases. Chinese Dialogue 0.28 is compatible.",
+  "steam_changelog": "Use the AnvilWeave fortress-lua profile when available. Standalone startup checks DFHack capabilities. Map speech uses text panels.",
   "copyright": "Copyright (c) 2026 夜葵 and contributors",
   "license": "MIT",
   "target": {
     "platform": "Windows",
-    "df": "53.17",
-    "dfhack": "53.17-r2"
+    "df": "53.18",
+    "dfhack": "53.18-r1"
   }
 }

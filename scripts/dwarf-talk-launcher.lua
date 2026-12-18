@@ -3,7 +3,8 @@
 local compatibility=reqscript('internal/dwarf-talk/compatibility').compatibility
 local support,ready=compatibility.resolve(dfhack)
 if not support.supported then OVERLAY_WIDGETS={};return end
-local speech_atlas_enabled=compatibility.use_speech_atlas(support)
+-- A missing graphics API must not disable the journal command.
+if not dfhack.textures or type(dfhack.textures.loadTileset)~='function' then OVERLAY_WIDGETS={};return end
 local overlay=require('plugins.overlay')
 local widgets=require('gui.widgets')
 local package_paths=reqscript('internal/dwarf-talk/package').package_paths
@@ -109,7 +110,10 @@ local function action_at(x,y)
     if x and y~=3 then return sheet_actions[y//4+1] end
 end
 function UnitHistoryLauncher:translated_action(text,width)
-    if not self.localization.names_enabled() or not dfhack.screen.inGraphicsMode() then return end
+    if not self.localization.names_enabled() or not dfhack.screen or
+        type(dfhack.screen.inGraphicsMode)~='function' or not dfhack.screen.inGraphicsMode() or
+        type(dfhack.textures.createTileset)~='function' or type(dfhack.textures.deleteHandle)~='function' or
+        type(dfhack.textures.getTexposByHandle)~='function' then return end
     local gps=df.global.gps
     local epoch=self.localization.display_epoch()
     local current=self.action_textures[text]
@@ -217,6 +221,10 @@ end
 -- Like DFHack's spectate tooltips, convert map offsets through the graphics
 -- zoom and font tile size before drawing on the interface layer.
 local function speaker_position(id)
+    -- If visibility cannot be established, keep the line in the journal only.
+    if type(dfhack.units.getPosition)~='function' or not dfhack.maps or
+        type(dfhack.maps.isTileVisible)~='function' or not dfhack.screen or
+        type(dfhack.screen.inGraphicsMode)~='function' then return end
     local unit=df.unit.find(id)
     if not unit or dfhack.units.isHidden(unit) or dfhack.units.isDead(unit) then return end
     local x,y,z=dfhack.units.getPosition(unit)
@@ -244,69 +252,12 @@ local function speech_size(label,width)
     return {width=math.min(width,math.max(9,longest+5)),height=#lines+2}
 end
 
-function SpeechBubble:clear_atlases()
-    if not self.atlases then return end
-    for _,atlas in pairs(self.atlases) do
-        if atlas then dfhack.textures.deleteHandle(atlas.handles) end
-    end
-    self.atlases=nil
-end
-
-function SpeechBubble:overlay_ondisable()
-    self:clear_atlases()
-end
-
-function SpeechBubble:speech_atlas(text,columns,direction,ai_zh,force_simplified)
-    local gps=df.global.gps
-    local tw,th=gps.tile_pixel_x,gps.tile_pixel_y
-    local epoch=self.localization.display_epoch()
-    if not self.atlases or self.atlas_text~=text or self.atlas_zh~=ai_zh or
-        self.atlas_simplified~=force_simplified or self.atlas_epoch~=epoch or
-        self.atlas_columns~=columns or self.atlas_tw~=tw or self.atlas_th~=th then
-        self:clear_atlases()
-        self.atlases={}
-        self.atlas_text,self.atlas_epoch,self.atlas_columns=text,epoch,columns
-        self.atlas_tw,self.atlas_th=tw,th
-        self.atlas_zh=ai_zh
-        self.atlas_simplified=force_simplified
-    end
-    local atlas=self.atlases[direction]
-    if atlas~=nil then return atlas end
-
-    self.atlases[direction]=false
-    local cols,rows,pixels,tiles=self.localization.bubble_atlas(text,tw,th,columns,direction,ai_zh,force_simplified)
-    if not tiles then return end
-    local packed_rows=#pixels//(cols*tw*th)
-    local ok,handles=pcall(dfhack.textures.createTileset,pixels,cols*tw,packed_rows*th,tw,th)
-    if not ok or type(handles)~='table' then return end
-    if #handles~=cols*packed_rows then dfhack.textures.deleteHandle(handles);return end
-    atlas={width=cols,height=rows,handles=handles,tiles=tiles,texpos={}}
-    self.atlases[direction]=atlas
-    return atlas
-end
-
-local function paint_speech(dc,atlas,x,y)
-    -- A base-layer texture gets an opaque engine backdrop, even at alpha zero.
-    -- Use the empty top layer so the transparent corners reveal the actual map.
-    local gps=df.global.gps
-    if gps.top_in_use then return end
-    local left,top=dc.x1+x,dc.y1+y
-    if left<0 or top<0 or left+atlas.width>gps.dimx or top+atlas.height>gps.dimy then return end
-    local overlay_tiles=gps.screentexpos_top
-    for i,handle in ipairs(atlas.handles) do atlas.texpos[i]=dfhack.textures.getTexposByHandle(handle) end
-    for row=0,atlas.height-1 do
-        for col=0,atlas.width-1 do
-            local texpos=atlas.texpos[atlas.tiles[row*atlas.width+col+1]]
-            if texpos and texpos>0 then overlay_tiles[(left+col)*gps.dimy+top+row]=texpos end
-        end
-    end
-    gps.top_in_use=true
-end
+-- Keep map speech on WrappedLabel. Never allocate or release dynamic
+-- texture handles while the overlay is being drawn.
 function SpeechBubble:render(dc)
     talk_module=talk_module or reqscript('dwarf-talk')
     local turn=talk_module.speech_bubble and talk_module.speech_bubble()
     if not turn or not turn.speaker_id or not turn.text or turn.text=='' then
-        self:clear_atlases()
         return
     end
     local x,head,feet=speaker_position(turn.speaker_id)
@@ -321,27 +272,6 @@ function SpeechBubble:render(dc)
     end
     local room_above,room_below=head-map_top,map_bottom-feet
     local space=math.max(room_above,room_below)
-    -- Avoid deleteHandle during overlay rendering on both 53.17 builds.
-    if speech_atlas_enabled and dfhack.screen.inGraphicsMode() and dfhack.textures.createTileset and dfhack.textures.deleteHandle then
-        if df.global.gps.top_in_use then return end
-        local columns=math.min(46,dc.width-2)
-        local chinese=turn.ai_zh and talk_module.ai_chinese()
-        local translated=chinese and turn.ai_zh or nil
-        local simplified=chinese and talk_module.ai_force_simplified() or false
-        local atlas=self:speech_atlas(speech,columns,1,translated,simplified)
-        if atlas and atlas.height<=space then
-            local below=atlas.height>room_above
-            if below then atlas=self:speech_atlas(speech,columns,-1,translated,simplified) end
-            if atlas and (not below or atlas.height<=room_below) then
-                local left=math.max(0,math.min(x-atlas.width//2,dc.width-atlas.width))
-                paint_speech(dc,atlas,left,below and feet or head-atlas.height)
-                if talk_module.mark_speech_visible then talk_module.mark_speech_visible(turn) end
-                return
-            end
-        end
-    else
-        self:clear_atlases()
-    end
     -- DFCN's WrappedLabel fallback uses the quoted canonical key.
     local text=self.localization.names_enabled() and self.quoted or speech
     if self.measure_text~=text or self.measure_width~=dc.width then

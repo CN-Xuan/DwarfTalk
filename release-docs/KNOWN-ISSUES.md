@@ -1,10 +1,10 @@
 # Known issues and limits
 
-**0.79.1-alpha.1 · Windows · DF 53.17 / DFHack 53.17-r1 or r2**
+**0.79.2-alpha.1 · Windows · test target DF 53.18 / DFHack 53.18-r1**
 
 ## Speech bubbles
 
-On DFHack 53.17-r1 and 53.17-r2, DwarfTalk uses a text panel for speech bubbles.
+Map speech uses text panels on all builds to avoid releasing dynamic textures during overlay rendering.
 
 ## Generation scope
 

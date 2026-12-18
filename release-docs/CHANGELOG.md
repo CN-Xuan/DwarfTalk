@@ -1,5 +1,10 @@
 # DwarfTalk: Fortress Chatter — Changelog
 
+## 0.79.2-alpha.1 — Host compatibility
+
+- Follow AnvilWeave's fortress-lua profile across game releases. Without host profiles, check the local DFHack APIs before startup. Map speech uses text panels.
+- 有宿主配置时由 AnvilWeave 判断版本兼容性。独立运行时先检查本地接口。地图气泡统一使用文字面板。
+
 ## 0.79.1-alpha.1 — DFHack 53.17-r2
 
 - Enable DwarfTalk on Windows with Dwarf Fortress 53.17 and DFHack 53.17-r2. Both supported 53.17 builds use text panels for speech bubbles.

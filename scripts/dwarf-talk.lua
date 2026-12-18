@@ -1,7 +1,7 @@
 -- Offline dialogue and observed self-talk from real social/speech activity.
 --@ module = true
 --@ enable = true
-local VERSION='0.79.1-alpha.1'
+local VERSION='0.79.2-alpha.1'
 local UI_VERSION=30
 local compatibility=reqscript('internal/dwarf-talk/compatibility').compatibility
 local support,ready=compatibility.resolve(dfhack)
@@ -28,7 +28,7 @@ if not support.supported then
     if player_view then pcall(function() player_view:dismiss() end);player_view=nil end
     if settings_view then pcall(function() settings_view:dismiss() end);settings_view=nil end
     if ai_settings_view then pcall(function() ai_settings_view:dismiss() end);ai_settings_view=nil end
-    if dfhack.onStateChange then dfhack.onStateChange.dwarf_talk=nil end
+    if dfhack.onStateChange then pcall(function() dfhack.onStateChange.dwarf_talk=nil end) end
     local function blocked()
         if dfhack.printerr then dfhack.printerr(support.message) end
         return false

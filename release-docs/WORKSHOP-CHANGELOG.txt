@@ -1,11 +1,11 @@
-0.79.1-alpha.1 — DFHack 53.17-r2 compatibility / 兼容 DFHack 53.17-r2
+0.79.2-alpha.1 — Host compatibility / 宿主兼容性
 
 English
-- DwarfTalk now starts on Windows with Dwarf Fortress 53.17 and DFHack 53.17-r2.
-- Speech bubbles use a text panel on both supported 53.17 builds. Chinese Dialogue 0.28 is compatible.
+- DwarfTalk follows AnvilWeave's fortress-lua profile when available and checks local DFHack interfaces during standalone startup.
+- Map speech uses text panels. Chinese Dialogue 0.28 is compatible.
 - Restart the game after Steam downloads the update.
 
 简体中文
-- 修复 Windows 下 DFHack 53.17-r2 启动时拒绝加载 DwarfTalk 的问题。
-- DFHack 53.17-r1 和 53.17-r2 均使用文字气泡。可继续搭配独立中文对白 0.28。
+- 安装支持宿主配置的 AnvilWeave 后，由其判断版本兼容性。独立运行时会检查本地 DFHack 接口。
+- 地图气泡统一使用文字面板。可继续搭配独立中文对白 0.28。
 - Steam 下载更新后请重启游戏。
